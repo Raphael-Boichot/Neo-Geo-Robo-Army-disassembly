@@ -1,0 +1,95 @@
+---
+name: neogeo-game-disassembly-kit
+description: Use when starting or continuing the disassembly of a Neo Geo game (cartridge, then CD) with the shared kit - order of work, stop rule, hidden features, levels, traps.
+---
+
+# Neo Geo game disassembly with the shared kit
+
+Kit version 2 (2026-12-26, with the corrections of the Mutation Nation trial).
+
+The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
+Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
+`tools/layout_game.py`. If the kit is not in the repository or in the project's files, ask the owner for `neogeo-kit.zip`: do not write the tools again.
+
+## Rules of the owner
+
+- **No push without the owner's order**, given directly or relayed by the coordinator. Commit locally; pushes go in batches.
+- **All games move together.** Stop at the end of the cartridge part. The Neo Geo CD part waits for the owner's go.
+- **Hidden features come first**: debug switches, unused menus, codes.
+- **Save tokens, not time.** Prefer a long script in the background that prints ten lines to many short looks. Never print a listing to read it whole.
+- Never commit ROMs, CD files, rebuilt images, samples or tile sheets taken whole from the ROMs: they are SNK's.
+- Never disassemble the UniBIOS (its author's wish): no code, label or comparison from it. Naming it is fine.
+
+## Stop rule (no endless verification)
+
+1. Work in batches of 50 to 150 names, read from the code and tagged I. Do not start MAME for one name.
+2. At the end of a batch: one `make source check`, one coverage run (`make cover`). Names whose first instruction ran and whose code was read become C.
+3. **One forced pass per batch at most**, for what matters: a hidden feature, a page of `docs/`. A name still I after it stays I. That is a finished state.
+4. The same check is not run again unless a file it depends on changed. After a failure, run again only what failed.
+5. When two passes in a row change fewer than 10 names, the subject is closed: write what is left in `ROADMAP.md` and go on.
+6. Never open a new pass on finished work without asking the owner.
+
+## Order of work
+
+| Step | Command | Done when |
+|---|---|---|
+| 1. Identify the dumps | `python3 tools/intake.py <set> <zip> [track01.bin]` | `game.json`, `roms.sha1` and `docs/intake.md` written, its "To check" list settled |
+| 2. First source | `make source check` | every P ROM says OK |
+| 3. Hidden features, first look | `make hidden` | each candidate of `build/hidden.md` read in the code |
+| 4. See them | `python3 tools/mame.py probe 100001` (then the other bytes) | `docs/debug_switches.md`, `docs/menus.md`, `docs/codes.md` filled |
+| 5. Trace | `make stats`, `make cover`, `make missed`, hints | no unresolved computed jump, nothing executed outside the trace |
+| 6. Compare with the other games | `python3 tools/shared_code.py <other repository>` | common routines take the known names (tag I, source in the note) |
+| 7. Names | batches, `symbols/rom_names.csv`, `symbols/ram.csv` (`make ram-access`) | every routine and RAM address named |
+| 8. Data | `symbols/data_layout.csv`, `symbols/pointers.csv`, `symbols/modules.csv` | every byte typed, `make relocate` runs in MAME |
+| 9. Sound, graphics, samples | `make m1-check gfx-check samples-check` | every ROM of the cartridge rebuilds |
+| 10. Reference | `docs/`, `make consistency` | 0 failed; tell the coordinator and wait |
+
+Never edit `src/` by hand: `make source` overwrites it.
+
+## Levels, one line per ROM in ROADMAP.md
+
+L0 identical rebuild. L1 every byte typed. L2 code traced and run in MAME. L3 names. L4 RAM and fields. L5 the program can be moved. L6 reference written.
+Write `done` only when the test holds in full, else `partial: what is left, with a count`. Never one percentage for the game.
+
+Tags: **C** read in the code and seen in MAME, **W** public reference, **I** inferred, **?** doubt. Add "forced" when it was made to happen.
+
+## Hidden features: three separate lists
+
+- `docs/debug_switches.md`: a RAM byte or DIP switch that the finished game never sets. Both finished games clear `$100000` and `$100001`
+  and only test them after; the bits do not mean the same in the two games, so never copy a meaning.
+- `docs/menus.md`: menus and screens that a player or an operator can reach.
+- `docs/codes.md`: button sequences that a player can enter.
+
+For each: address of the test, what the code does, what a forced run showed, and how to reach it. A poke before frame 2600 stops the system ROM with
+WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by timing alone, so read the code before writing an effect.
+
+## Tracer
+
+- `game.json` may stay as the intake tool wrote it. From nothing, the tracer found 99 % of King of the Monsters 2 and 76 % of Sengoku 2: the rest came
+  from hints. Look first for a task spawner (a routine that receives the address of another one) and for tables of routine addresses.
+- Give each hint a reason. `make missed` after a coverage run says where the next one is.
+- `"immediates": "fields"` with `pointer_fields` is for games that keep routine addresses in object fields with `move.l #`, as Sengoku 2 does.
+- A P2 above 1 MB is switched at `$200000`: the tracer reads only the linear part. Pulstar needs this work.
+- Print the tracer's counts, not the listing.
+
+## Traps
+
+- GNU as turns `move.l #n,dN` into `moveq`: the generator keeps such lines as `dc.w`.
+- An even long is not always an address: 16.16 speeds, BCD scores and colours look the same.
+- An identical rebuild proves nothing about the labels. Only the moved build does.
+- Runs of 52 to 64 `$FF` bytes can be table entries.
+- MAME numbers the sprite tiles by its region, not by file: check once against a dump of `:cslot1:sprites` before you publish a sheet.
+- Never call something unused from runs that were cut short, and look for two-player play too.
+- An empty log is not a result: look at a snapshot of the run. Check `COIN_AT` and `START_AT` of the bot on a snapshot first.
+- Code that nothing calls (part 5 of `build/hidden.md`) is seen with `JUMPS` of `mame_run.lua`. Enter it in place of a subroutine called while
+  a screen is being set up, not of a main loop state: the code around it must set bit 7 of `BIOS_SYSTEM_MODE` again.
+- `probe` holds the bit until the end: a value that crashes the game shows WORK RAM ERROR after the watchdog reset. Read it as "crash".
+- Debugger: numbers are hexadecimal, `a0` is the register (write `0A0`), a second breakpoint on the same address is ignored.
+- MAME: one configuration folder per run; ROM read taps do not see instruction fetches.
+- Sound: compare with the "Ver 3.0 by MAKOTO" driver first (`docs/intake.md` says when it is there). `gen_m1.py` and `music.py` only read that one;
+  Mutation Nation has "Ver 2.0a", which they do not read yet.
+
+## When something in a tool must change
+
+Change it so that it works for every game (a new key in `game.json`, documented in `tools/config.py`), run it on your game, and tell the coordinator in one
+line, so that the other games get the same file. Do not keep a private copy.

@@ -1,0 +1,2 @@
+; tracer hints, one per line: KIND ADDR ; reason
+; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, resolved, spawner, noreturn, a4

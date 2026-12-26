@@ -1,0 +1,62 @@
+"""Settings of the game being disassembled, read from game.json at the root of the repository.
+
+Every tool of the shared kit takes its game-specific values from here, so that the tools stay identical in all the repositories.
+GAME_JSON=<file> selects another file (tests, other builds of the same game).
+"""
+import json
+import os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+PATH = os.environ.get('GAME_JSON') or os.path.join(ROOT, 'game.json')
+DEFAULTS = {
+    'title': 'Neo Geo game',
+    'set': '',                      # MAME set name
+    'program': [],                  # [file, size] of the P ROMs, in the order they are joined (linear, up to 1 MB)
+    'banks': [],                    # P ROMs switched at $200000: not traced yet, listed so that nobody forgets them
+    'size': None,                   # bytes of the joined program; default: the size of the file given to the tool
+    'a5_base': None,                # address held in a5 by the game; default: the `lea $10xxxx,a5` that makes more than half of them, else none
+    'foreign_a5': [],               # [first, end] ranges of code that use another a5 (security code of the cartridge)
+    'last_used': None,              # first byte of the final $FF fill; default: found in the ROM
+    'pointer_scan_end': None,       # the scan for code pointers hidden in data stops here; default: last_used
+    'find_spawners': True,          # look for task spawners (routines that receive the address of a routine in a0)
+    'free_run': 72,                 # shortest run of $FF taken as free space
+    'fill_below': 1024,             # free runs shorter than this move with their block (.fill), the others absorb moves (.org)
+    'immediates': 'routines',       # 'routines': move.l #n is an address only when a routine starts there
+                                    # 'fields': decided by the object field that receives it (pointer_fields)
+    'pointer_fields': [], 'pointer_or_number_fields': [], 'speeds': [], 'data_register_pointers': [],
+    'speculative_pointers': 'movea',  # 'movea' or 'all': immediates followed by the speculative pass
+}
+
+
+def load(path=PATH):
+    c = dict(DEFAULTS)
+    if os.path.exists(path):
+        given = json.load(open(path))
+        unknown = [k for k in given if k not in DEFAULTS and k not in ('graphics', 'samples', 'sound', 'ngh', 'comment')]
+        if unknown:
+            raise SystemExit(f'game.json: unknown key {", ".join(unknown)}')
+        c.update(given)
+    return c
+
+
+def game(key, tool):
+    """A part of game.json that a tool cannot work without."""
+    if not C.get(key):
+        raise SystemExit(f'{tool}: game.json has no "{key}" yet')
+    return C[key]
+
+
+def number(v):
+    return int(v, 16) if isinstance(v, str) else v
+
+
+C = load()
+
+if __name__ == '__main__':          # config.py sound.rom [prefix]: one value, for the Makefile
+    import sys
+    value = C
+    for part in sys.argv[1].split('.'):
+        value = value.get(part) if isinstance(value, dict) else None
+    if value is None:
+        sys.exit(f'game.json has no {sys.argv[1]} yet')
+    print((sys.argv[2] if len(sys.argv) > 2 else '') + str(value))
