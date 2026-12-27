@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 4 (2026-12-27, with the corrections made during step 5 on the six new games).
+Kit version 5 (2026-12-27, with the names that the eight games share, found at step 6).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -38,13 +38,28 @@ Its tools are the same in every repository; what belongs to one game is only in 
 | 3. Hidden features, first look | `make hidden` | each candidate of `build/hidden.md` read in the code |
 | 4. See them | `python3 tools/mame.py probe 100001` (then the other bytes) | `docs/debug_switches.md`, `docs/menus.md`, `docs/codes.md` filled |
 | 5. Trace | `make stats`, `make cover`, `make missed`, hints | no unresolved computed jump, nothing executed outside the trace |
-| 6. Compare with the other games | `python3 tools/shared_code.py <other repository>`, run by the coordinator until the first push | common routines take the known names (tag I, source in the note) |
-| 7. Names | batches, `symbols/rom_names.csv`, `symbols/ram.csv` (`make ram-access`) | every routine and RAM address named |
+| 6. Compare with the other games | `python3 tools/shared_code.py GAME=FOLDER GAME=FOLDER ...`, run by the coordinator until the first push | common routines take the known names (tag I, source in the note) |
+| 7. Names | `python3 tools/common_names.py` once, then batches, `symbols/rom_names.csv`, `symbols/ram.csv` (`make ram-access`) | every routine and RAM address named |
 | 8. Data | `symbols/data_layout.csv`, `symbols/pointers.csv`, `symbols/modules.csv` | every byte typed, `make relocate` runs in MAME |
 | 9. Sound, graphics, samples | `make m1-check gfx-check samples-check` | every ROM of the cartridge rebuilds |
 | 10. Reference | `docs/`, `make consistency` | 0 failed; tell the coordinator and wait |
 
 Never edit `src/` by hand: `make source` overwrites it.
+
+## Where names come from (step 7)
+
+Look in this order and stop at the first source that answers. The code decides: a name from outside is a lead until the routine is read.
+
+1. `tools/common_names.py`: header entries, interrupts, security code, and the routines that several games share. The eight games share very little
+   code (developer sound test, a few mathematics and text routines), so do not search for more.
+2. The owner's SP-S2 BIOS disassembly (github.com/Raphael-Boichot/Neo-Geo-sp-s2-bios-disassembly): `docs/game_contract.md` for what the system ROM asks from
+   a game, `docs/games.md` for what each game calls, `symbols/ram.csv` and `docs/` for the BIOS RAM, credits, calendar and memory card. Finished: read only.
+3. The NeoGeo Development Wiki (wiki.neogeodev.org) for everything general: hardware registers, BIOS calls and RAM, sprites, fix layer, palettes, memory card.
+   Use the wiki's own names. Tag W, page in the note.
+4. GameFAQs (gamefaqs.gamespot.com), the guides of the game itself, for what is particular to it: enemies, bosses, stages, weapons, moves, items, codes.
+   Read the guide once, write its names in `docs/game_terms.md` with the link, and work from that file. Tag I until the routine is seen in MAME with that enemy
+   or item on screen, then C. Take names and facts, never the text of a guide. When the site cannot be read, say so and go on: no invented names.
+5. Otherwise a name for what the code does (`Object_MoveLeft`), or the automatic label. Never the UniBIOS.
 
 ## Levels, one line per ROM in ROADMAP.md
 

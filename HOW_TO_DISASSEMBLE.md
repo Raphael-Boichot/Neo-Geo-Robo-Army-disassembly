@@ -26,7 +26,7 @@ For the MAME runs, put the set and `neogeo.zip` in `mame/roms/`. `roms/`, `build
 | `make ram-access`, `make relocate` | who uses each RAM address, test build with every module moved |
 | `make m1-source m1-check` | sound program (needs `sound` in `game.json`) |
 | `make gfx-source gfx-check`, `make samples-source samples-check` | graphics and samples, and back |
-| `python3 tools/shared_code.py <folder of another game>` | routines the two games share |
+| `python3 tools/shared_code.py GAME=FOLDER GAME=FOLDER ...` | routines that the games share |
 | `make consistency` | figures, names, links, no SNK file tracked, fresh source |
 
 Names go in `symbols/*.csv`, corrections of the tracer in `tools/hints.txt`, settings in `game.json` (keys in `tools/config.py`).

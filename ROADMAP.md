@@ -16,8 +16,8 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
 
 ## Next, when the owner says go
 
-- Steps 1 to 5 of SKILL.md are finished. Hidden features: [debug_switches.md](docs/debug_switches.md), [menus.md](docs/menus.md), [codes.md](docs/codes.md).
-- Kit version 4. Step 6 is next: compare with the other games (run by the coordinator).
+- Steps 1 to 6 of SKILL.md are finished. Hidden features: [debug_switches.md](docs/debug_switches.md), [menus.md](docs/menus.md), [codes.md](docs/codes.md).
+- Kit version 5. Step 6 is done by the coordinator: names shared with the other games in `symbols/shared_names.csv`, 13 for this game, not applied yet. Step 7 is next.
 - Uncalled routines still in data (part 9 of `make hidden`): `$002C4C`, `$002C6E`, `$002C90`, `$01750A`.
 - Step 9: the sound driver is "Ver 2.0a by MAKOTO", which `gen_m1.py` and `music.py` do not read yet.
 

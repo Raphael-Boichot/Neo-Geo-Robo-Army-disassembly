@@ -332,6 +332,7 @@ class Tracer:
             if m1:
                 self.long_table(int(m1.group(1), 16), p.address)
                 self.resolved[ins.address] = 'long table'
+                self.dispatch.add((ins.address, jr, 'routine', ins.address))
                 return
             m2 = re.match(r'^\((a\d),d\d\.w\),a\d$', po)
             if m2:
@@ -375,6 +376,12 @@ class Tracer:
                     m2 = re.match(r'^\((a\d),d\d\.w\),a\d$', ins.op_str.replace(' ', '')) if kind == 'routine' and ins.mnemonic == 'movea.l' else None
                     if m2 and (s, m2.group(1), 'table', jump) not in self.dispatch:
                         self.dispatch.add((s, m2.group(1), 'table', jump))
+                        new = True
+                    m1 = re.match(r'^\$([0-9a-f]+)\(pc,d\d\.w\),a\d$', ins.op_str.replace(' ', '')) if kind == 'routine' and ins.mnemonic == 'movea.l' else None
+                    if m1 and int(m1.group(1), 16) not in self.tables and (s, 'pc table') not in self.paths_done:
+                        self.paths_done.add((s, 'pc table'))     # movea.l A(pc,d0.w),a0 ; test ; bcc ; movea.l B(pc,d0.w),a0 ; jmp (a0)
+                        self.long_table(int(m1.group(1), 16), s)
+                        self.resolved.setdefault(jump, 'long table')
                         new = True
                     v = self.address_loaded(ins)             # reg is set here: a constant address, or the end of this way
                     if v is None or not in_rom(v) or v < 0x200 or v % 2 or (s, kind) in self.paths_done or v in self.hints.get('data', ()):
