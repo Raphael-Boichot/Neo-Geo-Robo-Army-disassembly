@@ -1,2 +1,30 @@
 ; tracer hints, one per line: KIND ADDR ; reason
-; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, resolved, spawner, noreturn, a4
+; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner, noreturn, a4
+; inline ADDR BYTES [OFFSET ...] and inlinetext ADDR SKIP END [CODE=EXTRA ...]: routines that read their arguments behind the call (tools/trace.py, load_hints)
+; --- Robo Army
+longtable2 229A ; player state (jmp at $2298): $1060D0/D1 selects one of 6 tables, $1060D2/D3 the routine in it
+resolved 2298 ; the table above
+longtable2 3262 ; objects of the title and story scenes (jsr at $3254): field $72 selects the table, field $74 the routine
+resolved 3254 ; the table above
+; HOW TO PLAY objects (jsr at $5030): $503E by type ($70), then by $72, then by $74. The third level holds the routines:
+longtable 50AA 1 ; third level of the tables at $503E
+longtable 50AE 1 ; third level of the tables at $503E
+longtable 50BA 5 ; third level of the tables at $503E
+longtable 5156 3 ; third level of the tables at $503E
+longtable 5162 2 ; third level of the tables at $503E
+longtable 516A 2 ; third level of the tables at $503E
+longtable 5172 9 ; third level of the tables at $503E
+longtable 5196 12 ; third level of the tables at $503E
+longtable 51C6 3 ; third level of the tables at $503E
+longtable 51D2 1 ; third level of the tables at $503E
+longtable 51D6 5 ; third level of the tables at $503E
+longtable 51EA 2 ; third level of the tables at $503E
+longtable 51F2 2 ; third level of the tables at $503E
+longtable 51FA 6 ; third level of the tables at $503E
+longtable 57E6 2 ; third level of the tables at $503E
+longtable 5892 2 ; third level of the tables at $503E
+resolved 5030 ; the tables above
+resolved 1454 ; jump into the unrolled run of moves $153A-$15B9, distance computed from $104067
+resolved 1462 ; the same run, for the rest of the 32 moves
+entry 7010 ; palette editor of the developers: nothing calls it, found by reading, entered by force in MAME
+longtable EFE0 3 ; first of two tables loaded in a0 for the jmp at $EFDE (the other, $EFEC, when $104069 is set); its first routine ran in MAME

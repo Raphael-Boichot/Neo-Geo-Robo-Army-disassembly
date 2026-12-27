@@ -9,6 +9,7 @@ SHA-1, whatever its name in the archive. Nothing is written when a ROM is missin
 import hashlib
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -112,9 +113,10 @@ def main():
     else:
         json.dump(conf, open(path, 'w'), indent=1)
     m1 = found[by_region['audiocpu'][0]['name']]
-    at = m1.find(b'by MAKOTO')
-    driver = ''.join(chr(c) if 32 <= c < 127 else ' ' for c in m1[max(0, at - 9):at + 24]).strip() if at >= 0 else \
-        'no "by MAKOTO" text: maybe another driver'
+    text = re.search(rb'Ver ?[0-9][ -~]{0,8}by [ -~]{3,40}', m1) or re.search(rb'[ -~]{0,80}Ver[. ]+[0-9][ -~]{0,120}', m1)
+    driver = ' '.join(text.group().decode().split()) if text else 'no "Ver" text: unknown driver'    # "Ver 3.0 by MAKOTO", "Ver 2.0 by Mr.Pac"
+    if 'Ver 3.0 by MAKOTO' not in driver:
+        warnings.append('the sound driver is not "Ver 3.0 by MAKOTO": gen_m1.py and music.py do not read it')
 
     def entry(a):
         op = struct.unpack('>H', rom[a:a + 2])[0]

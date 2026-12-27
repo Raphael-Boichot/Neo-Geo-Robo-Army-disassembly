@@ -31,3 +31,4 @@ coverage/*.log
 *.v5
 *.v6
 *.PAT
+*.sp2

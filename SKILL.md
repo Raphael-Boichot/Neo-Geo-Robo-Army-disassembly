@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 2 (2026-12-26, with the corrections of the Mutation Nation trial).
+Kit version 3 (2026-12-26, with the corrections made on the six new games).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -74,12 +74,18 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 
 ## Traps
 
+- A switch can be a byte of the ROM that only the development board could change (`$0000FF` = `$DB` in Magician Lord, Alpha Denshi): part 7 of
+  `build/hidden.md` lists such tests, and `ROMPOKES=FF=DB` turns one on in MAME.
+- 0 RAM candidates in `build/hidden.md` can mean another base register: Magician Lord holds `$100000` in a6 (`base_register`). Also check `state_field`.
+- Many conflicts from the tracer can mean arguments written behind the calls: hints `inline` and `inlinetext`.
 - GNU as turns `move.l #n,dN` into `moveq`: the generator keeps such lines as `dc.w`.
 - An even long is not always an address: 16.16 speeds, BCD scores and colours look the same.
 - An identical rebuild proves nothing about the labels. Only the moved build does.
 - Runs of 52 to 64 `$FF` bytes can be table entries.
 - MAME numbers the sprite tiles by its region, not by file: check once against a dump of `:cslot1:sprites` before you publish a sheet.
 - Never call something unused from runs that were cut short, and look for two-player play too.
+- A developers' tool may need a call or RAM that the cartridge does not have: `PATCH` and `ROMRAM` of `mame_run.lua` give them (forced).
+- Spawn lists whose records start with a routine address: hint `records`. Part 8 of `build/hidden.md` lists code that the trace never reached.
 - An empty log is not a result: look at a snapshot of the run. Check `COIN_AT` and `START_AT` of the bot on a snapshot first.
 - Code that nothing calls (part 5 of `build/hidden.md`) is seen with `JUMPS` of `mame_run.lua`. Enter it in place of a subroutine called while
   a screen is being set up, not of a main loop state: the code around it must set bit 7 of `BIOS_SYSTEM_MODE` again.
@@ -87,7 +93,7 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 - Debugger: numbers are hexadecimal, `a0` is the register (write `0A0`), a second breakpoint on the same address is ignored.
 - MAME: one configuration folder per run; ROM read taps do not see instruction fetches.
 - Sound: compare with the "Ver 3.0 by MAKOTO" driver first (`docs/intake.md` says when it is there). `gen_m1.py` and `music.py` only read that one;
-  Mutation Nation has "Ver 2.0a", which they do not read yet.
+  Robo Army, Last Resort and Mutation Nation have "Ver 2.0a by MAKOTO", Pulstar and Cyber Lip "Ver 2.0 by Mr.Pac", Magician Lord a driver of Alpha Denshi: not read yet.
 
 ## When something in a tool must change
 

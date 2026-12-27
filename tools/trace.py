@@ -47,6 +47,8 @@ PTR_FIELDS = set(config.C['pointer_fields'])
 PTR_OR_NUMBER = set(config.C['pointer_or_number_fields'])
 SPEEDS = {config.number(v) for v in config.C['speeds']}
 DATA_REG_POINTERS = {config.number(v) for v in config.C['data_register_pointers']}
+BASE_REG = config.C['base_register'][1]      # number of the register that holds the RAM base
+STATE_FIELD = re.compile(r'^#\$[0-9a-f]+, (' + config.C['state_field'] + r')$')     # move.l #routine to this place: a state routine
 BY_FIELD = config.C['immediates'] == 'fields'
 
 
@@ -65,11 +67,11 @@ def imm_is_pointer(ins, v):
     if re.match(r'^d[0-7]$', dest):
         return v & 0xFFF != 0 and v in DATA_REG_POINTERS
     k = re.match(r'^(-?\$[0-9a-f]+)?\(a([0-7])\)$', dest)
-    if k and k.group(2) != '5':
+    if k and k.group(2) != BASE_REG:
         f = k.group(1) or ''
         return f in PTR_FIELDS or (f in PTR_OR_NUMBER and v not in SPEEDS)
     if k:
-        return v & 0xFFF != 0 and v != 0xFFFE and v not in SPEEDS   # a5: work RAM variables
+        return v & 0xFFF != 0 and v != 0xFFFE and v not in SPEEDS   # work RAM variables
     return not dest.endswith('+')
 
 
@@ -77,7 +79,7 @@ def slot_key(op):
     """Name of a memory place: `$100090`, or the offset of a field whatever its register ($40(a6) and $40(a0) are one field)."""
     k = re.match(r'^(-?\$[0-9a-f]+)?\(a([0-7])\)$', op)
     if k:
-        return (k.group(1) or '$0') + ('(a5)' if k.group(2) == '5' else '(aN)')
+        return (k.group(1) or '$0') + ('(a5)' if k.group(2) == BASE_REG else '(aN)')
     return op.split('.')[0]
 
 
@@ -196,7 +198,7 @@ class Tracer:
                     if in_rom(v) and v % 2 == 0 and mn.endswith('.l') and addr not in self.hints.get('number', ()) \
                             and imm_is_pointer(ins, v):
                         self.add_ref(v, addr, 'imm')
-                        if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, (\$[0-9a-f]+)?\(a6\)$', ins.op_str) \
+                        if mn == 'move.l' and STATE_FIELD.match(ins.op_str) \
                                 and v >= 0x200:
                             self.state_ptrs.add(v)
                         if mn == 'move.l' and re.match(r'^#\$[0-9a-f]+, \$f2\(a[0-6]\)$', ins.op_str):
@@ -235,8 +237,28 @@ class Tracer:
                     break
                 if addr in self.hints.get('noreturn', ()):
                     break
+                if mn == 'jsr' or mn.startswith('bsr'):
+                    nxt = self.after_inline(nxt, self.branch_target(ins) if mn.startswith('bsr') else self.ea_target(ins)[0])
                 prev = (prev + [ins])[-16:]
                 addr = nxt
+
+    def after_inline(self, addr, target):
+        """Where the program goes on after a call to a routine that reads its arguments behind the call (hints inline, inlinetext)"""
+        o = addr - BASE
+        if target in self.hints.get('inline', ()):
+            size, routines = self.hints['inline'][target]
+            for k in routines:
+                v = struct.unpack('>I', self.rom[o + k:o + k + 4])[0]
+                if in_rom(v) and v % 2 == 0 and v >= 0x200:
+                    self.push(v, addr + k, 'code')
+            return addr + size
+        if target in self.hints.get('inlinetext', ()):
+            skip, end, codes = self.hints['inlinetext'][target]
+            o += skip
+            while o < SIZE and self.rom[o] != end:
+                o += 1 + codes.get(self.rom[o], 0)
+            return BASE + (o + 2 & ~1)
+        return addr
 
     # ---------------------------------------------------------------
     def indirect_jump(self, ins, prev):
@@ -244,7 +266,7 @@ class Tracer:
 
         Idioms (tools/README.md):
           movea.l tbl(pc,dN.w),aJ ; ... ; jmp (aJ)              long table, pc-relative
-          lea tbl(pc),aT ; ... ; movea.l (aT,dN.w),aJ ; jmp (aJ) long table through a base register
+          lea tbl(pc),aT ; ... ; movea.l (aT,dN.w),aJ ; jmp (aJ) long table through a base register (or movea.l #tbl,aT)
           jmp tbl(pc,dN.w)                                     table of bra.w / jmp entries
           movea.l (a6),a0 ; jmp (a0)                           object state slot: targets are the
                                                                move.l #routine,(a6) immediates"""
@@ -271,6 +293,14 @@ class Tracer:
                         self.push(int(m0.group(1), 16), q.address, 'code')
                         self.resolved[ins.address] = 'lea'
                 return
+            if p.mnemonic == 'movea.l' and po.startswith('#$'):
+                # the same with movea.l #A,aJ
+                for q in prev[:i + 1]:
+                    m0 = re.match(r'^#\$([0-9a-f]+),' + jr + r'$', q.op_str.replace(' ', ''))
+                    if q.mnemonic == 'movea.l' and m0 and in_rom(int(m0.group(1), 16)):
+                        self.push(int(m0.group(1), 16), q.address, 'code')
+                        self.resolved[ins.address] = 'lea'
+                return
             if p.mnemonic not in ('movea.l', 'move.l'):
                 return                          # jump register set by something else
             if re.match(r'^(-?\$[0-9a-f]+)?\((a[0-6])\),a\d$', po) or re.match(r'^\$[0-9a-f]+\.[lw],a\d$', po) \
@@ -292,16 +322,25 @@ class Tracer:
                 for q in reversed(prev[:i]):
                     qo = q.op_str.replace(' ', '')
                     if re.search(r',' + base + r'$', qo):
-                        m3 = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l),a\d$', qo)
-                        if not (q.mnemonic.startswith('lea') and m3):
+                        m3 = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l),a\d$', qo) if q.mnemonic.startswith('lea') else \
+                            re.match(r'^#\$([0-9a-f]+),a\d$', qo) if q.mnemonic == 'movea.l' else None
+                        if not m3 or not in_rom(int(m3.group(1), 16)):
                             break
                         # several leas in a row (lea A ; test ; bcc ; lea B): each one is a table
                         self.pending_tables.append((int(m3.group(1), 16), q.address))
                         self.resolved[ins.address] = 'long table'
             return
 
+    @staticmethod
+    def address_loaded(ins):
+        """Address that `lea ADDR,aN` or `movea.l #ADDR,aN` loads, else None"""
+        op = ins.op_str.replace(' ', '')
+        mm = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l|\.w),a\d$', op) if ins.mnemonic.startswith('lea') else \
+            re.match(r'^#\$([0-9a-f]+),a\d$', op) if ins.mnemonic == 'movea.l' else None
+        return int(mm.group(1), 16) if mm else None
+
     def find_spawners(self):
-        """Task spawners found without a hint: a routine called right after `lea routine,a0`, that stores a0 in memory (the
+        """Task spawners found without a hint: a routine called right after `lea routine,a0` or `movea.l #routine,a0`, that stores a0 in memory (the
         routine slot of the task), where every address loaded reads as code. Returns the new ones; their arguments are traced as code."""
         order = sorted(self.insn)
         at = {a: i for i, a in enumerate(order)}
@@ -321,9 +360,7 @@ class Tracer:
                     break
                 po = p.op_str.replace(' ', '')
                 if po.endswith(',a0'):
-                    mm = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l|\.w),a0$', po)
-                    if p.mnemonic.startswith('lea') and mm:
-                        arg = int(mm.group(1), 16)
+                    arg = self.address_loaded(p)
                     break
             if arg is not None:
                 calls.setdefault(tgt, set()).add(arg)
@@ -351,6 +388,8 @@ class Tracer:
             v = struct.unpack('>I', self.rom[o:o + 4])[0]
             v = v & 0xFFFFFF if v >> 24 < 0x80 else 0
             if not in_rom(v) or v < 0x200 or v % 2:
+                return None
+            if v in self.hints['data']:
                 return None
             if v not in good:
                 good[v] = (v in self.insn or self.owner[v - BASE] is None and speculative_ok(self, v, strict=True)) \
@@ -393,9 +432,13 @@ class Tracer:
             if not mm or not re.search(r'\(a[0-7]\)$|^\$[0-9a-f]+\.[lw]$', mm.group(2)):
                 continue
             v = int(mm.group(1), 16)
+            if v in self.hints['data']:
+                continue
             if slot_key(mm.group(2)) not in self.slots and not (in_rom(v) and v >= 0x200 and self.after_end(v)):
                 continue
-            if in_rom(v) and v >= 0x200 and v % 2 == 0 and self.owner[v - BASE] is None and speculative_ok(self, v, strict=True):
+            # written in a known slot and just after the end of a routine: two proofs, the strict reading is not needed
+            strict = slot_key(mm.group(2)) not in self.slots or not (in_rom(v) and v >= 0x200 and self.after_end(v))
+            if in_rom(v) and v >= 0x200 and v % 2 == 0 and self.owner[v - BASE] is None and speculative_ok(self, v, strict=strict):
                 self.push(v, a, 'code')
                 self.run()
                 new = True
@@ -418,14 +461,14 @@ class Tracer:
 
     def spawn_arg(self, prev):
         """Call to a task spawner (hint `spawner`): the routine address it receives in a0, loaded by a
-        `lea routine(pc),a0` or `lea routine.l,a0` a few instructions before, is code."""
+        `lea routine(pc),a0`, `lea routine.l,a0` or `movea.l #routine,a0` a few instructions before, is code."""
         for p in reversed(prev):
             po = p.op_str.replace(' ', '')
             if re.search(r',a0$', po):
-                mm = re.match(r'^\$([0-9a-f]+)(?:\(pc\)|\.l|\.w),a0$', po)
-                if p.mnemonic.startswith('lea') and mm:
-                    self.push(int(mm.group(1), 16), p.address, 'code')
-                    self.spawned.add(int(mm.group(1), 16))
+                v = self.address_loaded(p)
+                if v is not None and in_rom(v):
+                    self.push(v, p.address, 'code')
+                    self.spawned.add(v)
                 return
 
     def branch_table(self, tbl, src):
@@ -490,6 +533,13 @@ class Tracer:
             self.push(v, a, 'code')
             a += 4
 
+    def records(self, tbl, count, step):
+        """Spawn list: `count` records of `step` bytes that each start with the address of a routine; any other first long ends a group."""
+        for a in range(tbl, tbl + count * step, step):
+            v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            if in_rom(v) and v >= 0x200 and v % 2 == 0:
+                self.push(v, a, 'code')
+
     def long_table2(self, tbl):
         """Table of pointers to routine tables (two-level dispatch: jsr table[a][b])."""
         a, subs = tbl, []
@@ -508,21 +558,45 @@ class Tracer:
             self.long_table(v, None)
         self.ptr_tables[tbl] = len(subs)
 
+    def null_run(self, a, end, left):
+        """Number of zero longs at a when they are unused slots of a routine table: the next long must be the address of something that
+        reads as code. Pulstar starts its twelve object tables with such a slot. 0 when the zeros are something else."""
+        k = 0
+        while a + 4 * k < end and (a - BASE) + 4 * k + 8 <= SIZE and (left is None or k < left):
+            o = a - BASE + 4 * k
+            if self.owner[o] is not None:
+                return 0
+            v = struct.unpack('>I', self.rom[o:o + 4])[0]
+            if v:
+                ok = in_rom(v) and v % 2 == 0 and v >= 0x200 and (v in self.insn or speculative_ok(self, v))
+                return k if ok else 0
+            k += 1
+        return 0
+
     def long_table(self, tbl, src, limit=None):
         n = 0
         a = tbl
+        end = BASE + SIZE
         while in_rom(a) and (a - BASE) + 4 <= SIZE:
             if n and a in self.refs and any(k != 'table' for _, k in self.refs[a]):
                 break
             if self.owner[a - BASE] is not None or n == limit:
                 break
             v = struct.unpack('>I', self.rom[a - BASE:a - BASE + 4])[0]
+            if v == 0 and (k := self.null_run(a, end, None if limit is None else limit - n)):
+                n += k                          # unused slots inside the table
+                a += 4 * k
+                continue
             if not in_bios(v):
                 if not in_rom(v) or v % 2 or v < 0x200:
                     break
                 self.push(v, a, 'code')
+                if v > tbl:
+                    end = min(end, v)
             n += 1
             a += 4
+            if a >= end:                        # the first routine of the table starts here
+                break
         if n:
             self.tables[tbl] = (4, n, 'code_ptr')
             self.add_ref(tbl, src, 'table')
@@ -544,7 +618,7 @@ def free_mask(rom, minrun=config.C['free_run']):
 
 
 def load_hints(path):
-    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'longtable2': [], 'resolved': set(), 'number': set(), 'address': set(), 'a4': set(), 'spawner': set(), 'data': set()}
+    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'longtable2': [], 'records': [], 'resolved': set(), 'number': set(), 'address': set(), 'a4': set(), 'spawner': set(), 'data': set(), 'inline': {}, 'inlinetext': {}}
     if not path:
         return hints
     for line in open(path):
@@ -559,6 +633,8 @@ def load_hints(path):
             hints['noreturn'].add(val)
         elif key == 'longtable':
             hints['longtable'].append((val, int(parts[2]) if len(parts) > 2 else None))   # optional entry count
+        elif key == 'records':          # records ADDR COUNT STEP, COUNT decimal and STEP hexadecimal
+            hints['records'].append((val, int(parts[2]), int(parts[3], 16)))
         elif key == 'longtable2':
             hints['longtable2'].append(val)
         elif key == 'resolved':
@@ -575,6 +651,11 @@ def load_hints(path):
             hints['data'].add(val)
         elif key == 'spawner':
             hints['spawner'].add(val)
+        elif key == 'inline':           # inline ADDR BYTES [OFFSET ...]: this routine reads BYTES bytes after its call and returns past them;
+            hints['inline'][val] = (int(parts[2]), [int(p) for p in parts[3:]])      # at each OFFSET (decimal) is the address of a routine
+        elif key == 'inlinetext':       # inlinetext ADDR SKIP END [CODE=EXTRA ...]: SKIP bytes, then a text closed by the byte END, then even;
+            hints['inlinetext'][val] = (int(parts[2]), int(parts[3], 16),            # a CODE byte is followed by EXTRA bytes
+                                        {int(p.split('=')[0], 16): int(p.split('=')[1]) for p in parts[4:]})
         else:
             raise SystemExit(f'{path}: unknown hint {key}')
     return hints
@@ -607,24 +688,29 @@ def trace(rom, hints):
         t.resolved[a] = 'hint'
     for tbl in hints['longtable24']:
         t.long_table24(tbl, None)
+    for tbl, count, step in hints['records']:
+        t.records(tbl, count, step)
     t.run()
-    # object state routines: every move.l #routine,(a6) found so far, until no new one appears
     done, sm_done, pea_done = set(), set(), set()
-    while t.pushed - pea_done or t.state_ptrs - done or t.state_machines - sm_done or (config.C['find_spawners'] and (t.find_spawners() or t.slot_routines() or t.find_tables())):
-        t.run()
-        for v in sorted(t.state_machines - sm_done):
-            sm_done.add(v)
-            t.state_machine(v)
-        for v in sorted(t.pushed - pea_done):
-            pea_done.add(v)
-            if v >= 0x200 and v % 2 == 0 and t.owner[v - BASE] is None and speculative_ok(t, v, strict=True):
-                t.push(v, None, 'code')
-        for v in sorted(t.state_ptrs - done):
-            done.add(v)
-            if t.owner[v - BASE] is None and speculative_ok(t, v):
-                t.push(v)
-        t.run()
-    speculate(t)
+    before = None
+    while before != len(t.insn):      # the speculative pass finds routines that store others: go round until nothing is new
+        before = len(t.insn)
+        # object state routines: every move.l #routine,(a6) found so far, until no new one appears
+        while t.pushed - pea_done or t.state_ptrs - done or t.state_machines - sm_done or (config.C['find_spawners'] and (t.find_spawners() or t.slot_routines() or t.find_tables())):
+            t.run()
+            for v in sorted(t.state_machines - sm_done):
+                sm_done.add(v)
+                t.state_machine(v)
+            for v in sorted(t.pushed - pea_done):
+                pea_done.add(v)
+                if v >= 0x200 and v % 2 == 0 and t.owner[v - BASE] is None and speculative_ok(t, v, strict=True):
+                    t.push(v, None, 'code')
+            for v in sorted(t.state_ptrs - done):
+                done.add(v)
+                if t.owner[v - BASE] is None and speculative_ok(t, v):
+                    t.push(v)
+            t.run()
+        speculate(t)
     return t
 
 
@@ -637,8 +723,8 @@ def speculate(t):
             # only a pointer load counts: addi / subi / andi / move.l #n,x(aN) longs are speeds and masks here
             if not any(k == 'imm' and (config.C['speculative_pointers'] == 'all' or t.insn[s].mnemonic == 'movea.l') for s, k in srcs):
                 continue
-            if not in_rom(tgt) or tgt % 2 or t.owner[tgt - BASE] is not None:
-                continue
+            if not in_rom(tgt) or tgt % 2 or t.owner[tgt - BASE] is not None or tgt in t.hints['data']:
+                continue              # (a `data` hint is never traced: without this test the loop does not end)
             if speculative_ok(t, tgt):
                 t.speculative.append((tgt, 'pointer'))
                 t.push(tgt)
@@ -655,7 +741,7 @@ def speculate(t):
             if not (last.mnemonic in STOPPERS or last.mnemonic.startswith('bra')):
                 continue
             a = BASE + off
-            if t.refs.get(a):
+            if t.refs.get(a) or a in t.hints['data']:
                 continue          # something loads this address: a table, or code found another way
             if speculative_ok(t, a, strict=True):
                 t.speculative.append((a, 'orphan'))
@@ -702,7 +788,9 @@ def speculative_ok(t, start, limit=400, strict=False):
             return False      # byte immediate with a stray high byte: data
         if w[0] == 0 and w[1] < 8 and ins.mnemonic == 'ori.b':
             return False      # $000N xxxx: a long pointer table ($0N0000-$0NFFFF), not ori.b #x,dN
-        if strict and (w in (b'\x00\x00', b'\xff\xff') or TEXTY.match(t.rom[off:off + 8])):
+        # text test: up to the end of the routine only (`movea.l (a7)+,a4 ; rts ; movea.l #` reads as "(_Nu |")
+        ahead = next((k for k in range(0, 8, 2) if t.rom[off + k:off + k + 2] in (b'\x4e\x75', b'\x4e\x73')), 8)
+        if strict and (w in (b'\x00\x00', b'\xff\xff') or TEXTY.match(t.rom[off:off + ahead])):
             return False
         n += 1
         if ins.mnemonic in STOPPERS or ins.mnemonic.startswith('bra'):

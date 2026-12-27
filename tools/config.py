@@ -14,8 +14,9 @@ DEFAULTS = {
     'program': [],                  # [file, size] of the P ROMs, in the order they are joined (linear, up to 1 MB)
     'banks': [],                    # P ROMs switched at $200000: not traced yet, listed so that nobody forgets them
     'size': None,                   # bytes of the joined program; default: the size of the file given to the tool
-    'a5_base': None,                # address held in a5 by the game; default: the `lea $10xxxx,a5` that makes more than half of them, else none
-    'foreign_a5': [],               # [first, end] ranges of code that use another a5 (security code of the cartridge)
+    'base_register': 'a5',          # register that holds the base of the work RAM for the whole program ('a6' in Magician Lord)
+    'a5_base': None,                # address held in it; default: the `lea $10xxxx,a5` that makes more than half of them, else none
+    'foreign_a5': [],               # [first, end] ranges of code that use this register for something else (security code of the cartridge)
     'last_used': None,              # first byte of the final $FF fill; default: found in the ROM
     'pointer_scan_end': None,       # the scan for code pointers hidden in data stops here; default: last_used
     'find_spawners': True,          # look for task spawners (routines that receive the address of a routine in a0)
@@ -23,6 +24,7 @@ DEFAULTS = {
     'fill_below': 1024,             # free runs shorter than this move with their block (.fill), the others absorb moves (.org)
     'immediates': 'routines',       # 'routines': move.l #n is an address only when a routine starts there
                                     # 'fields': decided by the object field that receives it (pointer_fields)
+    'state_field': r'(\$[0-9a-f]+)?\(a6\)',   # regular expression: where `move.l #routine` stores the next routine of an object
     'pointer_fields': [], 'pointer_or_number_fields': [], 'speeds': [], 'data_register_pointers': [],
     'speculative_pointers': 'movea',  # 'movea' or 'all': immediates followed by the speculative pass
 }

@@ -65,6 +65,7 @@ def swap(b):
 FOREIGN_A5 = [(config.number(a), config.number(b)) for a, b in config.C['foreign_a5']]     # code with another a5
 A5_BASE = config.number(config.C['a5_base'])      # found by setup() when game.json does not give it
 A4_BASE = None
+REG = config.C['base_register']     # the register that holds A5_BASE
 LAST_USED = config.number(config.C['last_used'])            # first byte of the final fill, found by setup()
 PTR_END = config.number(config.C['pointer_scan_end'])
 FILL_BELOW = config.C['fill_below']
@@ -81,15 +82,15 @@ def setup(rom, t):
     if A5_BASE is None:
         found = collections.Counter()
         for ins in t.insn.values():
-            mm = re.match(r'^(?:#)?\$(1[0-9a-f]{5})(?:\.l)?, a5$', ins.op_str)
+            mm = re.match(r'^(?:#)?\$(1[0-9a-f]{5})(?:\.l)?, ' + REG + '$', ins.op_str)
             if mm and ins.mnemonic in ('lea.l', 'lea', 'movea.l'):
                 found[int(mm.group(1), 16)] += 1
         if found:
-            print('a5 bases:', ', '.join(f'${a:06X} x{n}' for a, n in found.most_common()))
+            print(REG + ' bases:', ', '.join(f'${a:06X} x{n}' for a, n in found.most_common()))
             if 2 * found.most_common(1)[0][1] > sum(found.values()):
                 A5_BASE = found.most_common(1)[0][0]
             else:
-                print('a5 is an ordinary register in this game: no a5 base (set a5_base in game.json if that is wrong)')
+                print(f'{REG} is an ordinary register in this game: no RAM base (set base_register or a5_base in game.json if that is wrong)')
     if LAST_USED is None:
         n = len(rom)
         while n and rom[n - 1] == rom[-1] and rom[-1] in (0x00, 0xFF):
@@ -350,8 +351,8 @@ class Gen:
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
             if A5_BASE is None or not ram_kind(A5_BASE + d) or any(a <= ins.address < b for a, b in FOREIGN_A5):
                 return mm.group(0)
-            return f'({self.ram(A5_BASE + d)}-A5_BASE,a5{mm.group(3) or ""})'
-        op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(a5(,[ad][0-7]\.[wl])?\)', a5rel, op)
+            return f'({self.ram(A5_BASE + d)}-A5_BASE,{REG}{mm.group(3) or ""})'
+        op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(' + REG + r'(,[ad][0-7]\.[wl])?\)', a5rel, op)
 
         def a4rel(mm):                      # x(a4) with a4 = $D08000 -> (NAME-A4_BASE,a4)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
@@ -532,7 +533,7 @@ def write_inc(path):
         for v, n in sorted(S.CART.items()):
             f.write(f'\t.equ\t{n},0x{v:06X}\n')
         if A5_BASE is not None:
-            f.write(f'\n| BIOS work RAM base, held in a5 by the BIOS code\n\t.equ\tA5_BASE,0x{A5_BASE:06X}\n')
+            f.write(f'\n| BIOS work RAM base, held in {REG} by the program\n\t.equ\tA5_BASE,0x{A5_BASE:06X}\n')
 
 
 

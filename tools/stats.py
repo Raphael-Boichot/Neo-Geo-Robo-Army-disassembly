@@ -21,7 +21,7 @@ kinds, _ = T.summary(rom, t)
 
 print('L1 bytes: code %d, data %d, free %d' % tuple(kinds.count(k) for k in 'CDF'))
 spec = collections.Counter(k for _, k in t.speculative)
-print(f'   instructions {len(t.insn)}, tables {len(t.tables)}, state routines (move.l #r,(a6)) {len(t.state_ptrs)}, '
+print(f'   instructions {len(t.insn)}, tables {len(t.tables)}, state routines (state_field) {len(t.state_ptrs)}, '
       f'speculative entries {len(t.speculative)} ({", ".join(f"{k} {n}" for k, n in sorted(spec.items()))}), '
       f'conflicts {len(t.conflicts)}')
 comp = [a for a, i in t.insn.items() if i.mnemonic in ('jmp', 'jsr') and re.search(r'\(a\d|\(pc, d', i.op_str)]

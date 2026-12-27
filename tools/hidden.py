@@ -11,6 +11,10 @@ Usage: hidden.py <build/prom.mame> [report.md]
 5. Code that nothing calls: whole routines left in the ROM, such as the stage select of Mutation Nation. Until the trace is complete, many are
    only entries that the tracer missed: the first lines (text, buttons) are the ones to read.
 6. Tests of the buttons, for codes written as instructions and not as tables. Copies of the pads that the game keeps in RAM are followed once.
+7. Bytes of the program ROM's first 512 bytes that the code tests by absolute address: a switch that only a development board could change, as the
+   $DB at $0000FF of Magician Lord. Try it with ROMPOKES of mame_run.lua.
+8. Code in bytes that the trace took for data: tools of the developers that nothing calls and nothing points to, such as the palette editor and the
+   sound test of Cyber-Lip. Read each block, then add its entries to tools/hints.txt.
 
 Everything here is a candidate, tag ?. In the documentation, keep three separate lists: debug switches (RAM or DIP switches that the
 game never sets), genuine menus, and codes that a player can enter.
@@ -46,8 +50,8 @@ def ram_accesses(t):
             if k:
                 v = int(k.group(1), 16)
             else:
-                k = re.match(r'^(-?)\$([0-9a-f]+)\(a5\)$', p)
-                if not k and p != '(a5)' or G.A5_BASE is None or any(f <= a < e for f, e in G.FOREIGN_A5):
+                k = re.match(r'^(-?)\$([0-9a-f]+)\(' + G.REG + r'\)$', p)
+                if not k and p != f'({G.REG})' or G.A5_BASE is None or any(f <= a < e for f, e in G.FOREIGN_A5):
                     continue
                 v = G.A5_BASE + (int(k.group(2), 16) * (-1 if k.group(1) else 1) if k else 0)
             dest = i == len(parts) - 1
@@ -66,14 +70,41 @@ def ram_accesses(t):
             yield v, size, kind, ins
 
 
+def flag_bits(t):
+    """(address, bit) -> (cleared by bclr, [tests]) for the bits of RAM bytes that are tested by btst and never set by an instruction that is seen.
+    A byte written from a register or from memory is left out: any bit may come from there. So is a byte that is part of a larger write."""
+    test, setby, clear, opaque = {}, {}, set(), set()
+    for v, size, kind, ins in ram_accesses(t):
+        if not 0x100000 <= v < 0x10F300:
+            continue
+        mn = ins.mnemonic.split('.')[0]
+        k = re.match(r'^#\$([0-9a-f]+), ', ins.op_str)
+        n = int(k.group(1), 16) if k else None
+        if mn == 'btst' and n is not None:
+            test.setdefault((v, n & 7), []).append(ins.address)
+        elif mn == 'bclr' and n is not None:
+            clear.add((v, n & 7))
+        elif mn in ('bset', 'bchg') and n is not None:
+            setby.setdefault(v, set()).add(n & 7)
+        elif kind == 'write':
+            for b in range(size):
+                if n is None or mn in ('addq', 'addi', 'subq', 'subi'):
+                    opaque.add(v + b)
+                else:
+                    value = n >> 8 * (size - 1 - b) & 0xFF
+                    setby.setdefault(v + b, set()).update(i for i in range(8) if value >> i & 1)
+    return {(v, b): ((v, b) in clear, a) for (v, b), a in test.items() if v not in opaque and b not in setby.get(v, ())}
+
+
 PADS = set(range(0x10FD94, 0x10FDAE))      # the four pads and the Start / Select bytes of the system ROM
+PADS |= {0x300000, 0x340000}               # the pads themselves (REG_P1CNT, REG_P2CNT): Pulstar reads the ship controls there
 
 
 def absolute(ins):
-    """Operands of an instruction, with the RAM addressed through a5 written as absolute addresses: `-$3fe6(a5)` becomes `$10401a.l`"""
+    """Operands of an instruction, with the RAM addressed through the base register (a5, or base_register of game.json) written as absolute addresses: `-$3fe6(a5)` becomes `$10401a.l`"""
     if G.A5_BASE is None or any(f <= ins.address < e for f, e in G.FOREIGN_A5):
         return ins.op_str
-    return re.sub(r'(?<![\w$])(-?)(?:\$([0-9a-f]+))?\(a5\)(?!\+)',
+    return re.sub(r'(?<![\w$])(-?)(?:\$([0-9a-f]+))?\(' + G.REG + r'\)(?!\+)',
                   lambda k: f'${G.A5_BASE + int(k.group(2) or "0", 16) * (-1 if k.group(1) else 1):x}.l' if k.group(2) or not k.group(1) else k.group(0),
                   ins.op_str)
 
@@ -133,6 +164,38 @@ def orphan_body(t, start, limit=400):
     return [seen[a] for a in sorted(seen)]
 
 
+def buried_code(rom, t, kinds):
+    """Blocks of routines that call each other inside untraced bytes: [(calls, entries that are called, starts after an rts that nobody calls)]"""
+    word = lambda o: int.from_bytes(rom[o:o + 2], 'big')    # noqa: E731
+    calls = []
+    for o in range(0x200, T.SIZE - 6, 2):
+        if kinds[o] != 'D' or T.BASE + o in t.insn:
+            continue
+        if word(o) in (0x4EB9, 0x4EF9):
+            v = int.from_bytes(rom[o + 2:o + 6], 'big')
+        elif word(o) == 0x6100:                              # bsr.w
+            v = T.BASE + o + 2 + (word(o + 2) ^ 0x8000) - 0x8000
+        else:
+            continue
+        if T.in_rom(v) and v % 2 == 0 and v - T.BASE >= 0x200 and kinds[v - T.BASE] == 'D' and T.speculative_ok(t, v, strict=True):
+            calls.append((T.BASE + o, v))
+    blocks = []
+    for a in sorted({x for c in calls for x in c}):
+        if blocks and a - blocks[-1][-1] < 0x400:
+            blocks[-1].append(a)
+        else:
+            blocks.append([a])
+    out = []
+    for b in blocks:
+        mine = [(a, v) for a, v in calls if b[0] <= a <= b[-1]]
+        if len(mine) < 3:
+            continue
+        called = sorted({v for _, v in mine})
+        after = [a + 2 for a in range(b[0] - 0x100, b[-1] + 0x100, 2) if kinds[a - T.BASE] == 'D' and word(a - T.BASE) in (0x4E75, 0x4E73)]
+        out.append((mine, called, [a for a in after if a not in called and kinds[a - T.BASE] == 'D' and T.speculative_ok(t, a, strict=True)]))
+    return out
+
+
 def main():
     rom = G.swap(open(sys.argv[1], 'rb').read())
     t = T.trace(rom, T.load_hints(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hints.txt')))
@@ -166,6 +229,11 @@ def main():
     for _, unclear, taken, v, tests in sorted(rows, key=lambda r: r[:4]):
         text = ', '.join(f'`{i.address:06X}` {i.mnemonic} {i.op_str.split(",")[0] if i.op_str.startswith("#") else ""}'.strip() for i in tests[:12])
         out.append(f'| `${v:06X}` | {S.RAM.get(v, "")} | {"no" if unclear else "yes"} | {"yes" if taken else "no"} | {text}{" ..." if len(tests) > 12 else ""} |')
+    out += ['', '## 1b. Bits of flag bytes, tested and never set', '',
+            'Bytes of RAM whose bits are handled one by one: a bit that is tested by btst and that no bset, ori, eori, bchg or move of a constant turns on.', '',
+            '| Address | Bit | Cleared one by one | Tests |', '|---|---|---|---|']
+    for (v, bit), (unset, tests) in sorted(flag_bits(t).items()):
+        out.append(f'| `${v:06X}` | {bit} | {"yes" if unset else "no"} | {", ".join(f"`{a:06X}`" for a in tests[:12])}{" ..." if len(tests) > 12 else ""} |')
     out += ['', '## 2. Board and system settings read by the game', '', '| Address | What | Read at |', '|---|---|---|']
     for v, users in sorted(settings.items()):
         out.append(f'| `${v:06X}` | {SETTINGS[v]} | {", ".join(f"`{i.address:06X}`" for i in users[:16])}{" ..." if len(users) > 16 else ""} |')
@@ -218,10 +286,24 @@ def main():
         i = t.insn[a]
         if bytes_read(i) & pad_ram and not re.search(r', \$10[0-9a-f]{4}\.l$', absolute(i)) or i.mnemonic[:4] in ('btst', 'cmpi') and bytes_read(i) & pad_ram:
             out.append(f'| `{a:06X}` | `{i.mnemonic} {absolute(i)}` |')
+    out += ['', '## 7. Tests of a fixed byte of the ROM', '', '| Address read | Value in this ROM | Test |', '|---|---|---|']
+    for a in sorted(t.insn):
+        i = t.insn[a]
+        k = re.search(r'(?<!#)\$([0-9a-f]{1,3})\.[wl]', i.op_str)
+        if k and int(k.group(1), 16) < 0x200 and i.mnemonic.split('.')[0] in ('cmpi', 'tst', 'btst', 'move', 'cmp') and not i.op_str.endswith(k.group(0)[-6:]) \
+                or k and int(k.group(1), 16) < 0x200 and i.mnemonic.split('.')[0] in ('cmpi', 'tst', 'btst'):
+            out.append(f'| `${int(k.group(1), 16):06X}` | `${rom[int(k.group(1), 16)]:02X}` | `{a:06X}` `{i.mnemonic} {i.op_str}` |')
+    buried = buried_code(rom, t, kinds)
+    out += ['', '## 8. Code in untraced bytes', '', 'Routines that call each other and that the trace does not reach.', '',
+            '| From | To | Calls | Routines called | Other starts after an rts |', '|---|---|---|---|---|']
+    for mine, called, starts in buried:
+        ends = [x for c in mine for x in c]
+        show = lambda v: ', '.join(f'`{a:06X}`' for a in v[:16]) + (' ...' if len(v) > 16 else '')    # noqa: E731
+        out.append(f'| `{min(ends):06X}` | `{max(ends):06X}` | {len(mine)} | {show(called)} | {show(starts)} |')
     text = '\n'.join(out) + '\n'
     if len(sys.argv) > 2:
         open(sys.argv[2], 'w').write(text)
-        print(f'{sys.argv[2]}: {len(rows)} RAM candidates, {len(settings)} settings read')
+        print(f'{sys.argv[2]}: {len(rows)} RAM candidates, {len(settings)} settings read, {len(buried)} blocks of code in untraced bytes')
     else:
         print(text)
 
