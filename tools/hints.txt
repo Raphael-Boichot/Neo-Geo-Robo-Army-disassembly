@@ -28,3 +28,13 @@ resolved 1454 ; jump into the unrolled run of moves $153A-$15B9, distance comput
 resolved 1462 ; the same run, for the rest of the 32 moves
 entry 7010 ; palette editor of the developers: nothing calls it, found by reading, entered by force in MAME
 longtable EFE0 3 ; first of two tables loaded in a0 for the jmp at $EFDE (the other, $EFEC, when $104069 is set); its first routine ran in MAME
+address 97E2 ; address of the table of the places of the explosions, kept in $58(a4)
+address 2807E ; the same table
+address 26DCA ; the same kind of table, last boss
+address 28D5A ; the same kind of table, Robo Dog of area 6
+address 1DDFA ; table of the angles of the jump, read just after
+address 22912 ; table of the steps of the spider, read just after
+number 7246 ; place in the fix layer (video RAM $7002), not the address of a routine
+number 165F8 ; a speed ($400), not the address of a routine
+number 1664A ; four bytes of a table, not the address of a routine
+number 1750C ; code that nothing runs, left as data

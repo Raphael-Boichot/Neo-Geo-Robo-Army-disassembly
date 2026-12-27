@@ -37,24 +37,24 @@ addr,name,tag,note
 001C28,Boot_LoadPalettes,C,boot step 2
 001C66,Boot_End,C,boot step 3
 001C72,VBlank_ClearScreen,C,clears the picture when Screen_Off is set
-001E4A,Sprites_StartList,C,clears the list of the objects to draw
-001ED2,Object_Clear,C,clears the fields of an object
+001E4A,Sprite_StartList,C,clears the list of the objects to draw
+001ED2,Obj_Clear,C,clears the fields of an object
 001FA8,Player_StartPressed,C,accepts the start buttons allowed by the system ROM
 002048,Player_Start,C,puts one player into the game
 002138,Credits_InitHome,C,sets the credits of the home mode
 002162,Credits_UseHome,C,uses one credit of the home mode
-00229A,PlayerStatus_Tables,I,step tables of the six player statuses
-0022D4,PlayerStatus_WaitingSteps,I,player status 0: table of the routines of its steps
-00237C,PlayerStatus_PlayingSteps,I,player status 1: table of the routines of its steps
-002462,PlayerStatus_ContinueSteps,I,player status 3: table of the routines of its steps
+00229A,Player_StatusTables,I,step tables of the six player statuses
+0022D4,Player_StatusWaitingSteps,I,player status 0: table of the routines of its steps
+00237C,Player_StatusPlayingSteps,I,player status 1: table of the routines of its steps
+002462,Player_StatusContinueSteps,I,player status 3: table of the routines of its steps
 002538,Credits_PrintHome,C,writes the credits of the home mode
-0025B4,State_Continue,I,game state 8: continue screen
+0025B4,Continue_Run,I,game state 8: continue screen
 0025D2,Continue_Init,I,first step of the continue screen
 00262E,Continue_Countdown,I,counts down on the continue screen
 002724,Continue_ReadButtons,I,A button of the players who may continue
-0027AC,PlayerStatus_GameOverSteps,I,player status 4: table of the routines of its steps
-00289E,State_GameOver,C,game state 9
-00291E,PlayerStatus_NoneSteps,I,player status 5: table of the routines of its steps
+0027AC,Player_StatusGameOverSteps,I,player status 4: table of the routines of its steps
+00289E,GameOver_Run,C,game state 9
+00291E,Player_StatusNoneSteps,I,player status 5: table of the routines of its steps
 002924,Game_IsLastBossBeaten,C,tests stage 6 and Boss_Beaten
 002944,Text_PrintHexDigit,I,writes a digit
 002A14,Text_DrawMessage,I,"draws a short message, table at $71BF6"
@@ -66,23 +66,23 @@ addr,name,tag,note
 002CA4,Debug_Displays,C,displays chosen by the bits of Debug_Switches2 ($10E001): object types; text layer; view of player 1 and player 2 data
 002D72,Debug_ViewObject,I,writes the fields of one object in hexadecimal on the fix layer
 002DD6,Debug_PrintHex2,I,writes one byte in hexadecimal for the debug displays
-002EC0,State_TitleInit,C,game state 2: starts the scenes at number $10
-002ED0,State_IntroInit,C,game state 0
-002EE0,State_IntroRun,C,game states 1 and 3: runs the scene in Intro_Scene
-003100,Object_ClearAll,C,clears all the objects
+002EC0,Title_Init,C,game state 2: starts the scenes at number $10
+002ED0,Intro_Init,C,game state 0
+002EE0,Intro_Run,C,game states 1 and 3: runs the scene in Intro_Scene
+003100,Obj_ClearAll,C,clears all the objects
 00312E,Scene_CreateObject,C,makes an object of a scene
 0031F6,Scene_DrawObjects,C,draws the objects of a scene
 00322C,Scene_RunObjects,C,runs the objects of a scene
 003844,Time_ForPal,I,corrects a time for a PAL console
 003D72,DemoRecord_Start,I,game state $11: starts the recording of a demo
 003DA6,DemoRecord_Run,I,game state $12: plays the stage while the pads are recorded
-003E8E,State_None,I,game state $13: does nothing
+003E8E,Game_StateNone,I,game state $13: does nothing
 003E90,DemoRecord_SaveInputs,I,writes the pads of both players in the demo record
 003EE0,DemoRecord_SavePad,I,writes the pad of one player in the demo record
-003F0A,State_DemoInit,C,game state $C
-003F1E,State_DemoRun,C,game state $D: plays a recorded demo
+003F0A,Demo_Init,C,game state $C
+003F1E,Demo_Run,C,game state $D: plays a recorded demo
 003FF0,DemoRecord_PrintFrame,I,writes the frame number of the demo; no caller was found
-00445A,State_GameStart,C,game state $A: memory card and level select before the game
+00445A,Game_Start,C,game state $A: memory card and level select before the game
 0045F8,Card_Load,I,memory card: loads the saved game
 00478A,Card_Check,C,checks the answer of the memory card
 0047F4,Card_Command,C,calls CARD of the system ROM
@@ -91,27 +91,27 @@ addr,name,tag,note
 004A48,LevelSelect_Run,I,one frame of the level select
 004AB4,LevelSelect_MoveCursor,I,moves the cursor with the pad of one player
 004B00,LevelSelect_ReadCode,I,"follows the button code of the level select screen, table at $4B32"
-004BFC,State_HowToPlay,C,game state $E
+004BFC,HowToPlay_Run,C,game state $E
 004F6E,Fix_ClearBands,C,clears two bands of the fix layer
 004FC0,HowToPlay_Objects,C,runs the objects of the How to Play screen
-005962,Object_SetAnimation,C,starts the animation in d0 and d1
-005A92,Object_DrawLast,C,adds the object at the end of the list without sorting
-005AB4,Object_Draw,C,"adds the object to the list to draw, sorted by depth"
-005AC4,Object_InsertByDepth,C,puts the object in the list by its field 4
-005B12,Object_ScreenPosition,C,computes the place on the screen
-005C66,Object_Animate,C,one step of the animation of the object
-005D52,Object_Move,C,"moves the object with speed, acceleration and floor"
-005DA0,Object_IsOnScreen,C,tests whether the object is on the screen
-005DEC,Object_TestScreenEdges,C,"d0 = 1 left edge, -1 right edge"
-005E20,Object_LimitToScreen,C,keeps the object between the left and right edges
-005E5C,Object_LimitDepth,C,keeps the depth between $AC and $E0
-005EC2,Object_FindFreeEnemy,C,finds a free block among the enemies
-005EFA,Object_FindFreeEffect,C,finds a free block among the effects
-005F32,Object_SpeedFromAngle,C,turns a speed and an angle into X and Y
-005F66,Object_DistanceToP2,C,distance to player 2
-005F6C,Object_DistanceToP1,C,distance to player 1
-005F70,Object_DistanceTo,C,distance to the object in a register
-005FC2,Object_FindNearestPlayer,C,chooses the nearest player
+005962,Obj_SetAnimation,C,starts the animation in d0 and d1
+005A92,Obj_DrawLast,C,adds the object at the end of the list without sorting
+005AB4,Obj_Draw,C,"adds the object to the list to draw, sorted by depth"
+005AC4,Obj_InsertByDepth,C,puts the object in the list by its field 4
+005B12,Obj_ScreenPosition,C,computes the place on the screen
+005C66,Obj_Animate,C,one step of the animation of the object
+005D52,Obj_Move,C,"moves the object with speed, acceleration and floor"
+005DA0,Obj_IsOnScreen,C,tests whether the object is on the screen
+005DEC,Obj_TestScreenEdges,C,"d0 = 1 left edge, -1 right edge"
+005E20,Obj_LimitToScreen,C,keeps the object between the left and right edges
+005E5C,Obj_LimitDepth,C,keeps the depth between $AC and $E0
+005EC2,Obj_FindFreeEnemy,C,finds a free block among the enemies
+005EFA,Obj_FindFreeEffect,C,finds a free block among the effects
+005F32,Obj_SpeedFromAngle,C,turns a speed and an angle into X and Y
+005F66,Obj_DistanceToP2,C,distance to player 2
+005F6C,Obj_DistanceToP1,C,distance to player 1
+005F70,Obj_DistanceTo,C,distance to the object in a register
+005FC2,Obj_FindNearestPlayer,C,chooses the nearest player
 006002,Palette_LoadSet,C,loads the palette set in Palette_SetNumber
 006044,Palette_LoadSetFaded,C,loads a palette set at the level of Palette_FadeLevel
 00613A,Sound_PlayAtObject,C,plays a sound with the left or right place of the object
@@ -127,24 +127,24 @@ addr,name,tag,note
 006CDC,Stage_DrawName,C,writes the text of the stage
 006D7A,Debug_PrintHex4,I,writes four hexadecimal digits (scroll position)
 006DAA,Score_Draw,C,writes the scores and lives
-007010,PaletteEditor_Run,I,colour editor left in the program
-007106,PaletteEditor_ChangePalette,I,changes the palette number (PAL)
-007118,PaletteEditor_ChangeCode,I,changes the colour number (CODE)
-00712A,PaletteEditor_ChangeRed,I,changes R
-007136,PaletteEditor_ChangeGreen,I,changes G
-007142,PaletteEditor_ChangeBlue,I,changes B
-00714E,PaletteEditor_ChangeRgbBit,I,changes the RGB bit
-007162,PaletteEditor_ReadColour,I,"takes the chosen colour of the palette RAM apart into R, G, B and the RGB bit"
-0071BE,PaletteEditor_BuildColour,I,"puts R, G, B and the RGB bit together into a colour word"
-007208,PaletteEditor_WriteColour,I,writes the edited colour to the palette RAM
-007304,PaletteEditor_PrintValues,I,writes the values of the editor
-007354,PaletteEditor_PrintHex,I,writes one value of the editor in hexadecimal
-0073A2,State_StageInit,C,game state 4
-0073F2,State_Play,C,game state 5: runs the step in Game_SubState
-007420,Play_Setup,C,step 0 of the play state
-007686,Play_Frame,C,step 1 of the play state: one frame of the stage
-007874,Object_RunTable,I,routine of each object type
-007BF4,Play_StageClear,C,step 2 of the play state
+007010,PalEdit_Run,I,colour editor left in the program
+007106,PalEdit_ChangePalette,I,changes the palette number (PAL)
+007118,PalEdit_ChangeCode,I,changes the colour number (CODE)
+00712A,PalEdit_ChangeRed,I,changes R
+007136,PalEdit_ChangeGreen,I,changes G
+007142,PalEdit_ChangeBlue,I,changes B
+00714E,PalEdit_ChangeRgbBit,I,changes the RGB bit
+007162,PalEdit_ReadColour,I,"takes the chosen colour of the palette RAM apart into R, G, B and the RGB bit"
+0071BE,PalEdit_BuildColour,I,"puts R, G, B and the RGB bit together into a colour word"
+007208,PalEdit_WriteColour,I,writes the edited colour to the palette RAM
+007304,PalEdit_PrintValues,I,writes the values of the editor
+007354,PalEdit_PrintHex,I,writes one value of the editor in hexadecimal
+0073A2,Stage_Init,C,game state 4
+0073F2,Stage_Play,C,game state 5: runs the step in Game_SubState
+007420,Stage_PlaySetup,C,step 0 of the play state
+007686,Stage_PlayFrame,C,step 1 of the play state: one frame of the stage
+007874,Obj_RunTable,I,routine of each object type
+007BF4,Stage_PlayClear,C,step 2 of the play state
 007C6A,Player_Create,C,makes the object of one player
 007CB0,Enemy_Enter,C,chooses how an enemy comes in
 008304,Enemy_StartGroup,C,starts a group of enemies
@@ -159,26 +159,26 @@ addr,name,tag,note
 008FD2,Shadow_Create,C,makes the shadow of an object
 0090DC,Splash_Create,C,makes a splash of water
 009164,Debris_Run,C,runs the pieces of debris
-0092BA,Object_LoadSize,C,loads the size and hit data by type
-0092DC,Object_SetTypeAndSize,C,sets the type and loads its size
+0092BA,Obj_LoadSize,C,loads the size and hit data by type
+0092DC,Obj_SetTypeAndSize,C,sets the type and loads its size
 009372,KnockBack_Start,C,starts the movement after a hit
 0093A6,KnockBack_Step,C,one step of it
 0093C0,Fall_Start,C,starts a fall
 0093EC,Fall_Step,C,one step of the fall
 009402,Enemy_Remove,C,removes an enemy and counts it
 009A28,Debris_Create,C,makes the pieces of debris
-009BE0,PlayerStatus_NameEntrySteps,I,player status 2: table of the routines of its steps
+009BE0,Player_StatusNameEntrySteps,I,player status 2: table of the routines of its steps
 009D10,BestPlayers_Reset,C,fills the table with its first values
-00A1A8,State_BestPlayers,I,game state $B: table of the best players
+00A1A8,BestPlayers_Run,I,game state $B: table of the best players
 00A2E4,Score_Add,C,adds points to the score
 00A354,BestPlayers_Check,C,compares a score with the table
 00A4F4,ExtraLife_Init,C,sets the first score that gives a life
 00A528,ExtraLife_Test,C,gives a life when the score is reached
-00A5C6,State_StageClearInit,C,game state 6: prepares the scene between two stages
-00A70A,State_StageClearRun,C,game state 7: runs this scene
+00A5C6,Stage_ClearInit,C,game state 6: prepares the scene between two stages
+00A70A,Stage_ClearRun,C,game state 7: runs this scene
 00B0CE,Story_WriteText,C,writes the text of the story letter by letter
-00BD10,State_EndingInit,I,game state $F
-00BD3E,State_EndingRun,I,game state $10
+00BD10,Ending_Init,I,game state $F
+00BD3E,Ending_Run,I,game state $10
 00C0E0,Player1_Run,C,runs the object of player 1
 00D96C,Player2_Run,C,runs the object of player 2
 00DDFC,Player1_RunClimbing,C,player 1 in the climbing areas
@@ -247,7 +247,7 @@ addr,name,tag,note
 01E89A,TowerGorilla_Run,C,"Gorilla of area 6, type $9E"
 01EAD8,CarBoss_Run,C,"Car, boss of area 2, type $65"
 01F5CC,CarBoss_Missile,C,"its missile, type $A0"
-01F6BC,Object_ClearFields50,C,clears fields $50 to $6C and others of the object
+01F6BC,Obj_ClearFields50,C,clears fields $50 to $6C and others of the object
 01F71C,Enemy_CountByDifficulty,C,counts calls up to a limit taken from a table by the difficulty; d0 = 1 when it is reached
 020656,BubbleBot_Run,C,"Bubble-Bot, boss of area 5, type $68"
 020FF6,BubbleBot_WaterGun,C,"its stream of water, type $A1"
@@ -269,6 +269,6 @@ addr,name,tag,note
 029EE8,TowerCar_Run,C,"Car of area 6, type $C3"
 02AB4A,TowerCar_Tire,C,"tire thrown by this car, type $C4"
 02AD38,TowerOfficer_Run,C,"Officer of area 6, type $CA"
-02BFE4,Object_ClearFieldsF8,C,"clears fields $F8 to $FD, $B0 to $BA and others of the object"
+02BFE4,Obj_ClearFieldsF8,C,"clears fields $F8 to $FD, $B0 to $BA and others of the object"
 064902,Stage_SpawnLists,I,one list for each stage: number of the script for each position
 065088,Stage_SpawnScripts,I,addresses of the scripts read by Stage_Spawn

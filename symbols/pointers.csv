@@ -1,1 +1,31 @@
 start,count,step,reader,tag
+00229A,6,4,228E: step tables of the player statuses,I
+003262,15,4,3246: step tables of the objects of the scenes,I
+0039DE,2,4,"3964: texts of the demo, by Demo object",I
+00503E,27,4,"5018: tables of the objects of How to Play, by type then by $72",I
+0050B2,2,4,5018: the same tables,I
+005A2A,2,4,"59E6: scenes of How to Play, by country",I
+0065CE,3,4,6594: palette animations,I
+00667A,7,4,66D4: energy patterns,I
+006D48,4,4,6D2A: messages of the debug functions,I
+00727C,4,4,7242: texts of the palette editor,I
+00A952,6,4,"A8F8: texts of the scene between two stages, by stage",I
+00AC16,12,4,ABA8 and ABB6: big texts of the same scene,I
+00AE68,6,4,AE4A: palettes of the same scene,I
+00B25C,16,4,"B10A and B11A: story, Japanese then other countries",I
+00C006,10,4,BFD4: texts of the ending,I
+01B942,8,4,1B8F4: falling rocks,I
+01BACE,4,4,1BAB0: movement of a rock,I
+01BF1E,8,4,1BF00: movement of a piece of the fence,I
+01CB80,8,4,1CB56: movement of a piece of glass,I
+030000,30,4,6008: palette sets by lPaletteSetNumber,I
+0333D6,31,4,"5CDC: tiles of the pictures, by picture set",I
+0621F2,31,8,5CBC: animations by picture set,I
+064902,8,4,835C: scripts of each stage,I
+065088,320,4,837C: spawn scripts,I
+06F602,3,4,613E: sound codes by side of the screen,I
+06F8CC,1,4,6CDC: text of the stage,I
+06F9C8,2,4,"35BA: story of the intro, Japanese then other countries",I
+070470,102,4,2AE6: text blocks,I
+071BF6,9,4,2A22: messages,I
+071C9E,116,4,2A58: big texts,I

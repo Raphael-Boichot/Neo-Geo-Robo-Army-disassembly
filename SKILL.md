@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 5 (2026-12-27, with the names that the eight games share, found at step 6).
+Kit version 6 (2026-12-27, with the corrections made during step 7 and one style of names).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -58,8 +58,17 @@ Look in this order and stop at the first source that answers. The code decides: 
    Use the wiki's own names. Tag W, page in the note.
 4. GameFAQs (gamefaqs.gamespot.com), the guides of the game itself, for what is particular to it: enemies, bosses, stages, weapons, moves, items, codes.
    Read the guide once, write its names in `docs/game_terms.md` with the link, and work from that file. Tag I until the routine is seen in MAME with that enemy
-   or item on screen, then C. Take names and facts, never the text of a guide. When the site cannot be read, say so and go on: no invented names.
+   or item on screen, then C. Take names and facts, never the text of a guide. The site refuses automatic
+   reading: ask the owner to paste the guide, and go on meanwhile. No invented names.
 5. Otherwise a name for what the code does (`Object_MoveLeft`), or the automatic label. Never the UniBIOS.
+
+Style, the one of King of the Monsters 2, so that the repositories read alike:
+
+- Program: `Subject_WhatItDoes`, each part with a capital: `Player_Jump`, `Boss3_Setup`, `Stage_LoadPalette`. British spelling.
+- The same subject word in every game: `Game`, `Main`, `VBlank`, `Timer`, `Pad`, `Player`, `Enemy`, `Boss`, `Item`, `Stage`, `Obj`, `Sprite`, `Palette`, `Text`, `Math`,
+  `Sound`, `Card`, `Title`, `Intro`, `Demo`, `Ending`, `HowToPlay`, `SoundTest`, `PalEdit`. A character with a name takes it as subject (`Maxima_Punch`).
+- RAM: a letter for the size, then the name: `b` byte, `w` word, `l` long, `t` table or block (`bCoinSound`, `wPlayFrames`, `lScoreP1`, `tRanking`).
+- A name already given is changed only when it breaks these rules, in one batch, never one by one.
 
 ## Levels, one line per ROM in ROADMAP.md
 

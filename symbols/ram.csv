@@ -1,114 +1,114 @@
 addr,name,tag,note
-100000,Player1_Object,C,"object of player 1, $100 bytes"
-100100,Player2_Object,C,"object of player 2, $100 bytes"
-100200,Enemy_Objects,C,22 objects of $100 bytes
-101800,Effect_Objects,C,"objects of the effects, $100 bytes each"
-104000,Frame_Counter,C,counts the frames (long)
-104004,Boot_State,C,step of Boot_Run
-104006,Game_State,C,"number of the game state, table at $9E0"
-104008,Game_SubState,C,step inside the game state
-10400A,Sprites_Buffer1,C,"place of the sprites in video RAM, one half of the double buffer"
-10400C,Sprites_Buffer2,C,"place of the sprites in video RAM, the other half"
-10400E,Screen_Off,C,set to clear the picture
-104010,Frame_Wait,C,cleared by the vertical blank
-104011,Pause_Flag,C,set during the pause
-104014,Main_FrameCounter,C,counts inside the main loop
-104015,Palette_Busy,C,the palette buffer is being written
-104016,Auto_AnimationSpeed,C,speed of the automatic animation
-104017,Pad_P1Held,C,pad of player 1
-104018,Pad_P2Held,C,pad of player 2
-104019,Pad_StartSelectHeld,C,start and select buttons
-10401A,Pad_P1Pressed,C,buttons of player 1 pressed in this frame
-10401B,Pad_P2Pressed,C,buttons of player 2 pressed in this frame
-10401C,Pad_StartSelectPressed,C,start and select buttons pressed in this frame
-10401D,Pad_P1PreviousPressed,C,value of the frame before
-10401E,Pad_P2PreviousPressed,C,value of the frame before
-104024,Palette_BufferPointer,C,next place in the palette buffer
-104028,Stage_Number,C,stage 0 to 6; 7 is the ending
-10402A,Palette_FadeLevel,C,light level of the palettes
-10402C,Palette_SetNumber,C,palette set to load
-104030,Backdrop_Colour,C,colour behind the sprites
-104036,Boss_Beaten,C,the boss of the stage is beaten
-104037,Water_Area,C,set by the spawn script where the ground is water
-104038,Players_InGame,C,one bit for each player
-10403A,Random_Index,C,place in the random number table
-10403C,Spawn_Position,C,place in the list of the enemies of the stage
-10403E,Enemy_Group,C,current group of enemies
-10403F,Enemy_ActiveCount,C,number of active enemies
-104040,Enemy_AliveCount,C,number of enemies left
-104041,Spawn_GroupCount,C,place of the enemy among those that come in the same way
-104042,Spawn_LastEntrance,C,entrance of the enemy made before
-104044,Scroll_X,C,horizontal position of the camera
-104048,Scroll_Y,C,vertical position of the camera
-104066,Background_Request,C,number of the full background picture to load
-104069,Climbing_Area,C,set in the areas where the players climb (4 and 10)
-10406B,Scroll_Lock,C,stops the scrolling
-10406C,Shake_Strength,C,screen shake
-10406E,Shake_Offset,C,vertical offset added to the sprites
-104070,Shake_Request,C,starts the screen shake
-104071,Shake_Step,C,step of the screen shake
-104072,Sound_QueueWrite,C,write position
-104074,Sound_QueueRead,C,read position
-10407A,Palette_AnimationNumber,C,palette animation asked by a spawn script (word)
-10407B,Palette_AnimationNumberLow,C,low byte of Palette_AnimationNumber
-104082,PaletteEditor_Cursor,I,line chosen
-104084,PaletteEditor_Colour,I,colour word
-104086,PaletteEditor_Palette,I,palette number (PAL)
-104087,PaletteEditor_Code,I,colour number (CODE)
-104088,PaletteEditor_Red,I,R
-104089,PaletteEditor_Green,I,G
-10408A,PaletteEditor_Blue,I,B
-10408B,PaletteEditor_RgbBit,I,RGB bit
-104098,Debug_StageSelectOn,C,allows the stage choice during the pause
-106002,Intro_Scene,C,scene of the intro and title
-106003,Intro_Loops,C,counts the loops of the intro
-106005,LevelSelect_CodeStep,C,number of steps of the level select code already entered
-106006,Pause_Allowed,C,the pause is allowed
-1060D0,P1_Status,C,"status of player 1, 0 to 5"
-1060D1,P2_Status,C,"status of player 2, 0 to 5"
-1060D2,P1_SubStatus,C,step of the status
-1060D3,P2_SubStatus,C,step of the status
-1060D4,Player_Current,C,player whose status is running
-1060D6,Player_Timers,I,timers of the player status
-1060E0,Continue_State,C,step of the continue screen
-1060E1,GameOver_State,C,step of the game over screen
-1060E2,Continue_Seconds,I,seconds left
-1060E3,Continue_Frames,I,frames left in the second
-1060E6,Credits_HomeP1,C,credits of player 1 in the home mode
-1060E7,Credits_HomeP2,C,credits of player 2 in the home mode
-1060F0,GameStart_State,C,step of the memory card and level select screen
-106126,BestPlayers_State,C,step of the best players screen
-106128,BestPlayers_Timer,C,timer of the best players screen
-106158,HowToPlay_State,C,step of the How to Play screen
-106159,HowToPlay_Timer,C,timer of the How to Play screen
-1062B0,Ending_State,I,step of the ending
-1062C4,Demo_Flag,C,a demo is playing
-1062C6,Demo_Frame,C,frame of the demo
-1062C8,Demo_PositionP1,C,read position in the demo of player 1
-1062CC,Demo_PositionP2,C,read position in the demo of player 2
-1062D2,LevelSelect_Cursor,C,level chosen
-1062D3,LevelSelect_Difficulty,C,saved difficulty
-1062D4,SlowPlayer_NoScrollTimer,C,frames without scrolling; limit 1200
-1062D6,SlowPlayer_StageTimer,C,second timer of the same routine; 7200 frames
-1062D8,SlowPlayer_LastScrollX,C,scroll position of the last test
-1062E0,P1_NextBonusScore,C,score of the next extra life of player 1
-1062E8,P2_NextBonusScore,C,score of the next extra life of player 2
-1062F2,Spawn_ScriptNumber,C,spawn script read last
-108002,Sprites_List,C,"objects to draw, sorted by depth"
-108102,Palette_Buffer,C,colours to copy at the vertical blank
-10A102,Sound_Queue,C,"codes waiting for the Z80, 512 bytes"
-10E000,Debug_Switches1,C,debug byte 1; never set by the finished game
-10E001,Debug_Switches2,C,"debug byte 2: bits 4 and 5 view of player 2 and player 1 data, bit 6 text layer, bit 7 object types"
-10E056,Stage_Area,C,"area 0 to 12, half a stage each"
-10E082,BestPlayers_Table,C,"table of the best players, 8 bytes each"
-10E0D2,Demo_Number,C,demo to play
-10E0D4,Demo_RecordP1,I,recorded demo of player 1
-10E4D4,Demo_RecordP2,I,recorded demo of player 2
-10F000,SoundTest_State,C,state of the developer sound test
-10F002,SoundTest_PadsHeld,C,pads held
-10F004,SoundTest_PadsPressed,C,pads pressed in this frame
-10F006,SoundTest_PadsPrevious,C,pads of the frame before
-10F008,SoundTest_Mode,I,kind of sound code
-10F00A,SoundTest_Code,I,sound code shown
-10F00C,SoundTest_WaitFlag,C,cleared by the vertical blank to let the test go on
-10F00E,SoundTest_FrameCounter,I,counts the vertical blanks
+100000,tPlayer1Object,C,"object of player 1, $100 bytes"
+100100,tPlayer2Object,C,"object of player 2, $100 bytes"
+100200,tEnemyObjects,C,22 objects of $100 bytes
+101800,tEffectObjects,C,"objects of the effects, $100 bytes each"
+104000,lFrameCounter,C,counts the frames (long)
+104004,wBootState,C,step of Boot_Run
+104006,wGameState,C,"number of the game state, table at $9E0"
+104008,wGameSubState,C,step inside the game state
+10400A,wSpriteBuffer1,C,"place of the sprites in video RAM, one half of the double buffer"
+10400C,wSpriteBuffer2,C,"place of the sprites in video RAM, the other half"
+10400E,bScreenOff,C,set to clear the picture
+104010,bFrameWait,C,cleared by the vertical blank
+104011,bPauseFlag,C,set during the pause
+104014,bMainFrameCounter,C,counts inside the main loop
+104015,bPaletteBusy,C,the palette buffer is being written
+104016,bAutoAnimationSpeed,C,speed of the automatic animation
+104017,bPadP1Held,C,pad of player 1
+104018,bPadP2Held,C,pad of player 2
+104019,bPadStartSelectHeld,C,start and select buttons
+10401A,bPadP1Pressed,C,buttons of player 1 pressed in this frame
+10401B,bPadP2Pressed,C,buttons of player 2 pressed in this frame
+10401C,bPadStartSelectPressed,C,start and select buttons pressed in this frame
+10401D,bPadP1PreviousPressed,C,value of the frame before
+10401E,bPadP2PreviousPressed,C,value of the frame before
+104024,lPaletteBufferPointer,C,next place in the palette buffer
+104028,wStageNumber,C,stage 0 to 6; 7 is the ending
+10402A,bPaletteFadeLevel,C,light level of the palettes
+10402C,wPaletteSetNumber,C,palette set to load
+104030,wBackdropColour,C,colour behind the sprites
+104036,bBossBeaten,C,the boss of the stage is beaten
+104037,bWaterArea,C,set by the spawn script where the ground is water
+104038,bPlayersInGame,C,one bit for each player
+10403A,bRandomIndex,C,place in the random number table
+10403C,wSpawnPosition,C,place in the list of the enemies of the stage
+10403E,bEnemyGroup,C,current group of enemies
+10403F,bEnemyActiveCount,C,number of active enemies
+104040,bEnemyAliveCount,C,number of enemies left
+104041,bSpawnGroupCount,C,place of the enemy among those that come in the same way
+104042,bSpawnLastEntrance,C,entrance of the enemy made before
+104044,lScrollX,C,horizontal position of the camera
+104048,lScrollY,C,vertical position of the camera
+104066,bBackgroundRequest,C,number of the full background picture to load
+104069,bClimbingArea,C,set in the areas where the players climb (4 and 10)
+10406B,bScrollLock,C,stops the scrolling
+10406C,wShakeStrength,C,screen shake
+10406E,wShakeOffset,C,vertical offset added to the sprites
+104070,bShakeRequest,C,starts the screen shake
+104071,bShakeStep,C,step of the screen shake
+104072,wSoundQueueWrite,C,write position
+104074,wSoundQueueRead,C,read position
+10407A,wPaletteAnimationNumber,C,palette animation asked by a spawn script (word)
+10407B,bPaletteAnimationNumberLow,C,low byte of Palette_AnimationNumber
+104082,wPalEditCursor,I,line chosen
+104084,wPalEditColour,I,colour word
+104086,bPalEditPalette,I,palette number (PAL)
+104087,bPalEditCode,I,colour number (CODE)
+104088,bPalEditRed,I,R
+104089,bPalEditGreen,I,G
+10408A,bPalEditBlue,I,B
+10408B,bPalEditRgbBit,I,RGB bit
+104098,bDebugStageSelectOn,C,allows the stage choice during the pause
+106002,bIntroScene,C,scene of the intro and title
+106003,bIntroLoops,C,counts the loops of the intro
+106005,bLevelSelectCodeStep,C,number of steps of the level select code already entered
+106006,bPauseAllowed,C,the pause is allowed
+1060D0,bP1Status,C,"status of player 1, 0 to 5"
+1060D1,bP2Status,C,"status of player 2, 0 to 5"
+1060D2,bP1SubStatus,C,step of the status
+1060D3,bP2SubStatus,C,step of the status
+1060D4,bPlayerCurrent,C,player whose status is running
+1060D6,tPlayerTimers,I,timers of the player status
+1060E0,bContinueState,C,step of the continue screen
+1060E1,bGameOverState,C,step of the game over screen
+1060E2,bContinueSeconds,I,seconds left
+1060E3,bContinueFrames,I,frames left in the second
+1060E6,bCreditsHomeP1,C,credits of player 1 in the home mode
+1060E7,bCreditsHomeP2,C,credits of player 2 in the home mode
+1060F0,bGameStartState,C,step of the memory card and level select screen
+106126,bBestPlayersState,C,step of the best players screen
+106128,wBestPlayersTimer,C,timer of the best players screen
+106158,bHowToPlayState,C,step of the How to Play screen
+106159,bHowToPlayTimer,C,timer of the How to Play screen
+1062B0,bEndingState,I,step of the ending
+1062C4,bDemoFlag,C,a demo is playing
+1062C6,wDemoFrame,C,frame of the demo
+1062C8,lDemoPositionP1,C,read position in the demo of player 1
+1062CC,lDemoPositionP2,C,read position in the demo of player 2
+1062D2,bLevelSelectCursor,C,level chosen
+1062D3,bLevelSelectDifficulty,C,saved difficulty
+1062D4,wSlowPlayerNoScrollTimer,C,frames without scrolling; limit 1200
+1062D6,wSlowPlayerStageTimer,C,second timer of the same routine; 7200 frames
+1062D8,wSlowPlayerLastScrollX,C,scroll position of the last test
+1062E0,tP1NextBonusScore,C,score of the next extra life of player 1
+1062E8,tP2NextBonusScore,C,score of the next extra life of player 2
+1062F2,bSpawnScriptNumber,C,spawn script read last
+108002,tSpriteList,C,"objects to draw, sorted by depth"
+108102,tPaletteBuffer,C,colours to copy at the vertical blank
+10A102,tSoundQueue,C,"codes waiting for the Z80, 512 bytes"
+10E000,bDebugSwitches1,C,debug byte 1; never set by the finished game
+10E001,bDebugSwitches2,C,"debug byte 2: bits 4 and 5 view of player 2 and player 1 data, bit 6 text layer, bit 7 object types"
+10E056,bStageArea,C,"area 0 to 12, half a stage each"
+10E082,tBestPlayersTable,C,"table of the best players, 8 bytes each"
+10E0D2,bDemoNumber,C,demo to play
+10E0D4,tDemoRecordP1,I,recorded demo of player 1
+10E4D4,tDemoRecordP2,I,recorded demo of player 2
+10F000,wSoundTestState,C,state of the developer sound test
+10F002,wSoundTestPadsHeld,C,pads held
+10F004,wSoundTestPadsPressed,C,pads pressed in this frame
+10F006,wSoundTestPadsPrevious,C,pads of the frame before
+10F008,wSoundTestMode,I,kind of sound code
+10F00A,wSoundTestCode,I,sound code shown
+10F00C,wSoundTestWaitFlag,C,cleared by the vertical blank to let the test go on
+10F00E,wSoundTestFrameCounter,I,counts the vertical blanks

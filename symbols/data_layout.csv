@@ -1,1 +1,338 @@
 start,end,row,index,tag,fields
+000C70,000E70,16w,,I,"offsets in the unrolled loop, 16 lines by height"
+0015E0,0016E0,16b,,I,"one bit for each column kept, by width of the reduced sprite"
+001768,001778,8b,,I,tiles of the two calendar pictures
+0019AC,0019F3,text,,I,texts of the sound test
+0019F3,001A18,text,,I,blank text of the sound test
+001A18,001A38,8W,,I,step of the code by pad direction
+001AFE,001B10,text,,I,hexadecimal digits
+0020A6,0020C6,4b,,I,"players who may start, by their two statuses"
+002124,002138,4b,,I,"start buttons accepted, by player status"
+002286,00228C,8b,,I,"table read by $00226E, $002276"
+0022CE,0022D4,8b,,I,"table read by $0022B8, $0022C4"
+00250A,00250E,w,,I,place of the credits of player 1 and 2
+002574,002578,4w,,I,table read by $00256A
+0025AE,0025B4,8b,,I,"table read by $00258A, $002592"
+0026E8,002724,8b,,I,table read by $0026BA
+002898,00289E,8b,,I,"table read by $00286C, $002874"
+00296C,00297C,8b,,I,table read by $002960
+0029F0,002A00,8b,,I,table read by $002990
+002A00,002A14,4w,,I,table read by $002982
+002DF0,002E80,2w,,I,place in the fix layer of each value
+002E80,002EC0,2w,,I,place in the fix layer of each value
+003058,003098,8w,,I,colours of the backdrop when it flashes
+0030FC,003100,8b,,I,table read by $0030F4
+00317E,0031F6,w 2b 2w,,I,"object of a scene: picture set, animation, speed, two values"
+00330E,003316,2w,,I,places of the objects of the scenes
+003358,003388,2w,,I,places of the objects of the scenes
+00346A,003472,2w,,I,places of the objects of the scenes
+0037BE,0037CA,8b,,I,table read by $0037AA
+00388C,003892,8b,,I,table read by $003880
+0038FC,0038FD,8b,,I,table read by $0038EE
+0038FD,003900,8b,,I,table read by $0038F4
+003C06,003C1E,8b,,I,table read by $003BEE
+003C2C,003D72,16b,,I,"texts of the demo of the title: place in the line, negative bytes are operations"
+004074,00408C,w 2w,,I,"kind, X, Y of the objects of the first scene"
+00444A,00445A,8b,,I,table read by $00440A
+0048C6,0048EE,text,,I,name of the saved game
+004AFC,004B00,8b,,I,table read by $004AEE
+004B32,004B3A,8b,,I,table read by $004B1E
+004E80,004E8A,w,,I,place of the text in the fix layer
+004E8A,004E9A,16b,,I,start of the joystick picture by direction
+004E9A,004F06,6b,,I,"tiles of the joystick, 6 by 6"
+004F06,004F0A,2b,,I,start of the button picture
+004F0A,004F6E,4b,,I,tiles of the buttons
+0050F8,005100,4w,,I,table read by $0050D4
+005990,00599C,4b,,I,duration of each step of How to Play
+005A32,005A92,4b,,I,texts and steps of How to Play
+005B86,005C66,16b,,I,by object type: divides the shadow height
+006506,00650E,8b,,I,number of the first map of each stage
+0065DA,0065FC,2w,,I,"palette set, frames; $FFFF starts again"
+006696,0066CE,4w,,I,limits of energy for each pattern
+006712,006CDC,16w,,I,"palettes of the energy patterns, $FFFF ends a set"
+006D58,006D7A,text,,I,messages of the debug functions
+006F50,006F78,2w,,I,tiles of the ten digits
+006F78,006FA8,4w,,I,tiles of the full parts of the gauge
+006FA8,006FD8,4w,,I,tiles of the empty parts of the gauge
+006FD8,007010,2w,,I,"place in the fix layer, tile; negative ends"
+0070DE,0070EE,16b,,I,step of the value by pad direction
+00728C,007304,editor_text,,I,"line, column, then the text"
+007392,0073A2,text,,I,hexadecimal digits
+007616,007624,2b,,I,sound and automatic animation speed of each area pair
+007624,007632,14b,,I,background picture of each area
+007632,007640,14b,,I,by area: background effect
+007640,00764E,14b,,I,by area: climbing
+00764E,007686,2w b 3b,,I,"by area: X, Y of the camera, place in the spawn list"
+0084E8,008508,8b,,I,by difficulty: added to the three values of an enemy
+008508,008588,16b,,I,by stage: palette of each robot colour
+008820,008828,2w,,I,value of $9E by player
+009304,009334,8w,,I,object types that can be created by number
+0098C4,0098E4,2W,,I,place of each explosion
+009BDA,009BE0,8b,,I,table read by $009BCE
+009D22,009D72,2l,,I,first table of the best players
+009E84,009E88,w,,I,place of the name of each player
+009E88,009EB0,text,,I,letters of the names
+00A090,00A094,w,,I,place of the cursor
+00A094,00A0A8,text,,I,cursor
+00A0E4,00A0E8,w,,I,place of the rank
+00A0E8,00A160,text,,I,ranks
+00A2C0,00A2C6,2w,,I,place of a line of the table of the best players
+00A2C6,00A2CE,8b,,I,table read by $00A2AC
+00A4D2,00A4E6,w,,I,place of each line of the table
+00A51C,00A528,l,,I,score of the first extra life by setting
+00A5BA,00A5C6,l,,I,points between two extra lives by setting
+00A6A2,00A70A,2w,,I,objects of the scene between two stages
+00A806,00A812,4b,,I,animations of the players in this scene
+00A96A,00AB12,2w,,I,"texts of the scene: $F000 is a wait, else a letter"
+00ABF8,00ABFA,4w,,I,table read by $00ABA4
+00ABFA,00AC10,4w,,I,table read by $00ABB2
+00AC10,00AC16,8b,,I,table read by $00AB9C
+00AC46,00AD5A,8w,,I,"letters of the texts of the scene, $FFFF ends"
+00AE80,00AF88,palette_set,,I,palettes of the scene
+00B29C,00BD10,8w,,I,"story: letters, $Fxxx is an operation with its value"
+00BF76,00BF7C,6b,,I,animations of the ending
+00BF7C,00BF86,w,,I,times of the ending
+00BFF2,00C006,w,,I,time of each text of the ending
+00C02E,00C05A,16b,,I,"numbers of the big texts of the ending, $FF ends"
+00D582,00D588,2b,,I,animations by player
+00D69C,00D6AC,w 2w,,I,distance
+00D926,00D932,2W,,I,place of an effect
+00DDA4,00DDC4,4w,,I,table read by $00DD5E
+00E7E2,00E7E8,2b,,I,animations by player
+00EE08,00EE10,4w,,I,table read by $00EDEC
+00F1E6,00F1F6,2b 3w,,I,"animation, speed and values"
+00F44A,00F476,2W,,I,places of the carried object
+00F620,00F632,4w,,I,table read by $00F60C
+00F820,00F826,2b,,I,animations by player
+00FAF0,00FB02,4w,,I,table read by $00FADC
+00FBAE,00FBB4,2b,,I,animations by player
+010B2C,010B30,8b,,I,table read by $010AF6
+010CFE,010D7E,8b,,I,table read by $010CD6
+0113C6,0113CE,8b,,I,table read by $011378
+011AE6,011AF8,2w,,I,places
+011ED6,011F28,w 2b,,I,"picture, X, Y"
+011FB8,011FC6,w 2b,,I,"picture, X, Y, $FFFF ends"
+0127A2,0127B2,8b,,I,table read by $01279C
+012D40,012D41,8b,,I,table read by $012D2E
+012D41,012D50,8b,,I,table read by $012D36
+012F4E,012F56,8b,,I,table read by $012F3C
+01307A,01308A,4w,,I,table read by $0130C4
+013430,013482,w 2b,,I,"picture, X, Y"
+013618,013620,8b,,I,table read by $013604
+0139C0,0139D0,8b,,I,table read by $01399C
+013B2E,013B3E,4w,,I,table read by $013B04
+013EC6,013ECE,8b,,I,table read by $013EBE
+013FB4,013FC4,8b,,I,table read by $013F78
+0147DC,0147DD,8b,,I,table read by $0147B4
+0147DD,0147E0,8b,,I,table read by $0147BA
+014F3C,014F4C,16b,,I,steps by picture
+0151B4,0151CC,8b,,I,steps by distance
+015294,0152A4,8b,,I,table read by $01528E
+0152BA,0152BE,8b,,I,table read by $0152A8
+0152D8,0152DC,8b,,I,table read by $0152C6
+015488,01548C,8b,,I,table read by $015450
+01548C,01548E,4w,,I,table read by $015468
+01548E,015498,4w,,I,table read by $01547E
+0154F0,0154F4,8b,,I,table read by $0154AC
+015696,0156B6,8b,,I,table read by $015666
+0156B6,0156C6,8b,,I,table read by $015676
+0156C6,0156D6,8b,,I,table read by $01568E
+01586E,01588E,4w,,I,table read by $015834
+01588E,015896,8b,,I,table read by $015822
+015BAC,015BB8,2W,,I,places
+015D1A,015D22,w,,I,times
+015D22,015F42,2W,,I,places
+015FB6,015FC6,2W,,I,places
+01620E,016212,8b,,I,table read by $0161FC
+016296,0162A6,8b,,I,table read by $01627C
+01633A,016342,8b,,I,table read by $016304
+016584,016588,l,,I,table read by $016552
+016588,01658C,l,,I,table read by $016556
+01658C,016590,l,,I,table read by $01656E
+016590,016604,l,,I,table read by $016574
+016650,016654,8b,,I,table read by $016644
+0166FC,01670C,8b,,I,table read by $0166E4
+016862,016882,2b 3w,,I,"animation, side, angle and speeds"
+0168F2,016922,2W,,I,places
+016BA4,016BAC,8b,,I,table read by $016B9C
+016C10,016C16,4w,,I,table read by $016BEA
+016C16,016C1C,4w,,I,table read by $016C04
+016C1C,016C54,4w,,I,table read by $016BFC
+016D94,016DCC,4w,,I,table read by $016D66
+01706A,017076,2w,,I,speeds by step
+017076,01707A,l,,I,table read by $017020
+01707A,01708E,l,,I,table read by $017024
+0172EA,01732A,4l,,I,speeds and accelerations
+0174FC,01750A,14b,,I,sounds by step
+01757E,017584,4w,,I,table read by $017568
+0177AC,0177BC,8b,,I,table read by $017794
+017FA0,017FB2,6b,,I,"animation, speed and values"
+019894,0198A2,6b,,I,"animation, speed and values"
+01AEDA,01AEEC,6b,,I,"animation, speed and values"
+01B962,01BAA2,5w,,I,"X, Y and three values of a rock"
+01BADE,01BB0E,2l 2w,,I,"acceleration, speed, angle, speed"
+01BE9E,01BEAE,l,,I,table read by $01BE7E
+01BED2,01BEF2,l,,I,table read by $01BEBC
+01BF3E,01BF9E,2l 2w,,I,"acceleration, speed, angle, speed"
+01C716,01C73E,4w,,I,"wait, X, Y, Z"
+01CAEA,01CB0A,l,,I,table read by $01CACC
+01CB28,01CB48,l,,I,table read by $01CB18
+01CBA0,01CC00,2l 2w,,I,"acceleration, speed, angle, speed"
+01CEC8,01CED4,4w,,I,table read by $01CEF0
+01D162,01D172,8b,,I,table read by $01D132
+01D18A,01D19A,8b,,I,table read by $01D17E
+01D1B2,01D1C2,8b,,I,table read by $01D1A6
+01D9F6,01D9FE,8b,,I,table read by $01D9DC
+01DE28,01DE3A,w,,I,"angles, $00FF ends"
+01F51C,01F52C,8b,,I,"table read by $01EC10, $01EC5E"
+01F52C,01F54C,8b,,I,table read by $01ECDA
+01F54C,01F55C,8b,,I,table read by $01ED46
+01F55C,01F57C,8b,,I,table read by $01EC6E
+01F57C,01F5AC,8b,,I,table read by $01EC8E
+01F5AC,01F5BC,8b,,I,table read by $01F3D4
+01F5BC,01F5CC,8b,,I,table read by $01F3EE
+01F742,01F74A,8b,,I,limit by difficulty
+01F74A,01F752,8b,,I,limit by difficulty
+0203F8,020406,6b,,I,"animation, speed and values"
+020EF2,020F06,2w,,I,places
+020F06,020F16,8b,,I,table read by $0209BA
+020F16,020F36,8b,,I,table read by $0209D4
+020F36,020F46,8b,,I,table read by $020A0C
+020F46,020F56,8b,,I,table read by $020A26
+020F56,020F76,8b,,I,table read by $020A40
+020F76,020F86,8b,,I,table read by $02084C
+020F86,020F96,8b,,I,table read by $020862
+020F96,020FA6,8b,,I,table read by $020878
+020FA6,020FB6,8b,,I,table read by $02088E
+020FB6,020FC6,8b,,I,table read by $020E8E
+020FC6,020FD6,8b,,I,table read by $020A76
+020FD6,020FE6,8b,,I,table read by $020EAC
+020FE6,020FF6,8b,,I,table read by $020A90
+021980,021990,8b,,I,table read by $02194C
+0219A6,0219B6,8b,,I,table read by $02199C
+0219CC,0219DC,8b,,I,table read by $0219C2
+022208,022210,8b,,I,table read by $0221F2
+022454,022464,8b,,I,table read by $022406
+0224A2,0224B2,8b,,I,table read by $022470
+022942,02295C,4w,,I,"steps, times and values, 0 ends"
+022984,022994,4w,,I,table read by $022976
+02356C,02357A,3w,,I,"angle, time, animation; $FFFF ends"
+02357A,023588,3w,,I,"angle, time, animation; $FFFF ends"
+023588,023596,3w,,I,"angle, time, animation; $FFFF ends"
+023596,0235A4,3w,,I,"angle, time, animation; $FFFF ends"
+023D56,023D66,8b,,I,"table read by $022D32, $02390C"
+023D66,023D76,8b,,I,table read by $022DFC
+023D76,023D86,8b,,I,table read by $022E16
+023D86,023D96,8b,,I,table read by $022E30
+023D96,023DA6,8b,,I,table read by $022E5E
+023DA6,023DB6,8b,,I,table read by $022E78
+023DB6,023DC6,8b,,I,table read by $022EB0
+023DC6,023DD6,8b,,I,table read by $023378
+023DD6,023DE6,8b,,I,"table read by $023148, $023392"
+023DE6,023DF6,8b,,I,"table read by $023162, $023718"
+023DF6,023E06,8b,,I,"table read by $023102, $02333C"
+023E06,023E16,8b,,I,table read by $022CCA
+024B20,024BC8,4w,,I,table read by $024AB8
+025ACA,025ADA,8b,,I,"table read by $024EF0, $025240"
+025ADA,025AEA,8b,,I,table read by $024FAE
+025AEA,025AFA,8b,,I,table read by $024FC8
+025AFA,025B0A,8b,,I,table read by $024FE8
+025B0A,025B1A,8b,,I,table read by $025026
+025B1A,025B2A,8b,,I,table read by $025046
+025B2A,025B3A,8b,,I,table read by $025066
+025B3A,025B4A,8b,,I,"table read by $025A46, $025A8E"
+025B4A,025B5A,8b,,I,"table read by $025A60, $025AA8"
+025F50,025F90,2l w 3w,,I,"speeds, angle and values"
+026E90,026EA4,2W,,I,place of each explosion
+02704A,02705A,8b,,I,"table read by $026426, $026860"
+02705A,02706A,8b,,I,table read by $026232
+02706A,02707A,8b,,I,table read by $02624C
+02707A,02708A,8b,,I,table read by $026266
+02708A,02709A,8b,,I,table read by $0262AA
+02709A,0270AA,8b,,I,table read by $0262C4
+0270AA,0270BA,8b,,I,table read by $026466
+0270BA,0270CA,8b,,I,table read by $026480
+0270CA,0270DA,8b,,I,table read by $02649A
+0270DA,0270EA,8b,,I,table read by $0264FC
+0270EA,0270FA,8b,,I,table read by $026516
+0270FA,02710A,8b,,I,"table read by $0268A0, $026932"
+02710A,02711A,8b,,I,"table read by $0268BA, $02694C"
+02711A,02712A,8b,,I,"table read by $0268D4, $026966"
+027D6A,027D8C,2W,,I,"places, $FFFF ends"
+027D8C,027DAE,2W,,I,"places, $FFFF ends"
+027DAE,027DD8,2W,,I,"places, $FFFF ends"
+027DD8,027E02,2W,,I,"places, $FFFF ends"
+027E02,027E34,4w,,I,"movement, $FFFF ends"
+027E34,027E66,4w,,I,"movement, $FFFF ends"
+027E66,027E98,4w,,I,"movement, $FFFF ends"
+027E98,027ECA,4w,,I,"movement, $FFFF ends"
+02895C,02896A,3w,,I,"angle, time, animation; $FFFF ends"
+02896A,028978,3w,,I,"angle, time, animation; $FFFF ends"
+028978,028986,3w,,I,"angle, time, animation; $FFFF ends"
+028986,028994,3w,,I,"angle, time, animation; $FFFF ends"
+028E44,028E58,2W,,I,place of each explosion
+028F2A,028F3A,8b,,I,table read by $02844E
+028F3A,028F4A,8b,,I,table read by $0284A6
+028F4A,028F5A,8b,,I,table read by $0284C0
+028F5A,028F6A,8b,,I,table read by $0284E4
+028F6A,028F7A,8b,,I,"table read by $028728, $0287E8"
+02941E,02942E,8b,,I,table read by $0293F2
+029446,029456,8b,,I,table read by $02943A
+02946E,02947E,8b,,I,table read by $029462
+029DFE,029E20,w,,I,"angles, $00FF ends"
+029EDC,029EE8,2w,,I,places
+02AA9A,02AAAA,8b,,I,"table read by $02A004, $02A0CA"
+02AAAA,02AABA,8b,,I,"table read by $02A074, $02A15A"
+02AABA,02AACA,8b,,I,table read by $02A1D2
+02AACA,02AADA,8b,,I,table read by $02A1EC
+02AADA,02AAFA,8b,,I,table read by $02A0DE
+02AAFA,02AB2A,8b,,I,table read by $02A104
+02AB2A,02AB3A,8b,,I,table read by $02A87C
+02AB3A,02AB4A,8b,,I,table read by $02A8A0
+02C01E,02C02E,8b,,I,"table read by $02AF92, $02B4A6"
+02C02E,02C03E,8b,,I,table read by $02B05A
+02C03E,02C04E,8b,,I,table read by $02B074
+02C04E,02C05E,8b,,I,table read by $02B08E
+02C05E,02C06E,8b,,I,table read by $02B0B6
+02C06E,02C07E,8b,,I,table read by $02B0D0
+02C07E,02C08E,8b,,I,table read by $02B108
+02C08E,02C09E,8b,,I,table read by $02B5C4
+02C09E,02C0AE,8b,,I,"table read by $02B35A, $02B5DE"
+02C0AE,02C0BE,8b,,I,table read by $02B5F8
+02C0BE,02C0CE,8b,,I,"table read by $02B374, $02B968"
+02C0CE,02C0DE,8b,,I,"table read by $02B316, $02B586"
+02C0DE,02C0EE,8b,,I,table read by $02AF2C
+030078,0313F4,palette_set,,C,"palette number, then 15 colours; $FFFF ends a set"
+0313F4,0333D6,16w,1@0,C,"first contents of the 256 palettes, copied at the start: palette number, 15 colours. The last row goes on in the next table"
+033452,0531F2,16w,,I,"tiles of the pictures: bit 15 flips the tile, bits 0-14 its number. Column by column"
+0531F2,05C1F2,16w,,I,"tile map of the backgrounds: bits 0-12 tile, bit 13 to 15 flip and animation"
+05C1F2,0621F2,16b,10@0,I,"palette of each tile, by tile number"
+0621F2,0622EA,p 2w,1@0,C,"animations of a picture set, width and height of its pictures in tiles"
+0622EA,064002,4w,,I,"one animation: picture numbers and flags (bit 15 end, bit 14 loop, bit 13 attack, bit 11 event)"
+064002,064102,8w,8@20,C,"picture set by object type, from type $20"
+064102,064902,16b,1@20,C,"eight pairs (animation, speed) by object type, from type $20"
+064922,065088,8w,,C,number of the spawn script for each position of the stage
+065588,0674CE,spawn_script,,C,"scripts of Stage_Spawn. Object: operation, entrance, type - $20, X/16, Y, Z/16, bonus of $D4, energy, damage, palette, $D7, group"
+0674CE,06B2CE,16w,,C,place of each picture in the tiles of its set: 256 words for each picture set
+06B2CE,06B34A,q,1@0,C,"hit boxes by picture set; top bit set: one box for each picture, clear: two boxes"
+06B34A,06D28A,4W,,I,"hit box: left, bottom, right, top (signed)"
+06D28A,06DA82,4W,1@0,I,hit box of a player by picture
+06DA82,06E182,4w,1@0,C,"by object type: half width, height, depth, value of $D0"
+06E182,06E482,4W,1@0,C,attack box by attack number (signed)
+06E482,06E602,4b,1@0,C,"by attack number: values of $D1, $E6, $ED and $9F of the attacker"
+06E602,06EA02,16b,,C,"recorded demo: pairs (pad, number of frames), player 1, first demo"
+06EA02,06EE02,16b,,C,"recorded demo: pairs (pad, number of frames), player 2, first demo"
+06EE02,06F202,16b,,C,"recorded demo: pairs (pad, number of frames), player 1, second demo"
+06F202,06F602,16b,,C,"recorded demo: pairs (pad, number of frames), player 2, second demo"
+06F60E,06F8CC,8w,,C,"sound code by sound number, one table for each side of the screen"
+06F8D0,06F9C8,stage_name,,C,text of the stage
+06F9D0,06FC22,8w,,I,"story of the intro: big letters, a negative word ends it"
+06FC22,070018,8w,8@0,C,first tile of each big letter; $FFnn: letter nn of the next table
+070018,070470,4w,1@0,C,the four tiles of a big letter
+070608,071BF6,text_block,,C,texts of Text_Draw
+071C1A,071C9E,message,,C,texts of Text_DrawMessage
+071E6E,0727BE,big_text,,C,texts of Text_DrawBig
+0727BE,072DBE,8b,1@20,I,"by object type from $20: how the object explodes (width, height, delay and pieces)"
+072DBE,072E9E,8w,8@60,I,"offset of the explosions by object type, from type $60"
+072E9E,072F9E,16b,10@0,C,number of the score by object type
+072F9E,072FF0,8w,8@0,C,scores in decimal digits; $FFFF is 100000

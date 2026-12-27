@@ -69,9 +69,9 @@ class Layout(Records):
                 raise SystemExit(f'data_layout.csv: the rows of {r["start"]} end at {a:06X}, not {end:06X}')
         self.order = sorted(self.rows)
         for a, (text, _) in self.rows.items():
-            if 'l' not in text and 'p' not in text and 'q' not in text:
-                self.no_long.update(range(a, a + sum(SIZES[c] for c in text)))
             for c in text:
+                if SIZES[c] < 4:                                 # words and bytes, also beside a pointer: two of them are never an address
+                    self.no_long.update(range(a, a + SIZES[c]))
                 if c == 'p':
                     self.pointers.append(a)
                 if c == 'q':

@@ -98,6 +98,14 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
         if any(list(r) != ['name', 'value', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['value'] or '') for r in rows):
             bad('symbols', f'{path}: columns or value')
         continue
+    if path == 'symbols/shared_names.csv':          # names for several games (tools/common_names.py): unique inside each set only
+        keys = [(r['set'], k, (r[k] or '').upper()) for r in rows for k in ('addr', 'name')]
+        if any(list(r) != ['set', 'addr', 'name', 'tag', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['addr'] or '') or r['tag'] not in ('W', 'C', 'I', '?')
+               for r in rows) or len(set(keys)) != len(keys):
+            bad('symbols', f'{path}: columns, address, tag, or an address or name twice in a set')
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows')
+        continue
     if path in LAYOUTS:
         key, cols = LAYOUTS[path]
         last = -1
@@ -247,7 +255,7 @@ ALL_NAMES = set(ALL_NAMES) | {r['name'] for r in table('m1/names.csv')}     # ro
 TOOL_WORDS = set()
 for t in [p for kind in ('lua', 'sh', 'py') for p in glob.glob(f'{HERE}/*.{kind}')] + [os.path.join(config.REPO, 'Makefile')]:
     TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
-NOT_SYMBOLS = set()
+NOT_SYMBOLS = {'Object_MoveLeft', 'Subject_WhatItDoes', 'Player_Jump', 'Boss3_Setup', 'Stage_LoadPalette', 'Maxima_Punch'}      # examples of SKILL.md
 cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
 missing = {}
 for doc in DOCS:

@@ -1,1 +1,58 @@
 start,file,description
+000000,header.s,"vectors, cartridge header and security code"
+0007C0,main.s,"USER entry, main loop, vertical blank, sprites and background"
+001778,sound_test.s,developer sound test
+001B60,boot.s,"start of the game, sprite list, clearing of an object"
+001FA8,player_status.s,"start buttons, credits, player status, continue and game over"
+002A14,text.s,"texts, big letters, fix layer"
+002CA4,debug.s,debug displays
+002ED0,intro.s,"title, intro and story scenes"
+003D72,demo.s,recorded demos and their recorder
+004030,intro_stage1.s,objects of the start of area 1
+00445A,game_start.s,memory card and level select
+004BFC,how_to_play.s,How to Play screen
+005A92,object.s,"drawing, animation, movement, search of a free object, mathematics, sound queue"
+006292,scroll.s,"scrolling, screen shake, palette animation"
+006CDC,hud.s,"scores, lives, energy, texts of the stage"
+007010,palette_editor.s,palette editor left in the program
+0073A2,stage.s,"stage set-up and frame, table of the routines of the objects"
+007CB0,spawn.s,"entrances of the enemies, spawn scripts"
+0085E6,collision.s,"attacks, hit boxes, solid objects"
+008F36,effects.s,"shadows, splashes, size by type, explosions, debris"
+009BE0,best_players.s,"names, table of the best players, scores and extra lives"
+00A5C6,stage_clear.s,"scene between two stages, story"
+00BD10,ending.s,ending
+00C0E0,player1.s,player 1
+00D96C,player2.s,player 2
+00DDFC,players_climbing.s,the players on the ropes
+00EE4A,weapons.s,"objects thrown, arms, barrels, cars and small effects"
+010258,eagles.s,"small objects, eagles and their children"
+011264,dogs.s,dogs and motorcycles
+012026,robots_special.s,"pyro bots, robots on the ropes, shooting eyes"
+012B86,bats_mines.s,"bats, water craft, mines"
+013DE2,boss_eagle.s,Eagle
+014BF6,boss_jeep.s,"Jeep, items"
+016134,stage_objects.s,"lizards, jet, bombs, truck robots"
+017584,robots.s,"robots, shooter, kicking and boxer robots"
+01A734,scuba_bots.s,scuba bots
+01B054,scenery.s,"throwers, beams, fences, doors, prisons, windows"
+01CD8C,boss_robo_dog.s,Robo Dog
+01DF5E,boss_gorilla.s,Gorilla
+01EAD8,boss_car.s,Car
+020656,boss_bubble_bot.s,Bubble-Bot
+0213CE,spiders.s,spiders
+022994,boss_officer.s,Officer and his shot
+023EE4,boss_commando.s,Commando
+024D8E,boss_frog.s,Frog
+025FDE,boss_master_bot.s,Master-Bot and the Professor
+0282A0,boss_tower.s,"Officer, Car and Robo Dog of area 6"
+030000,data_palettes.s,palettes
+0333D6,data_pictures.s,tiles of the pictures
+0531F2,data_backgrounds.s,"maps of the backgrounds, palette of each tile"
+0621F2,data_animations.s,animations and first picture of each object type
+064902,data_spawn.s,spawn lists and scripts
+0674CE,data_picture_index.s,place of each picture
+06B2CE,data_hit_boxes.s,"hit boxes, attack boxes, size of each object type"
+06E602,data_demos.s,recorded demos
+06F602,data_text.s,"sound codes, texts, letters"
+0727BE,data_values.s,explosions and scores
