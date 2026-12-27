@@ -240,12 +240,20 @@
 	.equ	ram_1062D8,0x1062D8
 	.equ	ram_1062E0,0x1062E0
 	.equ	ram_1062E8,0x1062E8
+	.equ	ram_1062F0,0x1062F0
+	.equ	ram_1062F1,0x1062F1
 	.equ	ram_1062F2,0x1062F2
 	.equ	ram_106302,0x106302
 	.equ	ram_106306,0x106306
 	.equ	ram_108000,0x108000
 	.equ	ram_108002,0x108002
 	.equ	ram_108102,0x108102
+	.equ	ram_108A04,0x108A04
+	.equ	ram_108A08,0x108A08
+	.equ	ram_108A14,0x108A14
+	.equ	ram_108ACE,0x108ACE
+	.equ	ram_108ACF,0x108ACF
+	.equ	ram_108AD0,0x108AD0
 	.equ	ram_10A102,0x10A102
 	.equ	ram_10E000,0x10E000
 	.equ	ram_10E001,0x10E001

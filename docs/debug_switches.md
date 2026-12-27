@@ -1,6 +1,6 @@
 # Debug switches
 
-RAM bytes and DIP switches that the finished game tests and never sets. Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
+RAM bytes and DIP switches that the finished game tests and never sets, in home (AES) and in arcade (MVS) mode. What one of the two modes shows normally is not hidden. Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
 
 `$10E000` and `$10E001` are the start of the backup RAM block named in the header (`$10E`). The game clears both at start (`$0008B2`), after that it only
 tests them; the one exception is bit 6 of `$10E001`, which clears itself. Forced runs: MAME `roboarmy`, Europe system ROM, byte held from frame 2600.
@@ -25,6 +25,9 @@ tests them; the one exception is bit 6 of `$10E001`, which clears itself. Forced
 
 Opened by P1 Select with bit 4 of `$10E000`. Up, Down, Left and Right change the code, C goes through NORMAL, PCM A, PCM B, CLEAR and FADE, A plays,
 Select leaves. The game is stopped meanwhile. The buttons are read in the code; the forced run shows the screen, the mode and the code changing.
+
+The other program dump of the set (`roboarmya/032-epr.p1`) differs only by this: the call `jsr $001A38` at `$000F3A`, which reads the buttons and the timer
+interrupt for the sound test, is replaced by three `nop`. The sound test cannot open in that version (read by comparing the files, not run).
 
 ## Development tools that nothing calls
 

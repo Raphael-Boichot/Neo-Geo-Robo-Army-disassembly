@@ -1,5 +1,5 @@
 ; tracer hints, one per line: KIND ADDR ; reason
-; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner, noreturn, a4
+; entry, data ADDR [END] (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner ADDR [REGISTER, default a0], noreturn, a4
 ; inline ADDR BYTES [OFFSET ...] and inlinetext ADDR SKIP END [CODE=EXTRA ...]: routines that read their arguments behind the call (tools/trace.py, load_hints)
 ; --- Robo Army
 longtable2 229A ; player state (jmp at $2298): $1060D0/D1 selects one of 6 tables, $1060D2/D3 the routine in it

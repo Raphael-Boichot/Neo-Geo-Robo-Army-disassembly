@@ -2,17 +2,28 @@
 
 Every tool of the shared kit takes its game-specific values from here, so that the tools stay identical in all the repositories.
 GAME_JSON=<file> selects another file (tests, other builds of the same game).
+
+A game with two different programs (AES and MVS dumps, revisions) keeps one folder per extra version, with its own game.json, roms.sha1,
+hints.txt, symbols/, src/, docs/ and coverage/. Its Makefile has these lines, and `make -C <folder> check` works as in the root:
+  export GAME_DIR := $(CURDIR)
+  T := ../tools
+  HINTS := hints.txt
+  include ../Makefile
+GAME_DIR is that folder; without it everything is read at the root of the repository. The tools and symbols/bios/ are shared, never copied.
 """
 import json
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.environ.get('GAME_DIR') or REPO)      # folder of the version being worked on
+HINTS = os.path.join(ROOT, 'hints.txt') if ROOT != REPO else os.path.join(REPO, 'tools', 'hints.txt')
 PATH = os.environ.get('GAME_JSON') or os.path.join(ROOT, 'game.json')
 DEFAULTS = {
     'title': 'Neo Geo game',
     'set': '',                      # MAME set name
     'program': [],                  # [file, size] of the P ROMs, in the order they are joined (linear, up to 1 MB)
     'banks': [],                    # P ROMs switched at $200000: not traced yet, listed so that nobody forgets them
+    'builds': {},                   # other versions of the game (AES program, revision, prototype): tools/port.py
     'size': None,                   # bytes of the joined program; default: the size of the file given to the tool
     'base_register': 'a5',          # register that holds the base of the work RAM for the whole program ('a6' in Magician Lord)
     'a5_base': None,                # address held in it; default: the `lea $10xxxx,a5` that makes more than half of them, else none
@@ -26,6 +37,8 @@ DEFAULTS = {
                                     # 'fields': decided by the object field that receives it (pointer_fields)
     'state_field': r'(\$[0-9a-f]+)?\(a6\)',   # regular expression: where `move.l #routine` stores the next routine of an object
     'pointer_fields': [], 'pointer_or_number_fields': [], 'speeds': [], 'data_register_pointers': [],
+    'cover_runs': {},               # more runs for `mame.py cover`: {name: {variable of mame_run.lua: value}}, for instance a forced start on each stage;
+                                    # LAST = its length in frames. A run that writes in memory is forced: name it forced_...
     'speculative_pointers': 'movea',  # 'movea' or 'all': immediates followed by the speculative pass
 }
 

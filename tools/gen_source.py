@@ -466,7 +466,8 @@ class Gen:
             if kinds[off] == 'C':
                 ins = self.t.insn[addr]
                 if addr in fallback:
-                    words = ','.join(f'0x{ins.bytes[i]:02X}{ins.bytes[i + 1]:02X}'
+                    raw = self.rom[off:off + ins.size]     # not ins.bytes: decode() may have read a cleaned copy
+                    words = ','.join(f'0x{raw[i]:02X}{raw[i + 1]:02X}'
                                      for i in range(0, ins.size, 2))
                     c = S.COMMENTS.get(addr)
                     L.append(f'\tdc.w\t{words}\t| {addr:06X}: {ins.mnemonic} {ins.op_str}' + (f'  {c}' if c else ''))

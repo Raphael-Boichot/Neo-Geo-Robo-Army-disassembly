@@ -39,7 +39,10 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import config    # noqa: E402
+
+ROOT = config.ROOT        # GAME_DIR=<folder> checks another version of the game
 ap = argparse.ArgumentParser()
 ap.add_argument('--rom', default=os.path.join(ROOT, 'build', 'prom.mame'))
 ap.add_argument('--roundtrip', action='store_true')
@@ -77,7 +80,9 @@ def tracked():
     return [p for p in out.split('\0') if p]
 
 
-DOCS = sorted(p for p in tracked() if p.endswith('.md'))
+FILES = tracked()
+VERSIONS = tuple(os.path.dirname(p) + '/' for p in FILES if os.path.basename(p) == 'game.json' and os.path.dirname(p))   # checked by their own run
+DOCS = sorted(p for p in FILES if p.endswith('.md') and not p.startswith(VERSIONS))
 HAVE_ROM = os.path.exists(A.rom)
 
 # ------------------------------------------------------------------ symbols
@@ -181,7 +186,7 @@ def facts():
         if {r[:5] for r in lists[0]} & {r[:5] for r in lists[1]}:
             bad('facts', 'docs/unreached: a tile is in both lists')
     if HAVE_ROM:
-        out = subprocess.run([sys.executable, 'tools/stats.py', A.rom], capture_output=True, text=True).stdout
+        out = subprocess.run([sys.executable, os.path.join(HERE, 'stats.py'), A.rom], capture_output=True, text=True).stdout
         pats = {'instructions': r'instructions (\d+), tables',
                 'speculative': r'speculative entries (\d+)',
                 'labels': r'L3 labels (\d+)',
@@ -240,7 +245,7 @@ for doc in DOCS:
 ALL_NAMES = set(ALL_NAMES) | {r['name'] for r in table('m1/names.csv')}     # routines of the sound program
 # names that are not symbols: tool parameters (any word that tools/ itself uses) and file names of other repositories
 TOOL_WORDS = set()
-for t in glob.glob('tools/*.lua') + glob.glob('tools/*.sh') + glob.glob('tools/*.py') + ['Makefile']:
+for t in [p for kind in ('lua', 'sh', 'py') for p in glob.glob(f'{HERE}/*.{kind}')] + [os.path.join(config.REPO, 'Makefile')]:
     TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
 NOT_SYMBOLS = set()
 cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
@@ -345,7 +350,7 @@ if A.roundtrip:
         bad('source', f'--roundtrip needs the ROM ({A.rom})')
     else:
         with tempfile.TemporaryDirectory() as tmp:
-            r = subprocess.run([sys.executable, 'tools/gen_source.py', A.rom, tmp, 'tools/hints.txt'],
+            r = subprocess.run([sys.executable, os.path.join(HERE, 'gen_source.py'), A.rom, tmp, config.HINTS],
                                capture_output=True, text=True)
             diff = [os.path.basename(p) for p in glob.glob('src/*')
                     if not os.path.exists(os.path.join(tmp, os.path.basename(p)))
@@ -356,7 +361,7 @@ if A.roundtrip:
                 bad('source', 'src/ is not what gen_source.py writes: ' + ', '.join(sorted(diff)))
             else:
                 ok('source', 'src/ is fresh')
-        r = subprocess.run([sys.executable, 'tools/build.py', 'program'], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), 'program'], capture_output=True, text=True)
         if r.returncode or 'OK' not in r.stdout or 'DIFF' in r.stdout:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])
         else:

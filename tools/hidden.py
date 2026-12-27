@@ -15,9 +15,11 @@ Usage: hidden.py <build/prom.mame> [report.md]
    $DB at $0000FF of Magician Lord. Try it with ROMPOKES of mame_run.lua.
 8. Code in bytes that the trace took for data: tools of the developers that nothing calls and nothing points to, such as the palette editor and the
    sound test of Cyber-Lip. Read each block, then add its entries to tools/hints.txt.
+9. The same for single routines that call only known code.
 
 Everything here is a candidate, tag ?. In the documentation, keep three separate lists: debug switches (RAM or DIP switches that the
-game never sets), genuine menus, and codes that a player can enter.
+game never sets), genuine menus, and codes that a player can enter. What is reached normally in one mode, AES or MVS, is genuine: hidden means
+reachable in neither (Magician Lord has two programs: judge each on its own).
 """
 import os
 import re
@@ -25,6 +27,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
 import gen_source as G  # noqa: E402
 import symbols as S     # noqa: E402
 import trace as T       # noqa: E402
@@ -196,9 +199,51 @@ def buried_code(rom, t, kinds):
     return out
 
 
+def leftovers(rom, t, kinds, last=400):
+    """Untraced routines that only call known code, so that nothing in buried_code shows them (the stage skip of Cyber-Lip at $0032BC):
+    [(start, rts, instructions, calls)]. From each rts in untraced bytes, the longest stretch before it that reads as code down to that rts."""
+    found, floor = [], 0
+    for o in range(0x200, T.SIZE - 1, 2):
+        if kinds[o] != 'D' or rom[o:o + 2] != b'\x4e\x75':
+            continue
+        low = o
+        while low - 2 >= max(floor, 0x200) and o - low < 2 * last and kinds[low - 2] == 'D':
+            low -= 2
+        best = None
+        for start in range(low, o, 2):
+            a, body = T.BASE + start, []
+            while a < T.BASE + o:
+                i = t.decode(a)
+                if i is None:
+                    break
+                body.append(i)
+                a += i.size
+            if a != T.BASE + o or len(body) < 4:
+                continue
+            inside, good, calls = {i.address for i in body} | {a}, True, []
+            for i in body:
+                mn, v = i.mnemonic, t.branch_target(i) if i.mnemonic[0] in 'bd' and i.op_str and i.operands else None
+                if mn in ('jsr', 'jmp') or mn.startswith('bsr'):
+                    v = v if v is not None else t.ea_target(i)[0]
+                    if v is not None:
+                        calls.append(v)
+                        good &= v in t.insn or 0xC00000 <= v < 0xC20000 or v in inside
+                elif v is not None:
+                    good &= v in inside or v in t.insn
+            ram = any(re.search(r'\$10[0-9a-f]{4}\.l', absolute(i)) for i in body)
+            plain = body[0].mnemonic.startswith(('lea', 'move', 'tst', 'cmpi', 'btst', 'clr', 'jsr', 'bsr'))
+            if good and plain and (calls or ram) and not (body[0].mnemonic == 'move.b' and body[0].op_str == 'd0, d0'):
+                best = (T.BASE + start, T.BASE + o, len(body), calls)
+                break
+        if best:
+            found.append(best)
+        floor = o + 2
+    return found
+
+
 def main():
     rom = G.swap(open(sys.argv[1], 'rb').read())
-    t = T.trace(rom, T.load_hints(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hints.txt')))
+    t = T.trace(rom, T.load_hints(config.HINTS))
     G.setup(rom, t)
     kinds, _ = T.summary(rom, t)
     out = ['# Hidden features: candidates', '', 'Written by `tools/hidden.py`. Every line is a candidate (?) until it is read in the code and tried in MAME.', '']
@@ -267,7 +312,10 @@ def main():
             out.append(f'| `${T.BASE + mm.start():06X}` | {mm.group().decode().replace("|", " ").strip()} |')
     out += ['', '## 5. Code that nothing calls', '', '| Entry | Instructions | Buttons read | Texts |', '|---|---|---|---|']
     rows5 = []
-    for a in sorted({a for a, _ in t.speculative if a in t.insn}):
+    # an entry whose address stands somewhere in the data is the member of a table that the tracer did not follow: it can be called
+    loose = sorted({a for a, _ in t.speculative if a in t.insn})
+    named = {v for o in range(0x200, len(rom) - 3, 2) if t.owner[o] is None for v in (int.from_bytes(rom[o:o + 4], 'big'),)} & set(loose)
+    for a in [a for a in loose if a not in named]:
         body = orphan_body(t, a)
         texts = []
         for i in body:
@@ -280,7 +328,7 @@ def main():
         rows5.append((-(bool(texts) * 2 + pads5), -len(body), a, pads5, texts))
     for _, n, a, pads5, texts in sorted(rows5)[:40]:
         out.append(f'| `{a:06X}` | {-n} | {"yes" if pads5 else "no"} | {", ".join(dict.fromkeys(texts))[:120]} |')
-    out += [f'', f'{len(rows5)} entries in all, the 40 most promising above.', '', '## 6. Tests of the buttons', '',
+    out += ['', f'{len(rows5)} entries in all, the 40 most promising above. {len(named)} more have their address in a table and are left out.', '', '## 6. Tests of the buttons', '',
             'Pads and copies: ' + ', '.join(f'`${v:06X}`' for v in sorted(pad_ram - PADS)) + ' and those of the system ROM' + '.', '', '| Address | Test |', '|---|---|']
     for a in sorted(t.insn):
         i = t.insn[a]
@@ -300,10 +348,16 @@ def main():
         ends = [x for c in mine for x in c]
         show = lambda v: ', '.join(f'`{a:06X}`' for a in v[:16]) + (' ...' if len(v) > 16 else '')    # noqa: E731
         out.append(f'| `{min(ends):06X}` | `{max(ends):06X}` | {len(mine)} | {show(called)} | {show(starts)} |')
+    left = leftovers(rom, t, kinds)
+    out += ['', '## 9. Uncalled routines in untraced bytes that call or use known things', '',
+            'The start is a guess: data just before the routine can read as code. Add the right start to tools/hints.txt.', '',
+            '| Start | rts | Instructions | Calls |', '|---|---|---|---|']
+    for a, e, n, calls in left:
+        out.append(f'| `{a:06X}` | `{e:06X}` | {n} | {", ".join(f"`{v:06X}`" for v in calls[:10])}{" ..." if len(calls) > 10 else ""} |')
     text = '\n'.join(out) + '\n'
     if len(sys.argv) > 2:
         open(sys.argv[2], 'w').write(text)
-        print(f'{sys.argv[2]}: {len(rows)} RAM candidates, {len(settings)} settings read, {len(buried)} blocks of code in untraced bytes')
+        print(f'{sys.argv[2]}: {len(rows)} RAM candidates, {len(settings)} settings read, {len(buried)} blocks of code and {len(left)} uncalled routines in untraced bytes')
     else:
         print(text)
 

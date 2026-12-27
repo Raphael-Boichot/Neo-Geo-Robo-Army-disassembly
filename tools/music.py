@@ -12,7 +12,6 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config    # noqa: E402
 
@@ -187,7 +186,7 @@ def unread(rom):
 
 
 def page(rom):
-    asked = {r['code']: r for r in csv.DictReader(open(os.path.join(ROOT, 'docs', 'sound_commands.csv')))}
+    asked = {r['code']: r for r in csv.DictReader(open(os.path.join(config.ROOT, 'docs', 'sound_commands.csv')))}
     out = ['# Tunes of the sound ROM', '',
            'Written by `tools/music.py` (`make music`) from the M1 ROM; the format is explained in [music.md](music.md). No note is copied here.', '',
            '"Asked by" says who requests the tune: `seen` = seen in a MAME run, `in the code` = found in the 68000 program.',

@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 3 (2026-12-26, with the corrections made on the six new games).
+Kit version 4 (2026-12-27, with the corrections made during step 5 on the six new games).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -38,7 +38,7 @@ Its tools are the same in every repository; what belongs to one game is only in 
 | 3. Hidden features, first look | `make hidden` | each candidate of `build/hidden.md` read in the code |
 | 4. See them | `python3 tools/mame.py probe 100001` (then the other bytes) | `docs/debug_switches.md`, `docs/menus.md`, `docs/codes.md` filled |
 | 5. Trace | `make stats`, `make cover`, `make missed`, hints | no unresolved computed jump, nothing executed outside the trace |
-| 6. Compare with the other games | `python3 tools/shared_code.py <other repository>` | common routines take the known names (tag I, source in the note) |
+| 6. Compare with the other games | `python3 tools/shared_code.py <other repository>`, run by the coordinator until the first push | common routines take the known names (tag I, source in the note) |
 | 7. Names | batches, `symbols/rom_names.csv`, `symbols/ram.csv` (`make ram-access`) | every routine and RAM address named |
 | 8. Data | `symbols/data_layout.csv`, `symbols/pointers.csv`, `symbols/modules.csv` | every byte typed, `make relocate` runs in MAME |
 | 9. Sound, graphics, samples | `make m1-check gfx-check samples-check` | every ROM of the cartridge rebuilds |
@@ -54,6 +54,11 @@ Write `done` only when the test holds in full, else `partial: what is left, with
 Tags: **C** read in the code and seen in MAME, **W** public reference, **I** inferred, **?** doubt. Add "forced" when it was made to happen.
 
 ## Hidden features: three separate lists
+
+**What counts as hidden (owner's rule).** A feature that can be reached normally in at least one mode, home (AES) or arcade (MVS), is genuine, not hidden:
+the pause with Select, the memory card, the level select of the home mode are genuine, even when the other mode never shows them. Hidden means reachable in
+neither mode. Trace and document both branches: one program asks the BIOS which mode it runs in (`BIOS_MVS_FLAG`, `FORCE_AES` in MAME). Magician Lord is
+the only game with two program ROMs: each one is judged on its own, so the story scene left in its MVS program is hidden there and genuine in the AES one.
 
 - `docs/debug_switches.md`: a RAM byte or DIP switch that the finished game never sets. Both finished games clear `$100000` and `$100001`
   and only test them after; the bits do not mean the same in the two games, so never copy a meaning.
@@ -71,6 +76,12 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 - `"immediates": "fields"` with `pointer_fields` is for games that keep routine addresses in object fields with `move.l #`, as Sengoku 2 does.
 - A P2 above 1 MB is switched at `$200000`: the tracer reads only the linear part. Pulstar needs this work.
 - Print the tracer's counts, not the listing.
+- A spawner may take its routine in another register: `spawner ADDR a3`. A hint pays: look for `lea routine,aN` before a call whose target is still data.
+- A game with two different programs (AES and MVS dumps, revisions): one folder per extra version, with its own `game.json`, `hints.txt`, `src/`... and a
+  Makefile of four lines; the tools are shared (`GAME_DIR`, explained in `tools/config.py`). Intake: `GAME_DIR=$PWD/<folder> python3 tools/intake.py <set> <zip>`.
+  Name the main program first, then `python3 tools/port.py <name> --names <folder>` carries the names over (entry in `"builds"` of `game.json`, see the top of
+  `tools/port.py`). For small revisions that need no folder of their own, `make builds-source builds-check` writes `builds/<name>/` with a list of the changes.
+- Compare the call sites of the AES and MVS programs when both exist: Magician Lord MVS holds a whole story scene that only the AES program calls.
 
 ## Traps
 
@@ -90,6 +101,9 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 - Code that nothing calls (part 5 of `build/hidden.md`) is seen with `JUMPS` of `mame_run.lua`. Enter it in place of a subroutine called while
   a screen is being set up, not of a main loop state: the code around it must set bit 7 of `BIOS_SYSTEM_MODE` again.
 - `probe` holds the bit until the end: a value that crashes the game shows WORK RAM ERROR after the watchdog reset. Read it as "crash".
+- An entry that never ran can be a table of numbers read as code: repeated `ori` or `move.b (a0),d0` give it away. Close it with `data ADDR END`.
+- Bots rarely leave the first stage. `cover_runs` in `game.json` adds runs that start at each stage and keep the life full (`POKES` with frames, `PATCH`): in
+  Mutation Nation the share of code seen running went from 35 to 63 %.
 - Debugger: numbers are hexadecimal, `a0` is the register (write `0A0`), a second breakpoint on the same address is ignored.
 - MAME: one configuration folder per run; ROM read taps do not see instruction fetches.
 - Sound: compare with the "Ver 3.0 by MAKOTO" driver first (`docs/intake.md` says when it is there). `gen_m1.py` and `music.py` only read that one;

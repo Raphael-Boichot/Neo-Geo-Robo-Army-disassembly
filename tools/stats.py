@@ -10,13 +10,14 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config            # noqa: E402
 import gen_source as G  # noqa: E402
 import trace as T       # noqa: E402
 
 rom = G.swap(open(sys.argv[1], 'rb').read())
 SRC_DIR = sys.argv[2] if len(sys.argv) > 2 else 'src'
 COV_DIR = sys.argv[3] if len(sys.argv) > 3 else 'coverage'
-t = T.trace(rom, T.load_hints('tools/hints.txt'))
+t = T.trace(rom, T.load_hints(config.HINTS))
 kinds, _ = T.summary(rom, t)
 
 print('L1 bytes: code %d, data %d, free %d' % tuple(kinds.count(k) for k in 'CDF'))
