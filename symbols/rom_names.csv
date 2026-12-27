@@ -143,6 +143,7 @@ addr,name,tag,note
 0073F2,State_Play,C,game state 5: runs the step in Game_SubState
 007420,Play_Setup,C,step 0 of the play state
 007686,Play_Frame,C,step 1 of the play state: one frame of the stage
+007874,Object_RunTable,I,routine of each object type
 007BF4,Play_StageClear,C,step 2 of the play state
 007C6A,Player_Create,C,makes the object of one player
 007CB0,Enemy_Enter,C,chooses how an enemy comes in
@@ -182,10 +183,92 @@ addr,name,tag,note
 00D96C,Player2_Run,C,runs the object of player 2
 00DDFC,Player1_RunClimbing,C,player 1 in the climbing areas
 00EAC6,Player2_RunClimbing,C,player 2 in the climbing areas
+00F476,ParkedCar_Run,C,"car that can be picked up, type $5D"
+00F6DE,ParkedJeep_Run,C,"jeep beside the road, type $58"
+00F8AA,Barrel_Run,C,"barrel that can be picked up, type $5E"
+00FBB4,Barrel_RunRolling,C,"rolling barrel, type $5F"
+00FDA4,RobotParts_Run,C,"parts thrown off when a robot is destroyed, type $D3"
+00FF3E,RobotParts_RunVariant,C,"the same with another movement, type $D4"
+010308,GoArrow_Run,C,"GO arrow, type $BE"
+01093A,EagleChild_Run,C,"small eagle, type $70; also brought by the eagle sub-boss"
+010D7E,Eagle_Run,C,"robot eagle, type $79"
+01119A,Eagle_RunHighway,C,"flying robot of area 2, type $8A; the guide says bat, the picture is close to the eagle"
+011264,Dog_Run,C,"dog, type $50"
 011808,Enemy_FaceAngle,C,turns the enemy by its angle
+0119B6,Dog_RunVariant1,C,"dog, types $51 and $54"
+011AF8,Dog_RunVariant2,C,"dog, type $55"
+011C9C,Motorcycle_Run,C,"motorcycle, types $52 and $53"
+01202E,PyroBot_Run,C,"robot with a flame thrower, types $71 and $72"
+012390,PyroBot_RunVariant,C,"the same robot, type $7F"
+012524,RopeRobot_Run,C,"robot hanging from a rope, types $80 and $81"
+012944,RopeRobot_RunVariant,C,"robot hanging from a rope, type $85"
+012B86,Bat_Run,C,"robot bat, type $7A"
+012E5E,Bat_RunVariant,C,"robot bat, type $7B"
+01329A,WaterRider_Run,C,"two robots on a water craft, type $90; no name in the guide"
+013482,ShootingEye_Run,C,"shooting eye, type $86"
+013A1A,Ropes_Run,C,"the two ropes of the climbing areas, type $9F"
+013AAC,FloatingMine_Run,C,"floating mine, type $95"
+013C74,Mine_Run,C,"mine on the ground, type $94"
+013DE2,EagleBoss_Run,C,"Eagle, sub-boss of area 3, type $66"
+0146F8,EagleBoss_Claws,C,"its claws, type $B0"
+014998,EagleBoss_Fireball,C,"its fireball, type $B1"
+014BF6,JeepBoss_Run,C,"Jeep, second sub-boss of area 1, type $61"
 015BB8,Item_Create,C,makes an object of type $1D
+01641C,Lizard_Run,C,"robot lizard, type $93"
+0169E8,Jet_Run,C,"jet that drops bombs, type $64"
+016C54,Bomb_Run,C,"bomb and its flames, type $B5"
 017540,SlowPlayer_Spawn,C,makes the objects sent when the players do not go forward
+0176A0,Robot_Run,C,"robot, types $20 to $27"
+018026,Robot_RunVariant,C,"robot, types $28 to $2B"
+018B98,Boxer_Run,C,"robot at the side of the ropes with a fist on a chain, types $37 and $38"
+018D68,Boxer_RunVariant,C,"the same robot, type $39"
+018E44,KickBot_Run,C,"robot that jumps and kicks, types $40, $41, $42, $44 and $47"
+019CBA,KickBot_RunVariant,C,"robot that jumps and kicks, type $43"
+019F34,RopeKicker_Run,C,"robot at the side of the ropes that kicks, type $46"
+01A148,ShooterBot_Run,C,"robot that shoots, types $31, $32 and $35"
+01A734,ScubaBot_Run,C,"scuba bot, types $82, $83, $84 and $88; $84 jumps out of the water and kicks"
+01B054,Thrower_Run,C,"robot that throws parts, types $73, $74, $75 and $8B"
+01B44C,Thrower_Part,C,"part thrown by this robot, type $B2"
+01B570,Beam_Run,C,"support beam that can be broken, type $5A"
+01C008,Prison_Run,C,"prison of area 1, type $C8"
+01C14E,Prison_RunFactory,C,"prison of area 5, type $CE"
+01C2CE,Prison_HelpMe,C,"HELP ME! text of the prisoners, type $C9"
+01C396,Tree_Run,C,"tree in front of the players in area 1, type $CC"
+01C410,Truck_Run,C,"truck of area 2, type $57"
+01C502,Door_Run,C,"door that lets robots out, type $5C"
+01C832,TowerWindow_Left,C,"window of the tower, type $D0"
+01C91E,TowerWindow_Right,C,"window of the tower, type $D2"
+01C9C6,TowerWindow_Glass,C,"broken glass, type $D1"
+01CD8C,RoboDog_Run,C,"Robo Dog, sub-boss of area 1, type $60"
 01D946,Enemy_FacePlayer,C,turns the enemy to the nearest player
+01DCCA,RoboDog_Shot,C,"its shot, type $A3"
+01DE72,RoboDog_JumpImages,C,"images left behind by its jump, type $CD"
+01DF5E,Gorilla_Run,C,"Gorilla, boss of area 1, type $62"
+01E89A,TowerGorilla_Run,C,"Gorilla of area 6, type $9E"
+01EAD8,CarBoss_Run,C,"Car, boss of area 2, type $65"
+01F5CC,CarBoss_Missile,C,"its missile, type $A0"
 01F6BC,Object_ClearFields50,C,clears fields $50 to $6C and others of the object
 01F71C,Enemy_CountByDifficulty,C,counts calls up to a limit taken from a table by the difficulty; d0 = 1 when it is reached
+020656,BubbleBot_Run,C,"Bubble-Bot, boss of area 5, type $68"
+020FF6,BubbleBot_WaterGun,C,"its stream of water, type $A1"
+0210F4,BubbleBot_Missile,C,"its homing missile, type $A2"
+0213CE,SpiderBoss_Control,I,"makes the two spiders of the sub-boss of area 4, type $AC"
+0215A2,SpiderBoss_Run,I,"one of the two big spiders, type $6F"
+022286,Spider_Run,C,"small spider, type $69"
+022AB2,Officer_Run,C,"Officer, boss of area 4, type $67"
+023E16,Officer_Shot,C,"shot of his gun, type $A4"
+023EE4,Commando_Run,I,"Commando, sub-boss of area 5, type $6A"
+024D8E,Frog_Run,C,"Frog, boss of area 3, type $6B"
+025B5A,Frog_Tongue,C,"its tongue, type $A7"
+025C50,Frog_Laser,C,"its laser, type $A8"
+025FDE,MasterBot_Run,C,"Master-Bot, last boss, type $6C"
+027696,MasterBot_Fireball,C,"its fireball, type $AE"
+027774,Professor_Run,C,"the face of the Professor before the last fight, type $C1"
+0290FA,TowerDog_Run,C,"Robo Dog of area 6, type $C2"
+029C8C,TowerDog_Shot,C,"its shot, type $C5"
+029EE8,TowerCar_Run,C,"Car of area 6, type $C3"
+02AB4A,TowerCar_Tire,C,"tire thrown by this car, type $C4"
+02AD38,TowerOfficer_Run,C,"Officer of area 6, type $CA"
 02BFE4,Object_ClearFieldsF8,C,"clears fields $F8 to $FD, $B0 to $BA and others of the object"
+064902,Stage_SpawnLists,I,one list for each stage: number of the script for each position
+065088,Stage_SpawnScripts,I,addresses of the scripts read by Stage_Spawn

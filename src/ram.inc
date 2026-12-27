@@ -81,7 +81,7 @@
 	.equ	ram_104032,0x104032
 	.equ	ram_104034,0x104034
 	.equ	Boss_Beaten,0x104036
-	.equ	ram_104037,0x104037
+	.equ	Water_Area,0x104037
 	.equ	Players_InGame,0x104038
 	.equ	ram_104039,0x104039
 	.equ	Random_Index,0x10403A
@@ -91,8 +91,8 @@
 	.equ	Enemy_Group,0x10403E
 	.equ	Enemy_ActiveCount,0x10403F
 	.equ	Enemy_AliveCount,0x104040
-	.equ	ram_104041,0x104041
-	.equ	ram_104042,0x104042
+	.equ	Spawn_GroupCount,0x104041
+	.equ	Spawn_LastEntrance,0x104042
 	.equ	Scroll_X,0x104044
 	.equ	Scroll_Y,0x104048
 	.equ	ram_104049,0x104049
@@ -116,8 +116,8 @@
 	.equ	Sound_QueueWrite,0x104072
 	.equ	Sound_QueueRead,0x104074
 	.equ	ram_104076,0x104076
-	.equ	ram_10407A,0x10407A
-	.equ	ram_10407B,0x10407B
+	.equ	Palette_AnimationNumber,0x10407A
+	.equ	Palette_AnimationNumberLow,0x10407B
 	.equ	ram_10407C,0x10407C
 	.equ	ram_10407E,0x10407E
 	.equ	ram_104080,0x104080
@@ -242,7 +242,7 @@
 	.equ	P2_NextBonusScore,0x1062E8
 	.equ	ram_1062F0,0x1062F0
 	.equ	ram_1062F1,0x1062F1
-	.equ	ram_1062F2,0x1062F2
+	.equ	Spawn_ScriptNumber,0x1062F2
 	.equ	ram_106302,0x106302
 	.equ	ram_106306,0x106306
 	.equ	ram_108000,0x108000

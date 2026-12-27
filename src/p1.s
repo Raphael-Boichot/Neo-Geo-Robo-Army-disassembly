@@ -2731,7 +2731,7 @@ loc_002D08:
 	move.b	(Enemy_AliveCount-A5_BASE,a5),d0	| 002D12
 	jsr	(Debug_PrintHex2,pc)	| 002D16
 	moveq	#0x0,d0	| 002D1A
-	move.b	(ram_1062F2-A5_BASE,a5),d0	| 002D1C
+	move.b	(Spawn_ScriptNumber-A5_BASE,a5),d0	| 002D1C
 	jsr	(Debug_PrintHex2,pc)	| 002D20
 	moveq	#0x0,d0	| 002D24
 	move.b	(Enemy_ActiveCount-A5_BASE,a5),d0	| 002D26
@@ -6775,12 +6775,12 @@ loc_006566:
 	rts	| 006566
 | Palette_Animate [C] animates the palettes
 Palette_Animate:
-	tst.w	(ram_10407A-A5_BASE,a5)	| 006568
+	tst.w	(Palette_AnimationNumber-A5_BASE,a5)	| 006568
 	beq.w	loc_0065C6	| 00656C
 	move.w	(ram_10407C-A5_BASE,a5),d0	| 006570
-	cmp.w	(ram_10407A-A5_BASE,a5),d0	| 006574
+	cmp.w	(Palette_AnimationNumber-A5_BASE,a5),d0	| 006574
 	beq.w	loc_00659A	| 006578
-	move.w	(ram_10407A-A5_BASE,a5),(ram_10407C-A5_BASE,a5)	| 00657C
+	move.w	(Palette_AnimationNumber-A5_BASE,a5),(ram_10407C-A5_BASE,a5)	| 00657C
 	clr.w	(ram_10407E-A5_BASE,a5)	| 006582
 	clr.w	(ram_104080-A5_BASE,a5)	| 006586
 	move.w	(ram_10407C-A5_BASE,a5),d0	| 00658A
@@ -7576,7 +7576,7 @@ loc_007486:
 	move.b	d2,(Enemy_AliveCount-A5_BASE,a5)	| 00748E
 	move.b	d2,(Enemy_Group-A5_BASE,a5)	| 007492
 	move.b	d2,(Enemy_ActiveCount-A5_BASE,a5)	| 007496
-	move.b	d2,(ram_104041-A5_BASE,a5)	| 00749A
+	move.b	d2,(Spawn_GroupCount-A5_BASE,a5)	| 00749A
 	dc.w	0x1B7C,0xFFFF,0xC042	| 00749E: move.b #$ff, -$3fbe(a5)
 	move.w	d2,(ram_1040A6-A5_BASE,a5)	| 0074A4
 	move.l	d2,(Scroll_X-A5_BASE,a5)	| 0074A8
@@ -7590,12 +7590,12 @@ loc_007486:
 	move.b	d2,(ram_1040A8-A5_BASE,a5)	| 0074CC
 	move.b	d2,(ram_1040AB-A5_BASE,a5)	| 0074D0
 	move.b	d2,(ram_1040AC-A5_BASE,a5)	| 0074D4
-	move.w	d2,(ram_10407A-A5_BASE,a5)	| 0074D8
+	move.w	d2,(Palette_AnimationNumber-A5_BASE,a5)	| 0074D8
 	move.w	d2,(Shake_Offset-A5_BASE,a5)	| 0074DC
 	move.w	d2,(ram_10402E-A5_BASE,a5)	| 0074E0
 	move.b	#0x20,(ram_104067-A5_BASE,a5)	| 0074E4
 	move.b	#0x20,(ram_104068-A5_BASE,a5)	| 0074EA
-	move.b	d2,(ram_104037-A5_BASE,a5)	| 0074F0
+	move.b	d2,(Water_Area-A5_BASE,a5)	| 0074F0
 	moveq	#0x0,d1	| 0074F4
 	jsr	(Player_ClearText).l	| 0074F6
 	moveq	#0x1,d1	| 0074FC
@@ -7619,7 +7619,7 @@ loc_007486:
 	move.b	(a0)+,(ram_10403D-A5_BASE,a5)	| 00754C
 	moveq	#0x0,d7	| 007550
 	move.b	(a0)+,d7	| 007552
-	move.b	(a0)+,(ram_104037-A5_BASE,a5)	| 007554
+	move.b	(a0)+,(Water_Area-A5_BASE,a5)	| 007554
 loc_007558:
 	addi.w	#0x10,(Scroll_X-A5_BASE,a5)	| 007558
 	jsr	(Stage_Spawn).l	| 00755E
@@ -7724,7 +7724,7 @@ loc_00770A:
 	pea.l	(loc_00772A,pc)	| 007712
 	jmp	(Enemy_Enter).l	| 007716
 loc_00771C:
-	lea.l	(dat_007874,pc),a0	| 00771C
+	lea.l	(Object_RunTable,pc),a0	| 00771C
 	add.w	d6,d6	| 007720
 	add.w	d6,d6	| 007722
 	movea.l	(a0,d6.w),a0	| 007724
@@ -7817,7 +7817,8 @@ loc_00784A:
 	jsr	(Debug_PrintHex4).l	| 00786C
 loc_007872:
 	rts	| 007872
-dat_007874:
+| Object_RunTable [I] routine of each object type
+Object_RunTable:
 	dc.l	loc_00FD94
 	dc.l	Player1_Run
 	dc.l	Player2_Run
@@ -7850,46 +7851,46 @@ dat_007874:
 	dc.l	loc_015BD2
 	dc.l	loc_0164DA
 	dc.l	loc_0103AA
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_0176A0
-	dc.l	loc_018026
-	dc.l	loc_018026
-	dc.l	loc_018026
-	dc.l	loc_018026
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_Run
+	dc.l	Robot_RunVariant
+	dc.l	Robot_RunVariant
+	dc.l	Robot_RunVariant
+	dc.l	Robot_RunVariant
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_018674
-	dc.l	loc_01A148
-	dc.l	loc_01A148
+	dc.l	ShooterBot_Run
+	dc.l	ShooterBot_Run
 	dc.l	loc_01A5A8
 	dc.l	loc_018AC8
-	dc.l	loc_01A148
+	dc.l	ShooterBot_Run
 	dc.l	loc_01A5A8
-	dc.l	loc_018B98
-	dc.l	loc_018B98
-	dc.l	loc_018D68
+	dc.l	Boxer_Run
+	dc.l	Boxer_Run
+	dc.l	Boxer_RunVariant
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
-	dc.l	loc_018E44
-	dc.l	loc_018E44
-	dc.l	loc_018E44
-	dc.l	loc_019CBA
-	dc.l	loc_018E44
+	dc.l	KickBot_Run
+	dc.l	KickBot_Run
+	dc.l	KickBot_Run
+	dc.l	KickBot_RunVariant
+	dc.l	KickBot_Run
 	dc.l	loc_01992E
-	dc.l	loc_019F34
-	dc.l	loc_018E44
+	dc.l	RopeKicker_Run
+	dc.l	KickBot_Run
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
@@ -7898,76 +7899,76 @@ dat_007874:
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
-	dc.l	loc_011264
-	dc.l	loc_0119B6
-	dc.l	loc_011C9C
-	dc.l	loc_011C9C
-	dc.l	loc_0119B6
-	dc.l	loc_011AF8
+	dc.l	Dog_Run
+	dc.l	Dog_RunVariant1
+	dc.l	Motorcycle_Run
+	dc.l	Motorcycle_Run
+	dc.l	Dog_RunVariant1
+	dc.l	Dog_RunVariant2
 	dc.l	loc_00FD94
-	dc.l	loc_01C410
-	dc.l	loc_00F6DE
+	dc.l	Truck_Run
+	dc.l	ParkedJeep_Run
 	dc.l	loc_01BB0E
-	dc.l	loc_01B570
+	dc.l	Beam_Run
 	dc.l	loc_01BC3A
-	dc.l	loc_01C502
-	dc.l	loc_00F476
-	dc.l	loc_00F8AA
-	dc.l	loc_00FBB4
-	dc.l	loc_01CD8C
-	dc.l	loc_014BF6
-	dc.l	loc_01DF5E
+	dc.l	Door_Run
+	dc.l	ParkedCar_Run
+	dc.l	Barrel_Run
+	dc.l	Barrel_RunRolling
+	dc.l	RoboDog_Run
+	dc.l	JeepBoss_Run
+	dc.l	Gorilla_Run
 	dc.l	loc_01F752
-	dc.l	loc_0169E8
-	dc.l	loc_01EAD8
-	dc.l	loc_013DE2
-	dc.l	loc_022AB2
-	dc.l	loc_020656
-	dc.l	loc_022286
-	dc.l	loc_023EE4
-	dc.l	loc_024D8E
-	dc.l	loc_025FDE
+	dc.l	Jet_Run
+	dc.l	CarBoss_Run
+	dc.l	EagleBoss_Run
+	dc.l	Officer_Run
+	dc.l	BubbleBot_Run
+	dc.l	Spider_Run
+	dc.l	Commando_Run
+	dc.l	Frog_Run
+	dc.l	MasterBot_Run
 	dc.l	loc_0282A0
 	dc.l	loc_016E06
-	dc.l	loc_0215A2
-	dc.l	loc_01093A
-	dc.l	loc_01202E
+	dc.l	SpiderBoss_Run
+	dc.l	EagleChild_Run
+	dc.l	PyroBot_Run
 	dc.l	loc_012026
-	dc.l	loc_01B054
-	dc.l	loc_01B054
-	dc.l	loc_01B054
+	dc.l	Thrower_Run
+	dc.l	Thrower_Run
+	dc.l	Thrower_Run
 	dc.l	loc_010F62
 	dc.l	loc_0110FA
 	dc.l	loc_01116C
-	dc.l	loc_010D7E
-	dc.l	loc_012B86
-	dc.l	loc_012E5E
+	dc.l	Eagle_Run
+	dc.l	Bat_Run
+	dc.l	Bat_RunVariant
 	dc.l	loc_013044
 	dc.l	loc_010DFE
 	dc.l	loc_0110A0
-	dc.l	loc_012390
-	dc.l	loc_012524
-	dc.l	loc_012524
-	dc.l	loc_01A734
-	dc.l	loc_01A734
-	dc.l	loc_01A734
-	dc.l	loc_012944
-	dc.l	loc_013482
+	dc.l	PyroBot_RunVariant
+	dc.l	RopeRobot_Run
+	dc.l	RopeRobot_Run
+	dc.l	ScubaBot_Run
+	dc.l	ScubaBot_Run
+	dc.l	ScubaBot_Run
+	dc.l	RopeRobot_RunVariant
+	dc.l	ShootingEye_Run
 	dc.l	loc_0134B4
-	dc.l	loc_01A734
+	dc.l	ScubaBot_Run
 	dc.l	loc_0134EA
-	dc.l	loc_01119A
-	dc.l	loc_01B054
+	dc.l	Eagle_RunHighway
+	dc.l	Thrower_Run
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
-	dc.l	loc_01329A
+	dc.l	WaterRider_Run
 	dc.l	loc_00FD94
 	dc.l	loc_016134
-	dc.l	loc_01641C
-	dc.l	loc_013C74
-	dc.l	loc_013AAC
+	dc.l	Lizard_Run
+	dc.l	Mine_Run
+	dc.l	FloatingMine_Run
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
@@ -7976,30 +7977,30 @@ dat_007874:
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
-	dc.l	loc_01E89A
-	dc.l	loc_013A1A
-	dc.l	loc_01F5CC
-	dc.l	loc_020FF6
-	dc.l	loc_0210F4
-	dc.l	loc_01DCCA
-	dc.l	loc_023E16
+	dc.l	TowerGorilla_Run
+	dc.l	Ropes_Run
+	dc.l	CarBoss_Missile
+	dc.l	BubbleBot_WaterGun
+	dc.l	BubbleBot_Missile
+	dc.l	RoboDog_Shot
+	dc.l	Officer_Shot
 	dc.l	loc_01B798
 	dc.l	loc_025F90
-	dc.l	loc_025B5A
-	dc.l	loc_025C50
+	dc.l	Frog_Tongue
+	dc.l	Frog_Laser
 	dc.l	loc_025D7E
 	dc.l	loc_025E34
 	dc.l	loc_01BD60
-	dc.l	loc_0213CE
+	dc.l	SpiderBoss_Control
 	dc.l	loc_02712A
-	dc.l	loc_027696
+	dc.l	MasterBot_Fireball
 	dc.l	loc_028F7A
-	dc.l	loc_0146F8
-	dc.l	loc_014998
-	dc.l	loc_01B44C
+	dc.l	EagleBoss_Claws
+	dc.l	EagleBoss_Fireball
+	dc.l	Thrower_Part
 	dc.l	loc_014A8C
 	dc.l	loc_01712E
-	dc.l	loc_016C54
+	dc.l	Bomb_Run
 	dc.l	loc_015FC6
 	dc.l	loc_015FFA
 	dc.l	loc_00408C
@@ -8008,29 +8009,29 @@ dat_007874:
 	dc.l	loc_004396
 	dc.l	loc_02411E
 	dc.l	loc_01E9C0
-	dc.l	loc_010308
+	dc.l	GoArrow_Run
 	dc.l	loc_01F90A
 	dc.l	loc_022994
-	dc.l	loc_027774
-	dc.l	loc_0290FA
-	dc.l	loc_029EE8
-	dc.l	loc_02AB4A
-	dc.l	loc_029C8C
+	dc.l	Professor_Run
+	dc.l	TowerDog_Run
+	dc.l	TowerCar_Run
+	dc.l	TowerCar_Tire
+	dc.l	TowerDog_Shot
 	dc.l	loc_01C5F0
 	dc.l	loc_01C73E
-	dc.l	loc_01C008
-	dc.l	loc_01C2CE
-	dc.l	loc_02AD38
+	dc.l	Prison_Run
+	dc.l	Prison_HelpMe
+	dc.l	TowerOfficer_Run
 	dc.l	loc_0212C8
-	dc.l	loc_01C396
-	dc.l	loc_01DE72
-	dc.l	loc_01C14E
+	dc.l	Tree_Run
+	dc.l	RoboDog_JumpImages
+	dc.l	Prison_RunFactory
 	dc.l	loc_01CC00
-	dc.l	loc_01C832
-	dc.l	loc_01C9C6
-	dc.l	loc_01C91E
-	dc.l	loc_00FDA4
-	dc.l	loc_00FF3E
+	dc.l	TowerWindow_Left
+	dc.l	TowerWindow_Glass
+	dc.l	TowerWindow_Right
+	dc.l	RobotParts_Run
+	dc.l	RobotParts_RunVariant
 	dc.l	loc_00FD96
 	dc.l	loc_021334
 	dc.l	loc_0278DA
@@ -8589,7 +8590,7 @@ Enemy_SetPicture:
 	rts	| 00835A
 | Stage_Spawn [C] reads the list of the enemies and objects of the stage
 Stage_Spawn:
-	lea.l	(dat_064902).l,a0	| 00835C
+	lea.l	(Stage_SpawnLists).l,a0	| 00835C
 	move.w	(Stage_Number-A5_BASE,a5),d0	| 008362
 	add.w	d0,d0	| 008366
 	add.w	d0,d0	| 008368
@@ -8597,8 +8598,8 @@ Stage_Spawn:
 	move.w	(Spawn_Position-A5_BASE,a5),d0	| 00836E
 	add.w	d0,d0	| 008372
 	move.w	(a0,d0.w),d0	| 008374
-	move.b	d0,(ram_1062F2-A5_BASE,a5)	| 008378
-	lea.l	(dat_065088).l,a0	| 00837C
+	move.b	d0,(Spawn_ScriptNumber-A5_BASE,a5)	| 008378
+	lea.l	(Stage_SpawnScripts).l,a0	| 00837C
 	add.w	d0,d0	| 008382
 	add.w	d0,d0	| 008384
 	movea.l	(a0,d0.w),a1	| 008386
@@ -8625,7 +8626,7 @@ tbl_00839C:
 	dc.l	loc_0085DE
 loc_0083CC:
 	clr.b	(Enemy_Group-A5_BASE,a5)	| 0083CC
-	clr.b	(ram_104041-A5_BASE,a5)	| 0083D0
+	clr.b	(Spawn_GroupCount-A5_BASE,a5)	| 0083D0
 	dc.w	0x1B7C,0xFFFF,0xC042	| 0083D4: move.b #$ff, -$3fbe(a5)
 	addq.w	#0x1,(Spawn_Position-A5_BASE,a5)	| 0083DA
 	rts	| 0083DE
@@ -8655,13 +8656,13 @@ loc_00841E:
 	moveq	#0x0,d0	| 00842A
 	move.b	(a1)+,d0	| 00842C
 	move.w	d0,0x86(a0)	| 00842E
-	addq.b	#0x1,(ram_104041-A5_BASE,a5)	| 008432
-	cmp.b	(ram_104042-A5_BASE,a5),d0	| 008436
+	addq.b	#0x1,(Spawn_GroupCount-A5_BASE,a5)	| 008432
+	cmp.b	(Spawn_LastEntrance-A5_BASE,a5),d0	| 008436
 	beq.w	loc_008446	| 00843A
-	clr.b	(ram_104041-A5_BASE,a5)	| 00843E
-	move.b	d0,(ram_104042-A5_BASE,a5)	| 008442
+	clr.b	(Spawn_GroupCount-A5_BASE,a5)	| 00843E
+	move.b	d0,(Spawn_LastEntrance-A5_BASE,a5)	| 008442
 loc_008446:
-	move.b	(ram_104041-A5_BASE,a5),0xE9(a0)	| 008446
+	move.b	(Spawn_GroupCount-A5_BASE,a5),0xE9(a0)	| 008446
 	move.b	(a1)+,d0	| 00844C
 	move.w	d0,d1	| 00844E
 	addi.w	#0x20,d0	| 008450
@@ -8748,15 +8749,15 @@ loc_0085B6:
 	move.b	(a1)+,(Auto_AnimationSpeed-A5_BASE,a5)	| 0085B6
 	bra.w	loc_00838A	| 0085BA
 loc_0085BE:
-	move.b	(a1)+,(ram_104037-A5_BASE,a5)	| 0085BE
+	move.b	(a1)+,(Water_Area-A5_BASE,a5)	| 0085BE
 	bra.w	loc_00838A	| 0085C2
 loc_0085C6:
 	move.b	(a1)+,d0	| 0085C6
 	jsr	(Sound_Queue1).l	| 0085C8
 	bra.w	loc_00838A	| 0085CE
 loc_0085D2:
-	clr.w	(ram_10407A-A5_BASE,a5)	| 0085D2
-	move.b	(a1)+,(ram_10407B-A5_BASE,a5)	| 0085D6
+	clr.w	(Palette_AnimationNumber-A5_BASE,a5)	| 0085D2
+	move.b	(a1)+,(Palette_AnimationNumberLow-A5_BASE,a5)	| 0085D6
 	bra.w	loc_00838A	| 0085DA
 loc_0085DE:
 	move.b	(a1)+,(Stage_Area-A5_BASE,a5)	| 0085DE
@@ -9519,7 +9520,7 @@ sub_009030:
 loc_00906A:
 	rts	| 00906A
 sub_00906C:
-	tst.b	(ram_104037-A5_BASE,a5)	| 00906C
+	tst.b	(Water_Area-A5_BASE,a5)	| 00906C
 	beq.w	loc_0090DA	| 009070
 	moveq	#0x20,d0	| 009074
 	jsr	(Sound_PlayAtObject).l	| 009076
@@ -9545,7 +9546,7 @@ loc_0090DA:
 	rts	| 0090DA
 | Splash_Create [C] makes a splash of water
 Splash_Create:
-	tst.b	(ram_104037-A5_BASE,a5)	| 0090DC
+	tst.b	(Water_Area-A5_BASE,a5)	| 0090DC
 	beq.w	loc_00911E	| 0090E0
 	moveq	#0x20,d0	| 0090E4
 	jsr	(Sound_PlayAtObject).l	| 0090E6
@@ -9560,7 +9561,7 @@ Splash_Create:
 	move.b	#0x4,0xC4(a0)	| 009118
 loc_00911E:
 	rts	| 00911E
-	tst.b	(ram_104037-A5_BASE,a5)	| 009120
+	tst.b	(Water_Area-A5_BASE,a5)	| 009120
 	beq.w	loc_009162	| 009124
 	moveq	#0x20,d0	| 009128
 	jsr	(Sound_PlayAtObject).l	| 00912A
@@ -9929,7 +9930,7 @@ loc_009618:
 	move.b	#0xF,0xCD(a0)	| 0096A2
 loc_0096A8:
 	move.w	#0xF0F1,d0	| 0096A8
-	tst.b	(ram_104037-A5_BASE,a5)	| 0096AC
+	tst.b	(Water_Area-A5_BASE,a5)	| 0096AC
 	beq.w	loc_0096B8	| 0096B0
 	move.w	#0xFAFB,d0	| 0096B4
 loc_0096B8:
@@ -12150,7 +12151,7 @@ loc_00C0DE:
 Player1_Run:
 	tst.b	(Climbing_Area-A5_BASE,a5)	| 00C0E0
 	bne.w	Player1_RunClimbing	| 00C0E4
-	tst.b	(ram_104037-A5_BASE,a5)	| 00C0E8
+	tst.b	(Water_Area-A5_BASE,a5)	| 00C0E8
 	bpl.w	loc_00C16A	| 00C0EC
 	clr.l	0xC(a4)	| 00C0F0
 	move.w	#0xA,0x14(a4)	| 00C0F4
@@ -12174,7 +12175,7 @@ Player1_Run:
 	jsr	(Shadow_Create).l	| 00C156
 	clr.l	0x8(a0)	| 00C15C
 	lea.l	(Player1_Object-A5_BASE,a5),a4	| 00C160
-	move.b	#0x1,(ram_104037-A5_BASE,a5)	| 00C164
+	move.b	#0x1,(Water_Area-A5_BASE,a5)	| 00C164
 loc_00C16A:
 	move.l	(0.w,a4),0x24(a4)	| 00C16A
 	move.l	0x4(a4),0x28(a4)	| 00C170
@@ -12562,7 +12563,7 @@ loc_00C792:
 	tst.b	0xC7(a4)	| 00C798
 	beq.w	loc_00C7B2	| 00C79C
 	moveq	#0xF,d0	| 00C7A0
-	tst.b	(ram_104037-A5_BASE,a5)	| 00C7A2
+	tst.b	(Water_Area-A5_BASE,a5)	| 00C7A2
 	beq.w	loc_00C7AC	| 00C7A6
 	moveq	#0x54,d0	| 00C7AA
 loc_00C7AC:
@@ -12610,7 +12611,7 @@ loc_00C804:
 	move.w	#0x12,0x82(a0)	| 00C856
 	move.b	#0x0,0xC2(a0)	| 00C85C
 	move.b	#0x4,0xC4(a0)	| 00C862
-	tst.b	(ram_104037-A5_BASE,a5)	| 00C868
+	tst.b	(Water_Area-A5_BASE,a5)	| 00C868
 	beq.w	loc_00C876	| 00C86C
 	move.b	#0x1,0xC2(a0)	| 00C870
 loc_00C876:
@@ -12658,7 +12659,7 @@ loc_00C914:
 	addi.b	#0x9,0xC2(a4)	| 00C928
 	move.b	#0x5,0xC4(a4)	| 00C92E
 	move.w	#0x7,0x72(a4)	| 00C934
-	tst.b	(ram_104037-A5_BASE,a5)	| 00C93A
+	tst.b	(Water_Area-A5_BASE,a5)	| 00C93A
 	bne.w	loc_00C94A	| 00C93E
 	moveq	#0x13,d0	| 00C942
 	jsr	(Sound_PlayAtObject).l	| 00C944
@@ -12695,7 +12696,7 @@ loc_00C9A8:
 	addi.b	#0x9,0xC2(a4)	| 00C9C4
 	move.b	#0x5,0xC4(a4)	| 00C9CA
 	addq.w	#0x1,0x72(a4)	| 00C9D0
-	tst.b	(ram_104037-A5_BASE,a5)	| 00C9D4
+	tst.b	(Water_Area-A5_BASE,a5)	| 00C9D4
 	bne.w	loc_00C9E4	| 00C9D8
 	moveq	#0x13,d0	| 00C9DC
 	jsr	(Sound_PlayAtObject).l	| 00C9DE
@@ -12847,7 +12848,7 @@ loc_00CC4E:
 	move.b	#0x1,0xC4(a4)	| 00CC78
 	move.b	#0x1,0xDC(a4)	| 00CC7E
 	addq.w	#0x1,0x72(a4)	| 00CC84
-	tst.b	(ram_104037-A5_BASE,a5)	| 00CC88
+	tst.b	(Water_Area-A5_BASE,a5)	| 00CC88
 	bne.w	loc_00CC98	| 00CC8C
 	moveq	#0x11,d0	| 00CC90
 	jsr	(Sound_PlayAtObject).l	| 00CC92
@@ -12863,7 +12864,7 @@ loc_00CCAA:
 	move.w	#0x3C,0xB0(a4)	| 00CCB6
 	clr.b	0xF8(a4)	| 00CCBC
 	move.w	#0x17,0x72(a4)	| 00CCC0
-	tst.b	(ram_104037-A5_BASE,a5)	| 00CCC6
+	tst.b	(Water_Area-A5_BASE,a5)	| 00CCC6
 	beq.w	loc_00CCFC	| 00CCCA
 	jsr	(Object_FindFreeEffect).l	| 00CCCE
 	bne.w	loc_00CCFC	| 00CCD4
@@ -13151,7 +13152,7 @@ loc_00D1A2:
 	move.w	#0x12,0x82(a0)	| 00D1FC
 	move.b	#0x0,0xC2(a0)	| 00D202
 	move.b	#0x4,0xC4(a0)	| 00D208
-	tst.b	(ram_104037-A5_BASE,a5)	| 00D20E
+	tst.b	(Water_Area-A5_BASE,a5)	| 00D20E
 	beq.w	loc_00D21C	| 00D212
 	move.b	#0x1,0xC2(a0)	| 00D216
 loc_00D21C:
@@ -13173,7 +13174,7 @@ loc_00D244:
 	move.b	#0x6,0xC4(a4)	| 00D258
 	move.b	#0x4,(Shake_Request-A5_BASE,a5)	| 00D25E
 	move.w	#0x12,0x72(a4)	| 00D264
-	tst.b	(ram_104037-A5_BASE,a5)	| 00D26A
+	tst.b	(Water_Area-A5_BASE,a5)	| 00D26A
 	bne.w	loc_00D27A	| 00D26E
 	moveq	#0x19,d0	| 00D272
 	jsr	(Sound_PlayAtObject).l	| 00D274
@@ -13440,7 +13441,7 @@ dat_00D69C:
 loc_00D6AC:
 	tst.b	0xDC(a4)	| 00D6AC
 	bne.w	loc_00D6DA	| 00D6B0
-	move.b	#0x1,(ram_104037-A5_BASE,a5)	| 00D6B4
+	move.b	#0x1,(Water_Area-A5_BASE,a5)	| 00D6B4
 	move.b	0xFF(a4),0xC2(a4)	| 00D6BA
 	addi.b	#0x9,0xC2(a4)	| 00D6C0
 	move.b	#0x5,0xC4(a4)	| 00D6C6
@@ -13619,7 +13620,7 @@ loc_00D966:
 Player2_Run:
 	tst.b	(Climbing_Area-A5_BASE,a5)	| 00D96C
 	bne.w	Player2_RunClimbing	| 00D970
-	tst.b	(ram_104037-A5_BASE,a5)	| 00D974
+	tst.b	(Water_Area-A5_BASE,a5)	| 00D974
 	bpl.w	loc_00D9B8	| 00D978
 	clr.l	0xC(a4)	| 00D97C
 	move.w	#0xA,0x14(a4)	| 00D980
@@ -13631,7 +13632,7 @@ Player2_Run:
 	move.b	#0x1,0xDC(a4)	| 00D9A2
 	jsr	(Shadow_Create).l	| 00D9A8
 	clr.l	0x8(a0)	| 00D9AE
-	move.b	#0x1,(ram_104037-A5_BASE,a5)	| 00D9B2
+	move.b	#0x1,(Water_Area-A5_BASE,a5)	| 00D9B2
 loc_00D9B8:
 	move.l	(0.w,a4),0x24(a4)	| 00D9B8
 	move.l	0x4(a4),0x28(a4)	| 00D9BE
@@ -15282,7 +15283,8 @@ tbl_00F44A:
 	dc.b	0x00,0x00,0x00,0x00,0xFF,0xE0,0x00,0x30,0xFF,0xE0,0x00,0x30,0xFF,0xE0,0x00,0x30
 	dc.b	0xFF,0xE0,0x00,0x30,0xFF,0xE0,0x00,0x30,0xFF,0xE0,0x00,0x30,0xFF,0xE0,0x00,0x30
 	dc.b	0xFF,0xE0,0x00,0x40,0x00,0x30,0x00,0x30,0x00,0x20,0x00,0x20
-loc_00F476:
+| ParkedCar_Run [C] car that can be picked up, type $5D
+ParkedCar_Run:
 	tst.b	0xCA(a4)	| 00F476
 	beq.w	loc_00F48A	| 00F47A
 	jsr	(Object_TestScreenEdges).l	| 00F47E
@@ -15425,7 +15427,8 @@ loc_00F6CA:
 	jsr	(Hit_PlayerOnEnemies).l	| 00F6D2
 loc_00F6D8:
 	jmp	(Object_Draw).l	| 00F6D8
-loc_00F6DE:
+| ParkedJeep_Run [C] jeep beside the road, type $58
+ParkedJeep_Run:
 	tst.b	0xCA(a4)	| 00F6DE
 	beq.w	loc_00F6F0	| 00F6E2
 	jsr	(Object_TestScreenEdges).l	| 00F6E6
@@ -15538,7 +15541,8 @@ loc_00F89E:
 	jsr	(Object_Animate).l	| 00F89E
 loc_00F8A4:
 	jmp	(Object_DrawLast).l	| 00F8A4
-loc_00F8AA:
+| Barrel_Run [C] barrel that can be picked up, type $5E
+Barrel_Run:
 	tst.b	0xCA(a4)	| 00F8AA
 	beq.w	loc_00F8BE	| 00F8AE
 	jsr	(Object_TestScreenEdges).l	| 00F8B2
@@ -15746,7 +15750,8 @@ loc_00FBA8:
 	jmp	(Object_Draw).l	| 00FBA8
 dat_00FBAE:
 	dc.b	0x15,0x16,0x10,0x10,0x11,0x11
-loc_00FBB4:
+| Barrel_RunRolling [C] rolling barrel, type $5F
+Barrel_RunRolling:
 	move.w	0x72(a4),d0	| 00FBB4
 	add.w	d0,d0	| 00FBB8
 	add.w	d0,d0	| 00FBBA
@@ -15872,7 +15877,8 @@ loc_00FD96:
 	clr.w	0x70(a4)	| 00FD9E
 loc_00FDA2:
 	rts	| 00FDA2
-loc_00FDA4:
+| RobotParts_Run [C] parts thrown off when a robot is destroyed, type $D3
+RobotParts_Run:
 	move.w	0x72(a4),d0	| 00FDA4
 	add.w	d0,d0	| 00FDA8
 	add.w	d0,d0	| 00FDAA
@@ -15924,7 +15930,7 @@ loc_00FE44:
 loc_00FE5C:
 	tst.w	0x8(a4)	| 00FE5C
 	bne.w	loc_00FEC6	| 00FE60
-	tst.b	(ram_104037-A5_BASE,a5)	| 00FE64
+	tst.b	(Water_Area-A5_BASE,a5)	| 00FE64
 	beq.w	loc_00FE92	| 00FE68
 	clr.w	0x82(a4)	| 00FE6C
 	move.b	#0x40,0xC2(a4)	| 00FE70
@@ -15980,7 +15986,8 @@ loc_00FF32:
 	jsr	(Object_Animate).l	| 00FF32
 loc_00FF38:
 	jmp	(Object_Draw).l	| 00FF38
-loc_00FF3E:
+| RobotParts_RunVariant [C] the same with another movement, type $D4
+RobotParts_RunVariant:
 	move.w	0x72(a4),d0	| 00FF3E
 	add.w	d0,d0	| 00FF42
 	add.w	d0,d0	| 00FF44
@@ -16044,7 +16051,7 @@ loc_010012:
 loc_01002A:
 	tst.w	0x8(a4)	| 01002A
 	bne.w	loc_010072	| 01002E
-	tst.b	(ram_104037-A5_BASE,a5)	| 010032
+	tst.b	(Water_Area-A5_BASE,a5)	| 010032
 	beq.w	loc_010050	| 010036
 	clr.w	0x82(a4)	| 01003A
 	move.b	#0x40,0xC2(a4)	| 01003E
@@ -16227,7 +16234,8 @@ loc_0102E0:
 	jsr	(Object_Animate).l	| 0102FC
 loc_010302:
 	jmp	(Object_Draw).l	| 010302
-loc_010308:
+| GoArrow_Run [C] GO arrow, type $BE
+GoArrow_Run:
 	tst.w	(ram_104034-A5_BASE,a5)	| 010308
 	ble.w	loc_01031E	| 01030C
 	clr.w	0x70(a4)	| 010310
@@ -16640,7 +16648,8 @@ loc_01091E:
 	move.l	(0.w,a0),d2	| 01092C
 	move.l	0x4(a0),d3	| 010930
 	jmp	(Math_DirectionTo).l	| 010934
-loc_01093A:
+| EagleChild_Run [C] small eagle, type $70; also brought by the eagle sub-boss
+EagleChild_Run:
 	addq.w	#0x1,0xB2(a4)	| 01093A
 	move.w	0x72(a4),d0	| 01093E
 	add.w	d0,d0	| 010942
@@ -16938,7 +16947,8 @@ tbl_010CFE:
 	dc.b	0x60,0x61,0x62,0x63,0x64,0x65,0x66,0x67,0x68,0x69,0x6A,0x6B,0x6C,0x6D,0x6E,0x6F
 	.ascii	"ppppppppxxxxxxx"
 	dc.b	0x80
-loc_010D7E:
+| Eagle_Run [C] robot eagle, type $79
+Eagle_Run:
 	addq.w	#0x1,0xB2(a4)	| 010D7E
 	move.w	0x72(a4),d0	| 010D82
 	add.w	d0,d0	| 010D86
@@ -17235,7 +17245,8 @@ tbl_01117E:
 	dc.l	loc_010E7A
 	dc.l	loc_010FD8
 	dc.l	loc_01101C
-loc_01119A:
+| Eagle_RunHighway [C] flying robot of area 2, type $8A; the guide says bat, the picture is close to the eagle
+Eagle_RunHighway:
 	addq.w	#0x1,0xB2(a4)	| 01119A
 	move.w	0x72(a4),d0	| 01119E
 	add.w	d0,d0	| 0111A2
@@ -17286,7 +17297,8 @@ loc_01123C:
 	add.l	d1,0x4(a4)	| 011256
 	jsr	(Object_LimitDepth).l	| 01125A
 	bra.w	loc_011D30	| 011260
-loc_011264:
+| Dog_Run [C] dog, type $50
+Dog_Run:
 	addq.w	#0x1,0xB2(a4)	| 011264
 	jsr	(sub_0119A8,pc)	| 011268
 	move.w	0x72(a4),d0	| 01126C
@@ -17788,7 +17800,8 @@ sub_0119A8:
 	move.l	(0.w,a4),0x24(a4)	| 0119A8
 	move.l	0x4(a4),0x28(a4)	| 0119AE
 	rts	| 0119B4
-loc_0119B6:
+| Dog_RunVariant1 [C] dog, types $51 and $54
+Dog_RunVariant1:
 	addq.w	#0x1,0xB2(a4)	| 0119B6
 	jsr	(sub_0119A8,pc)	| 0119BA
 	move.w	0x72(a4),d0	| 0119BE
@@ -17878,7 +17891,8 @@ loc_011AE2:
 dat_011AE6:
 	dc.b	0x00,0x1C,0x00,0xC0,0x00,0x18,0x00,0xA0,0x00,0x68,0x00,0x80,0x00,0x18,0x00,0x50
 	dc.b	0xFF,0xFF
-loc_011AF8:
+| Dog_RunVariant2 [C] dog, type $55
+Dog_RunVariant2:
 	addq.w	#0x1,0xB2(a4)	| 011AF8
 	jsr	(sub_0119A8,pc)	| 011AFC
 	move.w	0x72(a4),d0	| 011B00
@@ -17993,7 +18007,8 @@ sub_011C8A:
 	move.w	#0x10,0x7C(a4)	| 011C94
 loc_011C9A:
 	rts	| 011C9A
-loc_011C9C:
+| Motorcycle_Run [C] motorcycle, types $52 and $53
+Motorcycle_Run:
 	move.l	(0.w,a4),0x24(a4)	| 011C9C
 	move.l	0x4(a4),0x28(a4)	| 011CA2
 	move.w	0x72(a4),d0	| 011CA8
@@ -18240,7 +18255,8 @@ loc_01201A:
 loc_012026:
 	bset.b	#0x0,0xF9(a4)	| 012026
 	bra.b	loc_012034	| 01202C
-loc_01202E:
+| PyroBot_Run [C] robot with a flame thrower, types $71 and $72
+PyroBot_Run:
 	bclr.b	#0x0,0xF9(a4)	| 01202E
 loc_012034:
 	addq.w	#0x1,0xB2(a4)	| 012034
@@ -18477,7 +18493,8 @@ sub_01235E:
 	clr.b	0xFF(a0)	| 01238A
 loc_01238E:
 	rts	| 01238E
-loc_012390:
+| PyroBot_RunVariant [C] the same robot, type $7F
+PyroBot_RunVariant:
 	bset.b	#0x0,0xF9(a4)	| 012390
 	move.l	(0.w,a4),0x24(a4)	| 012396
 	move.l	0x4(a4),0x28(a4)	| 01239C
@@ -18585,7 +18602,8 @@ loc_012510:
 	jsr	(Object_SpeedFromAngle).l	| 012518
 	add.l	d0,(0.w,a4)	| 01251E
 	bra.b	loc_0124C0	| 012522
-loc_012524:
+| RopeRobot_Run [C] robot hanging from a rope, types $80 and $81
+RopeRobot_Run:
 	move.w	0x72(a4),d0	| 012524
 	add.w	d0,d0	| 012528
 	add.w	d0,d0	| 01252A
@@ -18879,7 +18897,8 @@ loc_012928:
 	bra.w	loc_012730	| 01293C
 loc_012940:
 	bra.w	loc_0125B6	| 012940
-loc_012944:
+| RopeRobot_RunVariant [C] robot hanging from a rope, type $85
+RopeRobot_RunVariant:
 	move.w	0x72(a4),d0	| 012944
 	add.w	d0,d0	| 012948
 	add.w	d0,d0	| 01294A
@@ -19041,7 +19060,8 @@ loc_012B6C:
 	move.l	#0xFFFB0000,0x14(a4)	| 012B7C
 loc_012B84:
 	rts	| 012B84
-loc_012B86:
+| Bat_Run [C] robot bat, type $7A
+Bat_Run:
 	addq.w	#0x1,0xB2(a4)	| 012B86
 	move.w	0x72(a4),d0	| 012B8A
 	add.w	d0,d0	| 012B8E
@@ -19250,7 +19270,8 @@ sub_012E2C:
 	jsr	(Sound_PlayAtObject).l	| 012E56
 loc_012E5C:
 	rts	| 012E5C
-loc_012E5E:
+| Bat_RunVariant [C] robot bat, type $7B
+Bat_RunVariant:
 	addq.w	#0x1,0xB2(a4)	| 012E5E
 	move.w	0x72(a4),d0	| 012E62
 	add.w	d0,d0	| 012E66
@@ -19542,7 +19563,8 @@ sub_01327E:
 	move.l	0x8(a0),d3	| 01328E
 	jsr	(Math_DirectionTo).l	| 013292
 	rts	| 013298
-loc_01329A:
+| WaterRider_Run [C] two robots on a water craft, type $90; no name in the guide
+WaterRider_Run:
 	move.w	0x72(a4),d0	| 01329A
 	add.w	d0,d0	| 01329E
 	add.w	d0,d0	| 0132A0
@@ -19669,7 +19691,8 @@ dat_013430:
 	dc.b	0x00,0x06,0x10,0x98,0x00,0x06,0x10,0x98,0x00,0x06,0x10,0x80,0x00,0x06,0x10,0x68
 	dc.b	0x00,0x06,0x10,0x68,0x00,0x06,0x10,0x80,0x00,0x06,0x10,0x98,0x00,0x06,0x10,0x80
 	dc.b	0xFF,0xFF
-loc_013482:
+| ShootingEye_Run [C] shooting eye, type $86
+ShootingEye_Run:
 	move.w	0x72(a4),d0	| 013482
 	add.w	d0,d0	| 013486
 	add.w	d0,d0	| 013488
@@ -20061,7 +20084,8 @@ loc_013A0A:
 	clr.w	0x70(a4)	| 013A0A
 	jsr	(Object_Clear).l	| 013A0E
 	jmp	(Object_Draw).l	| 013A14
-loc_013A1A:
+| Ropes_Run [C] the two ropes of the climbing areas, type $9F
+Ropes_Run:
 	move.w	0x72(a4),d0	| 013A1A
 	add.w	d0,d0	| 013A1E
 	add.w	d0,d0	| 013A20
@@ -20102,7 +20126,8 @@ loc_013A9C:
 	clr.w	0x70(a4)	| 013A9C
 	jsr	(Object_Clear).l	| 013AA0
 	jmp	(Object_Draw).l	| 013AA6
-loc_013AAC:
+| FloatingMine_Run [C] floating mine, type $95
+FloatingMine_Run:
 	move.w	0x72(a4),d0	| 013AAC
 	add.w	d0,d0	| 013AB0
 	add.w	d0,d0	| 013AB2
@@ -20228,7 +20253,8 @@ loc_013C24:
 	jsr	(Sound_PlayAtObject).l	| 013C6C
 loc_013C72:
 	rts	| 013C72
-loc_013C74:
+| Mine_Run [C] mine on the ground, type $94
+Mine_Run:
 	move.w	0x72(a4),d0	| 013C74
 	add.w	d0,d0	| 013C78
 	add.w	d0,d0	| 013C7A
@@ -20325,7 +20351,8 @@ loc_013DCC:
 	move.b	#0x5,0xC4(a4)	| 013DD2
 	move.w	#0x1,0x72(a4)	| 013DD8
 	jmp	(loc_013CCE,pc)	| 013DDE
-loc_013DE2:
+| EagleBoss_Run [C] Eagle, sub-boss of area 3, type $66
+EagleBoss_Run:
 	addq.w	#0x1,0xB2(a4)	| 013DE2
 	move.w	0x72(a4),d0	| 013DE6
 	lsl.w	#0x2,d0	| 013DEA
@@ -20966,7 +20993,8 @@ loc_0146E0:
 	bsr.w	sub_0141EE	| 0146EE
 loc_0146F2:
 	jmp	(Object_Draw).l	| 0146F2
-loc_0146F8:
+| EagleBoss_Claws [C] its claws, type $B0
+EagleBoss_Claws:
 	move.w	0x72(a4),d0	| 0146F8
 	add.w	d0,d0	| 0146FC
 	add.w	d0,d0	| 0146FE
@@ -21177,7 +21205,8 @@ loc_014986:
 	andi.w	#0xFF,d0	| 01498E
 	move.w	d0,0xB0(a4)	| 014992
 	rts	| 014996
-loc_014998:
+| EagleBoss_Fireball [C] its fireball, type $B1
+EagleBoss_Fireball:
 	move.w	0x72(a4),d0	| 014998
 	add.w	d0,d0	| 01499C
 	add.w	d0,d0	| 01499E
@@ -21337,7 +21366,8 @@ loc_014BE0:
 	move.b	#0x1,0xD3(a0)	| 014BE6
 	move.b	#0x1,0xF8(a0)	| 014BEC
 	bra.w	loc_013EA8	| 014BF2
-loc_014BF6:
+| JeepBoss_Run [C] Jeep, second sub-boss of area 1, type $61
+JeepBoss_Run:
 	move.w	0x72(a4),d0	| 014BF6
 	lsl.w	#0x2,d0	| 014BFA
 	movea.l	(tbl_014C02,pc,d0.w),a0	| 014BFC
@@ -22923,7 +22953,8 @@ loc_01640A:
 	jmp	(loc_009422).l	| 016410
 loc_016416:
 	jmp	(Enemy_Remove).l	| 016416
-loc_01641C:
+| Lizard_Run [C] robot lizard, type $93
+Lizard_Run:
 	move.w	0x72(a4),d0	| 01641C
 	lsl.w	#0x2,d0	| 016420
 	movea.l	(tbl_016428,pc,d0.w),a0	| 016422
@@ -23306,7 +23337,8 @@ loc_0169CC:
 loc_0169DC:
 	jsr	(Object_Animate).l	| 0169DC
 	jmp	(Object_Draw).l	| 0169E2
-loc_0169E8:
+| Jet_Run [C] jet that drops bombs, type $64
+Jet_Run:
 	move.w	0x72(a4),d0	| 0169E8
 	lsl.w	#0x2,d0	| 0169EC
 	movea.l	(tbl_0169F4,pc,d0.w),a0	| 0169EE
@@ -23452,7 +23484,8 @@ tbl_016C1C:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xF8,0xFF,0xF0,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xF8,0xFF,0xF0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0xFF,0xF4,0xFF,0xE8,0x00,0x00
-loc_016C54:
+| Bomb_Run [C] bomb and its flames, type $B5
+Bomb_Run:
 	move.w	0x72(a4),d0	| 016C54
 	lsl.w	#0x2,d0	| 016C58
 	movea.l	(tbl_016C60,pc,d0.w),a0	| 016C5A
@@ -24115,7 +24148,8 @@ loc_017678:
 	move.w	d0,0x4(a4)	| 017690
 	jsr	(Object_Animate).l	| 017694
 	jmp	(Object_Draw).l	| 01769A
-loc_0176A0:
+| Robot_Run [C] robot, types $20 to $27
+Robot_Run:
 	move.w	(0.w,a4),0x24(a4)	| 0176A0
 	move.w	0x4(a4),0x28(a4)	| 0176A6
 	move.w	0x72(a4),d0	| 0176AC
@@ -24683,7 +24717,8 @@ loc_018016:
 	subq.w	#0x1,0xB4(a4)	| 018016
 	jsr	(Object_Animate).l	| 01801A
 	jmp	(Object_Draw).l	| 018020
-loc_018026:
+| Robot_RunVariant [C] robot, types $28 to $2B
+Robot_RunVariant:
 	move.w	(0.w,a4),0x24(a4)	| 018026
 	move.w	0x4(a4),0x28(a4)	| 01802C
 	move.w	0x72(a4),d0	| 018032
@@ -25379,7 +25414,8 @@ loc_018B82:
 loc_018B8C:
 	jsr	(Object_Animate).l	| 018B8C
 	jmp	(Object_Draw).l	| 018B92
-loc_018B98:
+| Boxer_Run [C] robot at the side of the ropes with a fist on a chain, types $37 and $38
+Boxer_Run:
 	move.w	0x72(a4),d0	| 018B98
 	beq.w	loc_018BAC	| 018B9C
 	move.l	(Scroll_Y-A5_BASE,a5),d1	| 018BA0
@@ -25506,7 +25542,8 @@ loc_018D56:
 loc_018D5C:
 	jsr	(Object_Animate).l	| 018D5C
 	jmp	(Object_Draw).l	| 018D62
-loc_018D68:
+| Boxer_RunVariant [C] the same robot, type $39
+Boxer_RunVariant:
 	move.w	0x72(a4),d0	| 018D68
 	beq.w	loc_018D7C	| 018D6C
 	move.l	(Scroll_Y-A5_BASE,a5),d1	| 018D70
@@ -25572,7 +25609,8 @@ loc_018E2C:
 loc_018E3E:
 	add.l	d0,0x8(a4)	| 018E3E
 	rts	| 018E42
-loc_018E44:
+| KickBot_Run [C] robot that jumps and kicks, types $40, $41, $42, $44 and $47
+KickBot_Run:
 	move.w	(0.w,a4),0x24(a4)	| 018E44
 	move.w	0x4(a4),0x28(a4)	| 018E4A
 	move.w	0x72(a4),d0	| 018E50
@@ -26442,7 +26480,8 @@ loc_019CA8:
 	jsr	(Object_Animate).l	| 019CA8
 	jsr	(Enemy_MarkNearPlayer).l	| 019CAE
 	jmp	(Object_Draw).l	| 019CB4
-loc_019CBA:
+| KickBot_RunVariant [C] robot that jumps and kicks, type $43
+KickBot_RunVariant:
 	move.w	(0.w,a4),0x24(a4)	| 019CBA
 	move.w	0x4(a4),0x28(a4)	| 019CC0
 	move.w	0x72(a4),d0	| 019CC6
@@ -26599,7 +26638,8 @@ loc_019F22:
 	jsr	(Object_Animate).l	| 019F22
 	jsr	(Enemy_MarkNearPlayer).l	| 019F28
 	jmp	(Object_Draw).l	| 019F2E
-loc_019F34:
+| RopeKicker_Run [C] robot at the side of the ropes that kicks, type $46
+RopeKicker_Run:
 	move.w	(0.w,a4),0x24(a4)	| 019F34
 	move.w	0x4(a4),0x28(a4)	| 019F3A
 	move.w	0x72(a4),d0	| 019F40
@@ -26729,7 +26769,8 @@ loc_01A134:
 	jsr	(Object_Move).l	| 01A13C
 loc_01A142:
 	jmp	(loc_009422).l	| 01A142
-loc_01A148:
+| ShooterBot_Run [C] robot that shoots, types $31, $32 and $35
+ShooterBot_Run:
 	move.w	0x72(a4),d0	| 01A148
 	add.w	d0,d0	| 01A14C
 	add.w	d0,d0	| 01A14E
@@ -27093,7 +27134,8 @@ loc_01A71A:
 loc_01A728:
 	jsr	(Object_Animate).l	| 01A728
 	jmp	(Object_Draw).l	| 01A72E
-loc_01A734:
+| ScubaBot_Run [C] scuba bot, types $82, $83, $84 and $88; $84 jumps out of the water and kicks
+ScubaBot_Run:
 	move.w	(0.w,a4),0x24(a4)	| 01A734
 	move.w	0x4(a4),0x28(a4)	| 01A73A
 	move.w	0x72(a4),d0	| 01A740
@@ -27656,7 +27698,8 @@ loc_01B028:
 loc_01B048:
 	jsr	(Object_Animate).l	| 01B048
 	jmp	(Object_Draw).l	| 01B04E
-loc_01B054:
+| Thrower_Run [C] robot that throws parts, types $73, $74, $75 and $8B
+Thrower_Run:
 	move.w	0x72(a4),d0	| 01B054
 	add.w	d0,d0	| 01B058
 	add.w	d0,d0	| 01B05A
@@ -27909,7 +27952,8 @@ loc_01B43A:
 	jsr	(Object_Animate).l	| 01B43A
 	jsr	(sub_01B550).l	| 01B440
 	jmp	(Object_Draw).l	| 01B446
-loc_01B44C:
+| Thrower_Part [C] part thrown by this robot, type $B2
+Thrower_Part:
 	tst.b	0xCA(a4)	| 01B44C
 	bne.w	loc_01B52E	| 01B450
 	move.w	0x72(a4),d0	| 01B454
@@ -27985,7 +28029,8 @@ sub_01B550:
 	jsr	(Object_Clear).l	| 01B568
 loc_01B56E:
 	rts	| 01B56E
-loc_01B570:
+| Beam_Run [C] support beam that can be broken, type $5A
+Beam_Run:
 	move.w	0x72(a4),d0	| 01B570
 	add.w	d0,d0	| 01B574
 	add.w	d0,d0	| 01B576
@@ -28547,7 +28592,8 @@ sub_01BF9E:
 	jsr	(Sound_PlayAtObject).l	| 01C000
 loc_01C006:
 	rts	| 01C006
-loc_01C008:
+| Prison_Run [C] prison of area 1, type $C8
+Prison_Run:
 	jsr	(sub_0065FC).l	| 01C008
 	move.w	0x72(a4),d0	| 01C00E
 	add.w	d0,d0	| 01C012
@@ -28625,7 +28671,8 @@ loc_01C11C:
 loc_01C142:
 	jsr	(Object_Animate).l	| 01C142
 	jmp	(Object_DrawLast).l	| 01C148
-loc_01C14E:
+| Prison_RunFactory [C] prison of area 5, type $CE
+Prison_RunFactory:
 	jsr	(sub_0065FC).l	| 01C14E
 	move.w	0x72(a4),d0	| 01C154
 	add.w	d0,d0	| 01C158
@@ -28717,7 +28764,8 @@ loc_01C29C:
 loc_01C2C2:
 	jsr	(Object_Animate).l	| 01C2C2
 	jmp	(Object_DrawLast).l	| 01C2C8
-loc_01C2CE:
+| Prison_HelpMe [C] HELP ME! text of the prisoners, type $C9
+Prison_HelpMe:
 	move.w	0x72(a4),d0	| 01C2CE
 	add.w	d0,d0	| 01C2D2
 	add.w	d0,d0	| 01C2D4
@@ -28771,7 +28819,8 @@ loc_01C36C:
 loc_01C38A:
 	jsr	(Object_Animate).l	| 01C38A
 	jmp	(Object_Draw).l	| 01C390
-loc_01C396:
+| Tree_Run [C] tree in front of the players in area 1, type $CC
+Tree_Run:
 	move.w	0x72(a4),d0	| 01C396
 	add.w	d0,d0	| 01C39A
 	add.w	d0,d0	| 01C39C
@@ -28804,7 +28853,8 @@ loc_01C3DE:
 loc_01C404:
 	jsr	(Object_Animate).l	| 01C404
 	jmp	(Object_Draw).l	| 01C40A
-loc_01C410:
+| Truck_Run [C] truck of area 2, type $57
+Truck_Run:
 	jsr	(sub_0065FC).l	| 01C410
 	move.w	0x72(a4),d0	| 01C416
 	add.w	d0,d0	| 01C41A
@@ -28867,7 +28917,8 @@ loc_01C4F4:
 	jsr	(Object_Draw).l	| 01C4FA
 loc_01C500:
 	rts	| 01C500
-loc_01C502:
+| Door_Run [C] door that lets robots out, type $5C
+Door_Run:
 	jsr	(sub_0065FC).l	| 01C502
 	move.w	0x72(a4),d0	| 01C508
 	add.w	d0,d0	| 01C50C
@@ -29074,7 +29125,8 @@ loc_01C7FA:
 loc_01C826:
 	jsr	(Object_Animate).l	| 01C826
 	jmp	(Object_InsertByDepth).l	| 01C82C
-loc_01C832:
+| TowerWindow_Left [C] window of the tower, type $D0
+TowerWindow_Left:
 	move.w	0x72(a4),d0	| 01C832
 	add.w	d0,d0	| 01C836
 	add.w	d0,d0	| 01C838
@@ -29133,7 +29185,8 @@ loc_01C906:
 loc_01C912:
 	jsr	(Object_Animate).l	| 01C912
 	jmp	(Object_Draw).l	| 01C918
-loc_01C91E:
+| TowerWindow_Right [C] window of the tower, type $D2
+TowerWindow_Right:
 	move.w	0x72(a4),d0	| 01C91E
 	add.w	d0,d0	| 01C922
 	add.w	d0,d0	| 01C924
@@ -29176,7 +29229,8 @@ loc_01C97C:
 loc_01C9BA:
 	jsr	(Object_Animate).l	| 01C9BA
 	jmp	(Object_Draw).l	| 01C9C0
-loc_01C9C6:
+| TowerWindow_Glass [C] broken glass, type $D1
+TowerWindow_Glass:
 	move.w	0x72(a4),d0	| 01C9C6
 	add.w	d0,d0	| 01C9CA
 	add.w	d0,d0	| 01C9CC
@@ -29386,7 +29440,8 @@ loc_01CD6C:
 loc_01CD80:
 	jsr	(Object_Animate).l	| 01CD80
 	jmp	(Object_Draw).l	| 01CD86
-loc_01CD8C:
+| RoboDog_Run [C] Robo Dog, sub-boss of area 1, type $60
+RoboDog_Run:
 	move.l	(0.w,a4),0x24(a4)	| 01CD8C
 	move.l	0x4(a4),0x28(a4)	| 01CD92
 	move.l	0x8(a4),0x2C(a4)	| 01CD98
@@ -30302,7 +30357,8 @@ loc_01DC60:
 loc_01DCBE:
 	jsr	(Object_Animate).l	| 01DCBE
 	jmp	(Object_Draw).l	| 01DCC4
-loc_01DCCA:
+| RoboDog_Shot [C] its shot, type $A3
+RoboDog_Shot:
 	move.w	0x72(a4),d0	| 01DCCA
 	add.w	d0,d0	| 01DCCE
 	add.w	d0,d0	| 01DCD0
@@ -30406,7 +30462,8 @@ loc_01DE62:
 	clr.w	0x70(a4)	| 01DE62
 	jsr	(Object_Clear).l	| 01DE66
 	jmp	(Object_Draw).l	| 01DE6C
-loc_01DE72:
+| RoboDog_JumpImages [C] images left behind by its jump, type $CD
+RoboDog_JumpImages:
 	move.w	0x72(a4),d0	| 01DE72
 	add.w	d0,d0	| 01DE76
 	add.w	d0,d0	| 01DE78
@@ -30465,7 +30522,8 @@ loc_01DF4E:
 	clr.w	0x70(a4)	| 01DF4E
 	jsr	(Object_Clear).l	| 01DF52
 	jmp	(Object_Draw).l	| 01DF58
-loc_01DF5E:
+| Gorilla_Run [C] Gorilla, boss of area 1, type $62
+Gorilla_Run:
 	move.w	0x72(a4),d0	| 01DF5E
 	add.w	d0,d0	| 01DF62
 	add.w	d0,d0	| 01DF64
@@ -31011,7 +31069,8 @@ loc_01E870:
 loc_01E88E:
 	jsr	(Object_Animate).l	| 01E88E
 	jmp	(Object_Draw).l	| 01E894
-loc_01E89A:
+| TowerGorilla_Run [C] Gorilla of area 6, type $9E
+TowerGorilla_Run:
 	move.w	0x72(a4),d0	| 01E89A
 	add.w	d0,d0	| 01E89E
 	add.w	d0,d0	| 01E8A0
@@ -31159,7 +31218,8 @@ loc_01EACC:
 	jsr	(Object_Animate).l	| 01EACC
 loc_01EAD2:
 	jmp	(Object_Draw).l	| 01EAD2
-loc_01EAD8:
+| CarBoss_Run [C] Car, boss of area 2, type $65
+CarBoss_Run:
 	move.w	0x72(a4),d0	| 01EAD8
 	add.w	d0,d0	| 01EADC
 	add.w	d0,d0	| 01EADE
@@ -31787,7 +31847,8 @@ dat_01F5AC:
 	dc.b	0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00
 dat_01F5BC:
 	dc.b	0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00
-loc_01F5CC:
+| CarBoss_Missile [C] its missile, type $A0
+CarBoss_Missile:
 	move.w	0x72(a4),d0	| 01F5CC
 	add.w	d0,d0	| 01F5D0
 	add.w	d0,d0	| 01F5D2
@@ -32811,7 +32872,8 @@ sub_020616:
 	move.b	#0x1,0xCE(a4)	| 02064E
 loc_020654:
 	rts	| 020654
-loc_020656:
+| BubbleBot_Run [C] Bubble-Bot, boss of area 5, type $68
+BubbleBot_Run:
 	move.w	0x72(a4),d0	| 020656
 	add.w	d0,d0	| 02065A
 	add.w	d0,d0	| 02065C
@@ -33385,7 +33447,8 @@ dat_020FD6:
 	dc.b	0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00
 dat_020FE6:
 	dc.b	0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0xFF,0x00,0x00,0x00
-loc_020FF6:
+| BubbleBot_WaterGun [C] its stream of water, type $A1
+BubbleBot_WaterGun:
 	move.w	0x72(a4),d0	| 020FF6
 	add.w	d0,d0	| 020FFA
 	add.w	d0,d0	| 020FFC
@@ -33449,7 +33512,8 @@ loc_0210BC:
 loc_0210E8:
 	jsr	(Object_Animate).l	| 0210E8
 	jmp	(Object_Draw).l	| 0210EE
-loc_0210F4:
+| BubbleBot_Missile [C] its homing missile, type $A2
+BubbleBot_Missile:
 	move.w	0x72(a4),d0	| 0210F4
 	add.w	d0,d0	| 0210F8
 	add.w	d0,d0	| 0210FA
@@ -33630,7 +33694,8 @@ loc_0213BC:
 loc_0213C2:
 	jsr	(Object_Animate).l	| 0213C2
 	jmp	(Object_Draw).l	| 0213C8
-loc_0213CE:
+| SpiderBoss_Control [I] makes the two spiders of the sub-boss of area 4, type $AC
+SpiderBoss_Control:
 	move.w	0x72(a4),d0	| 0213CE
 	add.w	d0,d0	| 0213D2
 	add.w	d0,d0	| 0213D4
@@ -33737,7 +33802,8 @@ loc_02158E:
 	jsr	(Enemy_Remove).l	| 021596
 loc_02159C:
 	jmp	(Object_Draw).l	| 02159C
-loc_0215A2:
+| SpiderBoss_Run [I] one of the two big spiders, type $6F
+SpiderBoss_Run:
 	move.w	0x72(a4),d0	| 0215A2
 	add.w	d0,d0	| 0215A6
 	add.w	d0,d0	| 0215A8
@@ -34512,7 +34578,8 @@ sub_022266:
 loc_02227E:
 	subi.b	#0x1,0xFC(a4)	| 02227E
 	rts	| 022284
-loc_022286:
+| Spider_Run [C] small spider, type $69
+Spider_Run:
 	move.w	0x72(a4),d0	| 022286
 	add.w	d0,d0	| 02228A
 	add.w	d0,d0	| 02228C
@@ -34995,7 +35062,8 @@ loc_022A7E:
 loc_022AA6:
 	jsr	(Object_Animate).l	| 022AA6
 	jmp	(Object_Draw).l	| 022AAC
-loc_022AB2:
+| Officer_Run [C] Officer, boss of area 4, type $67
+Officer_Run:
 	move.w	0x72(a4),d0	| 022AB2
 	add.w	d0,d0	| 022AB6
 	add.w	d0,d0	| 022AB8
@@ -36132,7 +36200,8 @@ dat_023DF6:
 	dc.b	0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00
 dat_023E06:
 	dc.b	0xFF,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00
-loc_023E16:
+| Officer_Shot [C] shot of his gun, type $A4
+Officer_Shot:
 	move.w	0x72(a4),d0	| 023E16
 	add.w	d0,d0	| 023E1A
 	add.w	d0,d0	| 023E1C
@@ -36184,7 +36253,8 @@ loc_023EAC:
 loc_023ED8:
 	jsr	(Object_Animate).l	| 023ED8
 	jmp	(Object_Draw).l	| 023EDE
-loc_023EE4:
+| Commando_Run [I] Commando, sub-boss of area 5, type $6A
+Commando_Run:
 	lea.l	(dat_023EF6,pc),a0	| 023EE4
 	move.w	0x72(a4),d0	| 023EE8
 	add.w	d0,d0	| 023EEC
@@ -37031,7 +37101,8 @@ loc_024D74:
 	add.w	d0,0x4(a4)	| 024D7E
 	jsr	(Object_Animate).l	| 024D82
 	jmp	(Object_Draw).l	| 024D88
-loc_024D8E:
+| Frog_Run [C] Frog, boss of area 3, type $6B
+Frog_Run:
 	move.w	0x72(a4),d0	| 024D8E
 	add.w	d0,d0	| 024D92
 	add.w	d0,d0	| 024D94
@@ -37844,7 +37915,8 @@ dat_025B3A:
 	dc.b	0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x00
 dat_025B4A:
 	dc.b	0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00,0x00,0x00,0xFF,0xFF,0x00,0x00,0x00,0x00
-loc_025B5A:
+| Frog_Tongue [C] its tongue, type $A7
+Frog_Tongue:
 	movea.l	0x50(a4),a0	| 025B5A
 	tst.b	0xC9(a0)	| 025B5E
 	bmi.w	loc_025C28	| 025B62
@@ -37916,7 +37988,8 @@ loc_025C36:
 	jsr	(Hit_EnemyOnPlayers).l	| 025C44
 loc_025C4A:
 	jmp	(Object_Draw).l	| 025C4A
-loc_025C50:
+| Frog_Laser [C] its laser, type $A8
+Frog_Laser:
 	move.w	0x72(a4),d0	| 025C50
 	add.w	d0,d0	| 025C54
 	add.w	d0,d0	| 025C56
@@ -38129,7 +38202,8 @@ loc_025FA8:
 loc_025FD2:
 	jsr	(Object_Animate).l	| 025FD2
 	jmp	(Object_Draw).l	| 025FD8
-loc_025FDE:
+| MasterBot_Run [C] Master-Bot, last boss, type $6C
+MasterBot_Run:
 	move.w	0x72(a4),d0	| 025FDE
 	add.w	d0,d0	| 025FE2
 	add.w	d0,d0	| 025FE4
@@ -39477,7 +39551,8 @@ loc_027682:
 	jsr	(Object_Animate).l	| 027682
 	jmp	(Object_Draw).l	| 027688
 	dc.b	0x40,0x40,0x0F,0x00,0x00,0x00,0x00,0x00
-loc_027696:
+| MasterBot_Fireball [C] its fireball, type $AE
+MasterBot_Fireball:
 	move.w	0x72(a4),d0	| 027696
 	add.w	d0,d0	| 02769A
 	add.w	d0,d0	| 02769C
@@ -39534,7 +39609,8 @@ loc_02773C:
 loc_027768:
 	jsr	(Object_Animate).l	| 027768
 	jmp	(Object_Draw).l	| 02776E
-loc_027774:
+| Professor_Run [C] the face of the Professor before the last fight, type $C1
+Professor_Run:
 	move.w	0x72(a4),d0	| 027774
 	add.w	d0,d0	| 027778
 	add.w	d0,d0	| 02777A
@@ -41047,7 +41123,8 @@ loc_0290DC:
 loc_0290EE:
 	jsr	(Object_Animate).l	| 0290EE
 	jmp	(Object_Draw).l	| 0290F4
-loc_0290FA:
+| TowerDog_Run [C] Robo Dog of area 6, type $C2
+TowerDog_Run:
 	move.w	0x72(a4),d0	| 0290FA
 	add.w	d0,d0	| 0290FE
 	add.w	d0,d0	| 029100
@@ -41734,7 +41811,8 @@ loc_029C70:
 	jmp	(Object_Draw).l	| 029C80
 loc_029C86:
 	jmp	(loc_0099A2).l	| 029C86
-loc_029C8C:
+| TowerDog_Shot [C] its shot, type $C5
+TowerDog_Shot:
 	move.w	0x72(a4),d0	| 029C8C
 	add.w	d0,d0	| 029C90
 	add.w	d0,d0	| 029C92
@@ -41881,7 +41959,8 @@ loc_029ED0:
 	jmp	(Object_Draw).l	| 029ED6
 dat_029EDC:
 	dc.b	0xFF,0xF8,0x00,0x18,0x00,0x00,0x00,0x20,0x00,0x08,0x00,0x18
-loc_029EE8:
+| TowerCar_Run [C] Car of area 6, type $C3
+TowerCar_Run:
 	move.w	0x72(a4),d0	| 029EE8
 	add.w	d0,d0	| 029EEC
 	add.w	d0,d0	| 029EEE
@@ -42585,7 +42664,8 @@ dat_02AB2A:
 	dc.b	0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00
 dat_02AB3A:
 	dc.b	0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00,0x00,0xFF,0x00,0xFF,0x00,0x00,0x00,0x00
-loc_02AB4A:
+| TowerCar_Tire [C] tire thrown by this car, type $C4
+TowerCar_Tire:
 	move.w	0x72(a4),d0	| 02AB4A
 	add.w	d0,d0	| 02AB4E
 	add.w	d0,d0	| 02AB50
@@ -42703,7 +42783,8 @@ loc_02AD16:
 loc_02AD2C:
 	jsr	(Object_Animate).l	| 02AD2C
 	jmp	(Object_Draw).l	| 02AD32
-loc_02AD38:
+| TowerOfficer_Run [C] Officer of area 6, type $CA
+TowerOfficer_Run:
 	move.w	0x72(a4),d0	| 02AD38
 	add.w	d0,d0	| 02AD3C
 	add.w	d0,d0	| 02AD3E
@@ -58053,7 +58134,8 @@ dat_064102:
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-dat_064902:
+| Stage_SpawnLists [I] one list for each stage: number of the script for each position
+Stage_SpawnLists:
 	dc.b	0x00,0x06,0x49,0x22,0x00,0x06,0x4A,0x3C,0x00,0x06,0x4B,0x56,0x00,0x06,0x4C,0x52
 	dc.b	0x00,0x06,0x4D,0x6C,0x00,0x06,0x4E,0x86,0x00,0x06,0x4E,0xCC,0x00,0x06,0x4F,0x6E
 	dc.b	0x00,0xC0,0x00,0x00,0x00,0x00,0x00,0xFB,0x00,0x00,0x00,0x7D,0x00,0x00,0x00,0x06
@@ -58175,7 +58257,8 @@ dat_064902:
 	dc.b	0x00,0xE5,0x00,0x00,0x00,0xC0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0xC0,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x34,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x06
-dat_065088:
+| Stage_SpawnScripts [I] addresses of the scripts read by Stage_Spawn
+Stage_SpawnScripts:
 	dc.b	0x00,0x06,0x55,0x88,0x00,0x06,0x55,0x89,0x00,0x06,0x55,0x91,0x00,0x06,0x55,0xB0
 	dc.b	0x00,0x06,0x55,0xB6,0x00,0x06,0x55,0xBA,0x00,0x06,0x55,0xBD,0x00,0x06,0x55,0x88
 	dc.b	0x00,0x06,0x55,0xBF,0x00,0x06,0x55,0xD8,0x00,0x06,0x56,0x2E,0x00,0x06,0x56,0x3B

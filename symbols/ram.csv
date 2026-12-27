@@ -29,12 +29,15 @@ addr,name,tag,note
 10402C,Palette_SetNumber,C,palette set to load
 104030,Backdrop_Colour,C,colour behind the sprites
 104036,Boss_Beaten,C,the boss of the stage is beaten
+104037,Water_Area,C,set by the spawn script where the ground is water
 104038,Players_InGame,C,one bit for each player
 10403A,Random_Index,C,place in the random number table
 10403C,Spawn_Position,C,place in the list of the enemies of the stage
 10403E,Enemy_Group,C,current group of enemies
 10403F,Enemy_ActiveCount,C,number of active enemies
 104040,Enemy_AliveCount,C,number of enemies left
+104041,Spawn_GroupCount,C,place of the enemy among those that come in the same way
+104042,Spawn_LastEntrance,C,entrance of the enemy made before
 104044,Scroll_X,C,horizontal position of the camera
 104048,Scroll_Y,C,vertical position of the camera
 104066,Background_Request,C,number of the full background picture to load
@@ -46,6 +49,8 @@ addr,name,tag,note
 104071,Shake_Step,C,step of the screen shake
 104072,Sound_QueueWrite,C,write position
 104074,Sound_QueueRead,C,read position
+10407A,Palette_AnimationNumber,C,palette animation asked by a spawn script (word)
+10407B,Palette_AnimationNumberLow,C,low byte of Palette_AnimationNumber
 104082,PaletteEditor_Cursor,I,line chosen
 104084,PaletteEditor_Colour,I,colour word
 104086,PaletteEditor_Palette,I,palette number (PAL)
@@ -88,6 +93,7 @@ addr,name,tag,note
 1062D8,SlowPlayer_LastScrollX,C,scroll position of the last test
 1062E0,P1_NextBonusScore,C,score of the next extra life of player 1
 1062E8,P2_NextBonusScore,C,score of the next extra life of player 2
+1062F2,Spawn_ScriptNumber,C,spawn script read last
 108002,Sprites_List,C,"objects to draw, sorted by depth"
 108102,Palette_Buffer,C,colours to copy at the vertical blank
 10A102,Sound_Queue,C,"codes waiting for the Z80, 512 bytes"
