@@ -4,7 +4,7 @@ Levels: see [SKILL.md](SKILL.md). `done` only when the test holds in full.
 
 | ROM | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|
-| P (68000) | done | not started | done: 34741 instructions traced, no unresolved computed jump, nothing executed outside the trace; 28594 (82.3 %) seen running, 14 of the 20 runs forced | not started | | | |
+| P (68000) | done | not started | done: 34741 instructions traced, no unresolved computed jump, nothing executed outside the trace; 28594 (82.3 %) seen running, 14 of the 20 runs forced | partial: 190 of 5922 labels named, 5732 automatic; 107 RAM addresses named | | | |
 | M1 (Z80) | not started | | | | | | |
 | S1, C (graphics) | not started | | | | | | |
 | V (samples) | not started | | | | | | |
@@ -16,8 +16,10 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
 
 ## Next, when the owner says go
 
-- Steps 1 to 6 of SKILL.md are finished. Hidden features: [debug_switches.md](docs/debug_switches.md), [menus.md](docs/menus.md), [codes.md](docs/codes.md).
-- Kit version 5. Step 6 is done by the coordinator: names shared with the other games in `symbols/shared_names.csv`, 13 for this game, not applied yet. Step 7 is next.
+- Steps 1 to 6 of SKILL.md are finished, step 7 in part. Hidden features: [debug_switches.md](docs/debug_switches.md), [menus.md](docs/menus.md), [codes.md](docs/codes.md).
+- Kit version 5. Step 7 is done for the main routines only (owner's choice): hidden features, main loop, game states, interrupts, pads and the most-called
+  routines, with their RAM. Left automatic on purpose: small labels, enemies and bosses (names not found, see [game_terms.md](docs/game_terms.md)).
+- Next is the rest of step 7 or step 8, when the owner says go.
 - Uncalled routines still in data (part 9 of `make hidden`): `$002C4C`, `$002C6E`, `$002C90`, `$01750A`.
 - Step 9: the sound driver is "Ver 2.0a by MAKOTO", which `gen_m1.py` and `music.py` do not read yet.
 
