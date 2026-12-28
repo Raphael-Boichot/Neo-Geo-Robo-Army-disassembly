@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 6 (2026-12-27, with the corrections made during step 7 and one style of names).
+Kit version 8 (2026-12-28, with the sound and sample tools for every driver of the series and the corrections made during step 8).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -40,8 +40,8 @@ Its tools are the same in every repository; what belongs to one game is only in 
 | 5. Trace | `make stats`, `make cover`, `make missed`, hints | no unresolved computed jump, nothing executed outside the trace |
 | 6. Compare with the other games | `python3 tools/shared_code.py GAME=FOLDER GAME=FOLDER ...`, run by the coordinator until the first push | common routines take the known names (tag I, source in the note) |
 | 7. Names | `python3 tools/common_names.py` once, then batches, `symbols/rom_names.csv`, `symbols/ram.csv` (`make ram-access`) | every routine and RAM address named |
-| 8. Data | `symbols/data_layout.csv`, `symbols/pointers.csv`, `symbols/modules.csv` | every byte typed, `make relocate` runs in MAME |
-| 9. Sound, graphics, samples | `make m1-check gfx-check samples-check` | every ROM of the cartridge rebuilds |
+| 8. Data | `symbols/data_layout.csv`, `symbols/pointers.csv`, `symbols/modules.csv` | every byte typed, `make doubtful` read, `make relocate` runs in MAME |
+| 9. Sound, graphics, samples | `python3 tools/sound_setup.py`, `make m1-source m1-check music`, `make gfx-source gfx-check`, `make samples-table samples-source samples-check` | every ROM of the cartridge rebuilds; rows "no record" of `m1/samples.csv` listened to |
 | 10. Reference | `docs/`, `make consistency` | 0 failed; tell the coordinator and wait |
 
 Never edit `src/` by hand: `make source` overwrites it.
@@ -130,8 +130,15 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
   Mutation Nation the share of code seen running went from 35 to 63 %.
 - Debugger: numbers are hexadecimal, `a0` is the register (write `0A0`), a second breakpoint on the same address is ignored.
 - MAME: one configuration folder per run; ROM read taps do not see instruction fetches.
-- Sound: compare with the "Ver 3.0 by MAKOTO" driver first (`docs/intake.md` says when it is there). `gen_m1.py` and `music.py` only read that one;
-  Robo Army, Last Resort and Mutation Nation have "Ver 2.0a by MAKOTO", Pulstar and Cyber Lip "Ver 2.0 by Mr.Pac", Magician Lord a driver of Alpha Denshi: not read yet.
+- The identical rebuild never shows a number written as a label: a screen address ($7044), a score in BCD (70000), a speed ($400). Read the list of
+  `make doubtful` and give each number the hint `number ADDRESS`. The moved program shows most of them, but not a label of the header, which does not move.
+- `make relocate`: a program full to its last byte takes the room from its first free block; `unused_tail` in `game.json` lets leftover bytes at the end go.
+- Sound: `sound_setup.py` installs the addresses and names of the driver, for the eight games. "Ver 2.0a by MAKOTO" (Robo Army, Last Resort,
+  Mutation Nation) and "Ver 2.0 by Mr.Pac" (Pulstar, Cyber Lip) are earlier versions of the driver of King of the Monsters 2 and Sengoku 2
+  ("Ver 3.0 by MAKOTO"). Magician Lord has a different one (Alpha Denshi, "Ver. 1.2"), whose music is stored as text.
+- Samples: `samples-table` writes the cut from the records of the sound program. A row "no record" is sample data that no record holds: decode it
+  (`build/samples/*.wav` needs a codec, so set A or B in the row first) and say whether it is a sound, filling or a leftover. Check that
+  the 68000 never asks for a sound code before you call a sound unused.
 
 ## When something in a tool must change
 

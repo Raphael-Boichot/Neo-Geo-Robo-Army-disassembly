@@ -38,3 +38,4 @@ number 7246 ; place in the fix layer (video RAM $7002), not the address of a rou
 number 165F8 ; a speed ($400), not the address of a routine
 number 1664A ; four bytes of a table, not the address of a routine
 number 1750C ; code that nothing runs, left as data
+number FD54 ; a speed ($400), the opposite direction of the $FFFFF800 put in the same field at $FD44

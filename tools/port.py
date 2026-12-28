@@ -293,7 +293,7 @@ def port_symbols(m, folder, labels, lost):
                     lost.append(f'hints.txt {code.strip()}')
                     continue
                 words[1] = f'${new:06X}'
-            g.write((' '.join(words) + ' ' if words else '') + sep + m.text(note))
+            g.write((' '.join(words) + ' ' if words else '') + sep + (m.text(note) if sep else '\n'))
 
 
 def port_coverage(m, folder):

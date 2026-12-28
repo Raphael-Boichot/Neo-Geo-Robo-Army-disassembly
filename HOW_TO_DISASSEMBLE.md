@@ -24,8 +24,8 @@ For the MAME runs, put the set and `neogeo.zip` in `mame/roms/`. `roms/`, `build
 | `python3 tools/mame.py probe 100001` | one MAME run per bit of a switch byte, pictures side by side |
 | `make cover`, `make missed`, `make stats` | what ran in MAME, what the tracer missed, counts |
 | `make ram-access`, `make relocate` | who uses each RAM address, test build with every module moved |
-| `make m1-source m1-check` | sound program (needs `sound` in `game.json`) |
-| `make gfx-source gfx-check`, `make samples-source samples-check` | graphics and samples, and back |
+| `python3 tools/sound_setup.py`, then `make m1-source m1-check music` | sound program and list of tunes |
+| `make gfx-source gfx-check`, `make samples-table samples-source samples-check` | graphics and samples, and back |
 | `python3 tools/shared_code.py GAME=FOLDER GAME=FOLDER ...` | routines that the games share |
 | `make consistency` | figures, names, links, no SNK file tracked, fresh source |
 

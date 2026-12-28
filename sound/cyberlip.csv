@@ -1,0 +1,85 @@
+addr,name,tag,note
+0000,Reset,C,start of the program
+0008,Rst08_Wait,C,short wait after a chip address write
+0010,Rst10_Wait,C,wait after a chip data write
+0038,Irq_Entry,C,YM2610 timer interrupt: runs the music
+003E,DriverVersion,C,text: Ver 2.0 by Mr.Pac h Ber.02/02/14
+0066,Nmi_Command,C,"a byte from the 68000: $01, $03 and $10 act at once, $00 is ignored, the others go to the queue at $FE4C"
+00D0,Driver_Init,C,"clears the RAM, silences the chip, sets the timers"
+0139,Main_Loop,C,takes the next byte of the queue
+016F,Command_Dispatch,C,reads the kind of the code in CommandKinds
+01A7,Queue_Clear,C,empties the command queue
+01BE,PlayEffectSingle,C,ADPCM-A effect
+01C8,PlayEffectBank18,C,A = number in EffectBank18
+0270,AdpcmA_SetAddresses,C,start and end registers of one channel
+02F6,EffectSlot_Get,C,IX = state of effect channel A
+032A,EffectBank18_Get,C,E = number: IX = record of EffectBank18
+033F,EffectChannel_Find,C,"free channel among 4 to 6, else one with a lower priority; carry = none"
+048C,PlayVoiceB,C,ADPCM-B sample
+06B7,AdpcmB_End,C,end of an ADPCM-B sample: repeat or stop
+075A,VoiceBank19_Get,C,A = number: IX = record of VoiceBank19
+0878,PlaySsgEffect,C,codes of kind 5
+09A1,Fm_AllOff,C,stops the four FM channels (key off)
+09BA,Ssg_AllOff,C,volume 0 on the three SSG channels
+0B09,SystemCommand,C,codes $00 to $1B: jumps through SystemCommandTable
+0B16,SystemCommandTable,C,"jp instructions, one per system command"
+0B9F,Cmd02_StopMusic,C,
+0BAD,Cmd01_Shutdown,C,"silences the chip, then waits in RAM"
+0C3B,Cmd18_Effect,C,next byte = number in EffectBank18
+0C6A,Bitmap_Test,C,is number A allowed by the bitmap at HL
+0C81,Cmd19_VoiceB,C,same for ADPCM-B: next byte = number in VoiceBank19
+0CBD,Cmd15_StopEffect,I,command $15: enters the routine of command $14 from another place
+0CC8,Cmd14_StopEffect18,C,stops effect number (next byte) of bank $18
+0D2A,Cmd03_Restart,C,silences the chip and restarts the program
+0D4B,Cmd04_AllOff,C,stops every voice; effects stay off until another code
+0DDF,Cmd0A_Fade,C,"fade out, speed in the next byte"
+0E6B,Cmd0F_SsgOff,C,stops the SSG effect
+0E9B,Cmd10_SelfTest,C,"ROM checksum, then two RAM tests"
+0F55,PlayMusic,C,"address of the tune in MusicTable, ROM window in MusicBanks (when the driver has it)"
+1662,Bank_SetDefault,C,the four ROM windows in their first position
+1694,Fm_LoadPatch,C,A = instrument number in FmPatches
+22D3,Track_ReadByte,C,reads the next byte of a track: length and note
+23EA,MusicOpcodeTable,C,48 jp instructions: bytes $30 to $5F of the music data
+25DC,Music56_Volume,C,1 byte: volume + $80
+2610,Music33_Tempo,C,1 byte: timer B of the YM2610
+2619,Music37_TimerA,C,2 bytes: registers $25 and $24
+2656,Music50_ChipWrite,C,2 bytes: register and value
+2673,Music4E_Lfo,C,1 byte: register $22 of the YM2610
+267C,Music4C_VibratoBOn,C,1 byte
+268A,Music4B_VibratoB,C,8 bytes: vibrato of the ADPCM-B notes
+26E9,Music47_NextTune,C,1 byte: code of the tune to start
+26F5,Music46_SampleB,C,1 byte: sample of the ADPCM-B notes
+273C,Music45_Clear,C,clears $FC41
+2742,Music44_Side,C,"1 byte: left, right or both"
+27E2,Music41_Halt,C,stops the Z80
+27E6,Music40_End,C,end of the tune
+2817,Music42_Restart,C,back to the first byte of the track
+2825,Music39_Jump,C,2 bytes: address; ends most looping tunes
+282B,Music31_Repeat,C,start of a passage played n times; 1 byte: n
+2883,Music34_RepeatEnd,C,end of the passage
+289F,Music35_Call,C,plays a passage kept elsewhere; 2 bytes: address
+28B8,Music36_Return,C,end of a passage that was called
+28D0,Music3B_Effect,C,1 byte: number in EffectBank18
+28E1,Music43_VoiceB,C,1 byte: number in VoiceBank19
+28F2,Music3D_Gate,C,1 byte: row of GateTable
+28FC,Music3F_Fade,C,1 byte: speed
+2908,Music3A_Transpose,C,1 byte: semitones + $88
+2911,Track_SetLength,C,length of a note in ticks
+2965,Tempo_Set,C,YM2610 timer B
+299D,Ym_WriteA,C,"register D = E, first port"
+29A8,Ym_WriteB,C,"register D = E, second port"
+2A93,GateTable,C,"ticks cut from the end of a note: 8 columns of the length / 4, 8 rows chosen by command $3D"
+2AD3,ChannelBits,C,"1, 2, 4, 8, 16, 32"
+2B10,FmPatches,C,FM instruments of 52 bytes
+4064,MusicTable,C,"address of each tune, from code $20"
+40E4,SsgEffectTable,C,"address of each SSG effect, from code $60"
+4124,MusicData,I,tunes and SSG effects
+E13F,EffectBank18Allowed,C,bitmap: numbers that command $18 accepts
+E15F,EffectBank18,C,"records of 11 bytes: priority, start, end, repeats, repeat start and end, volume and side"
+EB83,EffectSequenceTable,C,address of each small sequence
+EBA9,VoiceBank19Allowed,C,bitmap: numbers that command $19 accepts
+EBC9,VoiceBank19,C,records of 26 bytes for ADPCM-B
+F5C1,CommandKinds,C,"kind of each code: 1 system, 2 music, 3 effect, 4 voice, 5 SSG, 0 ignored"
+F6C1,VoiceNumbers,C,number of codes $80 to $BF
+F701,EffectNumbers,C,number of codes $C0 to $FF
+F741,OverrideCode,C,codes that play even when effects are off

@@ -992,7 +992,7 @@ loc_00FD44:
 	move.l	#0xFFFFF800,0x18(a4)	| 00FD44
 	tst.w	0xC(a4)	| 00FD4C
 	bpl.w	loc_00FD5C	| 00FD50
-	move.l	#loc_000400,0x18(a4)	| 00FD54
+	move.l	#0x400,0x18(a4)	| 00FD54
 loc_00FD5C:
 	subq.b	#0x1,0xC9(a4)	| 00FD5C
 	move.b	#0x6,0xDA(a4)	| 00FD60

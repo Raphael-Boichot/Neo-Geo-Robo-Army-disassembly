@@ -50,7 +50,8 @@ def main():
     elif cmd == 'sound':
         sound = config.game('sound', 'build.py')
         rom = open(f'{ROMS}/{sound["rom"]}', 'rb').read()
-        open('build/m1_music.bin', 'wb').write(rom[config.number(sound['data']):])
+        for n, (first, end) in enumerate(config.sound_data(sound)):
+            open(f'build/m1_music{n or ""}.bin', 'wb').write(rom[first:end])
         subprocess.run(['z80asm', '-o', f'build/roms/{sound["rom"]}', 'm1/m1.asm'], check=True)
         sys.exit(compare('build/roms', [sound['rom']]))
     elif cmd == 'compare':

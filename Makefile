@@ -5,8 +5,8 @@ PY ?= python3
 T ?= tools
 HINTS ?= $(T)/hints.txt
 
-.PHONY: all roms-check source check hidden stats missed ram-access relocate cover m1-source m1-check music \
-	gfx-source gfx-check samples-source samples-check ngcd-files consistency builds-source builds-check
+.PHONY: all roms-check source check hidden stats missed ram-access relocate doubtful cover m1-source m1-check music \
+	gfx-source gfx-check samples-table samples-source samples-check ngcd-files consistency builds-source builds-check
 
 all: check
 
@@ -66,6 +66,11 @@ gfx-check:
 	$(PY) $(T)/gfx.py build build/gfx build/gfx_rom
 	$(PY) $(T)/build.py compare build/gfx_rom $$(ls build/gfx_rom)
 
+doubtful:
+	$(PY) $(T)/doubtful_labels.py src
+
+samples-table:
+	$(PY) $(T)/sample_table.py $$($(PY) $(T)/config.py sound.rom roms/mvs/) roms/mvs m1/names.csv m1/samples.csv
 samples-source:
 	$(PY) $(T)/samples.py extract roms/mvs m1/samples.csv build/samples
 samples-check:

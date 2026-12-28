@@ -33,6 +33,7 @@ DEFAULTS = {
     'find_spawners': True,          # look for task spawners (routines that receive the address of a routine in a0)
     'free_run': 72,                 # shortest run of $FF taken as free space
     'fill_below': 1024,             # free runs shorter than this move with their block (.fill), the others absorb moves (.org)
+    'unused_tail': None,            # first byte of the leftover bytes at the end of the program that nothing reads: `make relocate` may push them out
     'immediates': 'routines',       # 'routines': move.l #n is an address only when a routine starts there
                                     # 'fields': decided by the object field that receives it (pointer_fields)
     'state_field': r'(\$[0-9a-f]+)?\(a6\)',   # regular expression: where `move.l #routine` stores the next routine of an object
@@ -63,6 +64,12 @@ def game(key, tool):
 
 def number(v):
     return int(v, 16) if isinstance(v, str) else v
+
+
+def sound_data(sound):
+    """[(first byte, end)] of the parts of the sound ROM that hold music: "data" is one address (music up to the end) or a list of [first, end]"""
+    d = sound['data']
+    return [(number(a), number(b)) for a, b in d] if isinstance(d, list) else [(number(d), 0x1000000)]
 
 
 C = load()

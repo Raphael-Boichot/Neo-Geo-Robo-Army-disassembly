@@ -1,0 +1,153 @@
+addr,name,tag,note
+0000,Reset,C,
+0008,Rst08_AddA,C,hl = hl + a
+0010,Rst10_ReadTable,I,hl = word at hl + a
+0038,Irq_Entry,C,YM2610 timer interrupt: jumps to Irq_Timers
+0066,Nmi_Entry,C,jumps to Nmi_Command
+0070,DriverVersion,C,"text: Operation System Program for Music & Effective Sound Ver. 1.2 (Alpha Denshi, M.Chiba, 18 February 1990)"
+0200,MusicData,C,"seven addresses, then the tunes as text and the tables of instruments, samples and effects"
+D000,Driver_Start,C,"stack, clears the RAM, then the main loop"
+D023,Main_Loop,C,"command, SSG effects, music, end of samples"
+D034,Driver_InitChip,I,calls the start values of each part
+D04D,Ram_Clear,C,$F800 to $FFFB
+D228,Command_Read,C,takes the byte left by the 68000 at $F800
+D282,Command_Effect,C,codes $20 to $EF: record of 3 bytes in the effect table ($020C)
+D2A4,Command_Tune,C,codes $04 to $1F: 11 addresses in the tune table ($0200)
+D2D8,Tune_SetChannels,C,copies the 11 addresses to the channels
+D39F,Effect_AdpcmA,I,effect on an ADPCM-A channel
+D480,AdpcmB_CheckEnd,I,"end of an ADPCM-B sample (port 6, bit 7)"
+D49F,Effect_Fm,I,effect on FM channels (table at $0202)
+D4F9,Effect_Ssg,C,"effect on one, two or three SSG channels"
+D5B6,Command_Special,C,codes $F0 to $FF
+D5F7,Tune_Save,C,copies the state of the channels to $FC00: command $F2
+D603,Tune_Restore,C,puts the saved tune back: command $F3
+D6BC,Tune_Stop,I,stops the music before another tune
+D740,Nmi_Command,C,"byte from the 68000: $01 and $03 act at once, the others are left at $F800"
+D7B7,Irq_Timers,C,counts the two timers of the YM2610
+D7F3,Music_Tick,C,every second timer A: the 11 channels
+D813,Fm_Tick,C,"4 channels, states at $F900"
+D83C,Fm_Channel,C,"one FM channel: counts the note, then reads the text"
+D9A3,FmText_LowF,C,letter f of the text
+D9BC,FmText_LowV,C,letter v of the text
+D9DD,FmText_LowA,C,letter a of the text
+DA40,FmText_LowL,I,letter l of the text: left
+DA44,FmText_LowS,I,letter s of the text: both sides
+DA48,FmText_LowR,I,letter r of the text: right
+DA6E,FmText_T,C,letter T of the text
+DAC9,FmText_Question,C,letter ? of the text
+DB96,FmText_Q,C,letter Q of the text
+DB9F,FmText_W,C,letter W of the text
+DD21,FmText_LowD,C,letter d of the text
+DD98,FmText_Z,C,letter Z of the text
+DDF5,FmText_V,I,letter V of the text: volume
+DE5E,FmText_LowE,C,letter e of the text
+DE75,FmText_R,C,letter R of the text
+DE83,FmText_O,C,letter O of the text
+DE8A,FmText_Less,I,letter < of the text: octave
+DE91,FmText_Greater,I,letter > of the text: octave
+DEC6,FmText_BraceOpen,C,letter { of the text
+DECC,FmText_BraceClose,C,letter } of the text
+DEFD,FmText_BracketOpen,C,letter [ of the text
+DF03,FmText_BracketClose,C,letter ] of the text
+DF34,FmText_Slash,C,letter / of the text
+DF47,FmText_Dollar,C,letter $ of the text
+DF4D,FmText_Percent,C,letter % of the text
+DF62,FmText_Bar,C,letter | of the text
+DF93,FmText_Star,C,letter * of the text
+DFC1,FmText_ParenOpen,C,letter ( of the text
+DFC7,FmText_ParenClose,C,letter ) of the text
+DFE8,FmText_End,C,letter $FF of the text: end of the text
+E033,FmText_Equal,C,letter = of the text
+E040,FmText_CodeFE,C,letter $FE of the text
+E1BE,Ssg_Tick,C,"timer B: the 3 SSG channels, states at $FF00"
+E20C,Ssg_Channel,C,one SSG channel
+E3E1,SsgText_Question,C,letter ? of the text
+E3EA,SsgText_V,I,letter V of the text: volume
+E3F3,SsgText_Q,C,letter Q of the text
+E3FE,SsgText_S,C,letter S of the text
+E409,SsgText_Z,C,letter Z of the text
+E41E,SsgText_R,C,letter R of the text
+E42C,Ssg_SetMixer,C,register 7
+E43F,SsgText_LowN,C,letter n of the text
+E442,SsgText_N,C,letter N of the text
+E45E,SsgText_LowM,C,letter m of the text
+E468,SsgText_M,C,letter M of the text
+E49F,SsgText_P,C,letter P of the text
+E4F3,SsgText_LowP,C,letter p of the text
+E501,SsgText_LowD,C,letter d of the text
+E5DD,SsgText_Less,I,letter < of the text: octave
+E5E7,SsgText_Greater,I,letter > of the text: octave
+E5F0,SsgText_O,C,letter O of the text
+E621,SsgText_BraceOpen,C,letter { of the text
+E627,SsgText_BraceClose,C,letter } of the text
+E62D,SsgText_BracketOpen,C,letter [ of the text
+E633,SsgText_BracketClose,C,letter ] of the text
+E639,SsgText_Slash,C,letter / of the text
+E63F,SsgText_Dollar,C,letter $ of the text
+E645,SsgText_Percent,C,letter % of the text
+E64B,SsgText_Bar,C,letter | of the text
+E651,SsgText_Star,C,letter * of the text
+E657,SsgText_ParenOpen,C,letter ( of the text
+E65D,SsgText_ParenClose,C,letter ) of the text
+E663,SsgText_Equal,C,letter = of the text
+E67A,SsgText_End,C,letter $FF of the text: end of the text
+ECA6,Ym_WriteListA,C,"pairs register, value up to $FF, first port"
+ECCE,Ym_WriteListB,C,"pairs register, value up to $FF, second port"
+ED07,Tune_GetAddress,C,hl = hl + 24 x A
+ED19,Sample_GetOffset,C,de = 6 x A
+ED2E,AdpcmA_Tick,C,"6 channels, states at $FA00"
+ED54,AdpcmA_Channel,C,one ADPCM-A channel
+EE03,AdpcmAText_Question,C,letter ? of the text
+EE1B,AdpcmAText_U,C,letter U of the text
+EE27,AdpcmA_SetTotalVolume,C,register 1 of the second port
+EE3E,AdpcmAText_V,I,letter V of the text: volume
+EE4E,AdpcmAText_LowL,I,letter l of the text: left
+EE52,AdpcmAText_LowS,I,letter s of the text: both sides
+EE56,AdpcmAText_LowR,I,letter r of the text: right
+EE73,AdpcmAText_Q,C,letter Q of the text
+EE7E,AdpcmAText_X,C,letter X of the text
+EE92,AdpcmA_SetAddresses,C,"4 bytes of a sample record, then its side bits"
+EEE6,AdpcmAText_R,C,letter R of the text
+EEF4,AdpcmAText_BraceOpen,C,letter { of the text
+EEFA,AdpcmAText_BraceClose,C,letter } of the text
+EF00,AdpcmAText_BracketOpen,C,letter [ of the text
+EF06,AdpcmAText_BracketClose,C,letter ] of the text
+EF0C,AdpcmAText_Slash,C,letter / of the text
+EF12,AdpcmAText_Dollar,C,letter $ of the text
+EF18,AdpcmAText_Percent,C,letter % of the text
+EF1E,AdpcmAText_Bar,C,letter | of the text
+EF24,AdpcmAText_Star,C,letter * of the text
+EF2A,AdpcmAText_ParenOpen,C,letter ( of the text
+EF30,AdpcmAText_ParenClose,C,letter ) of the text
+EF36,AdpcmA_KeyOff,C,
+EF4C,AdpcmAText_End,C,letter $FF of the text: end of the text
+EF85,AdpcmB_Tick,C,"the ADPCM-B channel, state at $FB80"
+EF9B,AdpcmB_Channel,C,
+F079,AdpcmBText_Question,C,letter ? of the text
+F096,AdpcmBText_V,I,letter V of the text: volume
+F0A3,AdpcmB_SetVolume,I,
+F0B8,AdpcmBText_LowE,C,letter e of the text
+F0BE,AdpcmBText_LowL,I,letter l of the text: left
+F0C2,AdpcmBText_LowS,I,letter s of the text: both sides
+F0C6,AdpcmBText_LowR,I,letter r of the text: right
+F0DD,AdpcmBText_Q,C,letter Q of the text
+F0E8,AdpcmBText_Less,I,letter < of the text: octave
+F0F2,AdpcmBText_Greater,I,letter > of the text: octave
+F0FB,AdpcmBText_O,C,letter O of the text
+F116,AdpcmBText_X,C,letter X of the text
+F1A9,AdpcmBText_R,C,letter R of the text
+F1B7,AdpcmBText_BraceOpen,C,letter { of the text
+F1BD,AdpcmBText_BraceClose,C,letter } of the text
+F1C3,AdpcmBText_BracketOpen,C,letter [ of the text
+F1C9,AdpcmBText_BracketClose,C,letter ] of the text
+F1CF,AdpcmBText_Slash,C,letter / of the text
+F1D5,AdpcmBText_Dollar,C,letter $ of the text
+F1DB,AdpcmBText_Percent,C,letter % of the text
+F1E1,AdpcmBText_Bar,C,letter | of the text
+F1E7,AdpcmBText_Star,C,letter * of the text
+F1ED,AdpcmBText_ParenOpen,C,letter ( of the text
+F1F3,AdpcmBText_ParenClose,C,letter ) of the text
+F1F9,AdpcmBText_K,C,letter K of the text
+F20B,AdpcmBText_End,C,letter $FF of the text: end of the text
+F21C,AdpcmB_KeyOff,C,register $10: reset
+F274,AdpcmB_GetRecord,C,8 bytes per sample

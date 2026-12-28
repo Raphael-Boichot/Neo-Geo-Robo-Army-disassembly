@@ -152,8 +152,8 @@ def main():
     m1 = found[by_region['audiocpu'][0]['name']]
     text = re.search(rb'Ver ?[0-9][ -~]{0,8}by [ -~]{3,40}', m1) or re.search(rb'[ -~]{0,80}Ver[. ]+[0-9][ -~]{0,120}', m1)
     driver = ' '.join(text.group().decode().split()) if text else 'no "Ver" text: unknown driver'    # "Ver 3.0 by MAKOTO", "Ver 2.0 by Mr.Pac"
-    if 'Ver 3.0 by MAKOTO' not in driver:
-        warnings.append('the sound driver is not "Ver 3.0 by MAKOTO": gen_m1.py and music.py do not read it')
+    if not re.search('by MAKOTO|by Mr.Pac|ALPHA DENSHI', driver):
+        warnings.append('unknown sound driver: gen_m1.py and music.py do not read it')
 
     def entry(a):
         op = struct.unpack('>H', rom[a:a + 2])[0]

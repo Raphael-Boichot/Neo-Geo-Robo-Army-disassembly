@@ -1,0 +1,87 @@
+addr,name,tag,note
+0000,Reset,C,start of the program
+0008,Rst08_Wait,C,short wait after a chip address write
+0010,Rst10_Wait,C,wait after a chip data write
+0038,Irq_Entry,C,YM2610 timer interrupt: runs the music
+003E,DriverVersion,C,text: Ver 2.0a by MAKOTO.03/04/05 to SK
+0066,Nmi_Command,C,"a byte from the 68000: $01, $03 and $10 act at once, $00 is ignored, the others go to the queue at $FE4C"
+00D0,Driver_Init,C,"clears the RAM, silences the chip, sets the timers"
+013B,Main_Loop,C,takes the next byte of the queue
+0174,Bank_SetDefault,C,the four ROM windows in their first position
+0185,Command_Dispatch,C,reads the kind of the code in CommandKinds
+01BD,Queue_Clear,C,empties the command queue
+01DE,Queue_WaitByte,C,waits for the second byte of a two-byte code
+01FC,PlayEffectSingle,C,ADPCM-A effect
+0206,PlayEffectBank18,C,A = number in EffectBank18
+02AE,AdpcmA_SetAddresses,C,start and end registers of one channel
+0334,EffectSlot_Get,C,IX = state of effect channel A
+0368,EffectBank18_Get,C,E = number: IX = record of EffectBank18
+037D,EffectChannel_Find,C,"free channel among 4 to 6, else one with a lower priority; carry = none"
+04CA,PlayVoiceB,C,ADPCM-B sample
+06F5,AdpcmB_End,C,end of an ADPCM-B sample: repeat or stop
+0798,VoiceBank19_Get,C,A = number: IX = record of VoiceBank19
+08B6,PlaySsgEffect,C,codes of kind 5
+09DF,Fm_AllOff,C,stops the four FM channels (key off)
+09F8,Ssg_AllOff,C,volume 0 on the three SSG channels
+0B47,SystemCommand,C,codes $00 to $1B: jumps through SystemCommandTable
+0B54,SystemCommandTable,C,"jp instructions, one per system command"
+0BCA,Cmd02_StopMusic,C,
+0BD8,Cmd01_Shutdown,C,"silences the chip, then waits in RAM"
+0C69,Cmd18_Effect,C,next byte = number in EffectBank18
+0C8D,Bitmap_Test,C,is number A allowed by the bitmap at HL
+0CA4,Cmd19_VoiceB,C,same for ADPCM-B: next byte = number in VoiceBank19
+0CCE,Cmd15_StopEffect,I,command $15: enters the routine of command $14 from another place
+0CD9,Cmd14_StopEffect18,C,stops effect number (next byte) of bank $18
+0D29,Cmd03_Restart,C,silences the chip and restarts the program
+0D4C,Cmd04_AllOff,C,stops every voice; effects stay off until another code
+0DCD,Cmd0A_Fade,C,"fade out, speed in the next byte"
+0E47,Cmd0F_SsgOff,C,stops the SSG effect
+0E65,Cmd10_SelfTest,C,"ROM checksum, then two RAM tests"
+0F22,PlayMusic,C,"address of the tune in MusicTable, ROM window in MusicBanks (when the driver has it)"
+1697,Fm_LoadPatch,C,A = instrument number in FmPatches
+22D6,Track_ReadByte,C,reads the next byte of a track: length and note
+23ED,MusicOpcodeTable,C,48 jp instructions: bytes $30 to $5F of the music data
+25DF,Music56_Volume,C,1 byte: volume + $80
+2613,Music33_Tempo,C,1 byte: timer B of the YM2610
+261C,Music37_TimerA,C,2 bytes: registers $25 and $24
+2659,Music50_ChipWrite,C,2 bytes: register and value
+2676,Music4E_Lfo,C,1 byte: register $22 of the YM2610
+267F,Music4C_VibratoBOn,C,1 byte
+268D,Music4B_VibratoB,C,8 bytes: vibrato of the ADPCM-B notes
+26EC,Music47_NextTune,C,1 byte: code of the tune to start
+26F8,Music46_SampleB,C,1 byte: sample of the ADPCM-B notes
+273F,Music45_Clear,C,clears $FC41
+2745,Music44_Side,C,"1 byte: left, right or both"
+27E5,Music41_Halt,C,stops the Z80
+27E9,Music40_End,C,end of the tune
+281D,Music42_Restart,C,back to the first byte of the track
+282B,Music39_Jump,C,2 bytes: address; ends most looping tunes
+2831,Music31_Repeat,C,start of a passage played n times; 1 byte: n
+2889,Music34_RepeatEnd,C,end of the passage
+28A5,Music35_Call,C,plays a passage kept elsewhere; 2 bytes: address
+28BE,Music36_Return,C,end of a passage that was called
+28D6,Music3B_Effect,C,1 byte: number in EffectBank18
+28E7,Music43_VoiceB,C,1 byte: number in VoiceBank19
+28F8,Music3D_Gate,C,1 byte: row of GateTable
+2902,Music3F_Fade,C,1 byte: speed
+290E,Music3A_Transpose,C,1 byte: semitones + $88
+2917,Track_SetLength,C,length of a note in ticks
+296B,Tempo_Set,C,YM2610 timer B
+29A3,Ym_WriteA,C,"register D = E, first port"
+29AE,Ym_WriteB,C,"register D = E, second port"
+2A99,GateTable,C,"ticks cut from the end of a note: 8 columns of the length / 4, 8 rows chosen by command $3D"
+2AD9,ChannelBits,C,"1, 2, 4, 8, 16, 32"
+2B40,MusicBanks,C,1 = the tune is in the second position of the ROM windows
+2B80,FmPatches,C,FM instruments of 52 bytes
+3CC4,MusicTable,C,"address of each tune, from code $20"
+3D44,SsgEffectTable,C,"address of each SSG effect, from code $60"
+3D84,MusicData,I,tunes and SSG effects
+C3E6,EffectBank18Allowed,C,bitmap: numbers that command $18 accepts
+C406,EffectBank18,C,"records of 11 bytes: priority, start, end, repeats, repeat start and end, volume and side"
+CD9B,EffectSequenceTable,C,address of each small sequence
+CDBB,VoiceBank19Allowed,C,bitmap: numbers that command $19 accepts
+CDDB,VoiceBank19,C,records of 26 bytes for ADPCM-B
+D697,CommandKinds,C,"kind of each code: 1 system, 2 music, 3 effect, 4 voice, 5 SSG, 0 ignored"
+D797,VoiceNumbers,C,number of codes $80 to $BF
+D7D7,EffectNumbers,C,number of codes $C0 to $FF
+D817,OverrideCode,C,codes that play even when effects are off

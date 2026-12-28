@@ -1,0 +1,36 @@
+{
+ "rom": "014-m1.m1",
+ "system_commands": [
+  "0B54",
+  26
+ ],
+ "music_opcodes": [
+  "23ED",
+  48
+ ],
+ "checksum_return": "0E9D",
+ "dead": [
+  "0172",
+  "0460",
+  "07BA",
+  "08B1",
+  "0E13",
+  "0E42",
+  "166C",
+  "19B0",
+  "1BE4"
+ ],
+ "data": [
+  [
+   "3D84",
+   "C3E6"
+  ],
+  [
+   "D898",
+   "20000"
+  ]
+ ],
+ "music_table": "3CC4",
+ "effect_bank": "C406",
+ "music_banks": "2B40"
+}

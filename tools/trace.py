@@ -55,15 +55,17 @@ BY_FIELD = config.C['immediates'] == 'fields'
 def imm_is_pointer(ins, v):
     """'fields' mode: is the long immediate v of this instruction a ROM address (True) or a plain number (False)?
     Objects hold positions and speeds in 16.16 next to pointers: $28000 is then 2.5 pixels, not an address. The field that
-    receives the value decides. Moving the code (make relocate) shows any mistake."""
+    receives the value, or is compared with it, decides. Moving the code (make relocate) shows any mistake."""
     if not BY_FIELD:
         return True
     mn, op = ins.mnemonic, ins.op_str
     if mn.split('.')[0] in ('addi', 'subi', 'andi', 'ori', 'eori'):
         return False
-    if mn != 'move.l':
+    if mn not in ('move.l', 'cmpi.l'):
         return True
     dest = op.split(', ', 1)[1]
+    if dest.endswith('(a7)'):
+        return True                          # a return address on the stack
     if re.match(r'^d[0-7]$', dest):
         return v & 0xFFF != 0 and v in DATA_REG_POINTERS
     k = re.match(r'^(-?\$[0-9a-f]+)?\(a([0-7])\)$', dest)

@@ -304,7 +304,7 @@ class Gen:
             if mm.group(2) == 'w':
                 if (v & 0xFFFF) in S.CART:
                     return f'({S.CART[v & 0xFFFF]}).w'
-                if v < 0x8000 and code_ptr(t, v) and ins.address not in t.hints.get('number', ()):
+                if MIN_PTR <= v < 0x8000 and (code_ptr(t, v) or v in self.labels) and ins.address not in t.hints.get('number', ()):
                     return f'({self.ref(v)}).w'
                 return f'(0x{v & 0xFFFF:04X}).w'
             if T.in_rom(v) and (code_ptr(t, v) or v in self.labels):
@@ -382,6 +382,8 @@ class Gen:
             if a >= addr and a == at and at + size <= end and not (at - BASE) in self.ptr_longs:
                 v = int.from_bytes(self.rom[at - BASE:at - BASE + size], 'big', signed=c.isupper())
                 text = chr(v) if c == 't' else str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
+                if c == 't' and not (0x20 <= v < 0x7F and text not in '"\\'):
+                    c, text = 'b', f'0x{v:02X}'      # the assembler does not take this character in a string
                 if parts and parts[-1][0] == c.lower():
                     parts[-1][1].append(text)
                 else:
