@@ -1,0 +1,50 @@
+name,tag,tiles,width,height,frames,order,map,map_format,palette,palette_tag,note
+blast 1: star,I,3D01-3D02 3D03-3D04 3D05-3D06,2,3,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 2: flat disc,I,3D07-3D0A 3D0B-3D0E 3D0F-3D12,4,3,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 3: beam,I,- 3D13-3D16 - - 3D17-3D1A - - 3D1B-3D1E - - 3D1F-3D22 - - 3D23-3D26 - - 3D27-3D2A - 3D2B-3D30 3D31-3D36 3D37-3D3C - 3D3E-3D41 - - 3D43-3D46 - - 3D47-3D4A -,6,12,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 4: beam and ball,I,- - 3D4B-3D4C - - - 3D4D-3D50 - - 3D51-3D54 - - 3D55-3D58 - - 3D59-3D5C - - 3D5D-3D60 - 3D61-3D66 3D67-3D6C 3D6D-3D72 3D73-3D78 - 3D79-3D7C - - - 3D7D-3D7E - -,6,12,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 5: beam and ball,I,- - 3D7F-3D80 - - - 3D81-3D84 - - 3D85-3D88 - - 3D89-3D8C - - 3D8D-3D90 - 3D91-3D96 3D97-3D9C 3D9D-3DA2 3DA3-3DA8 - 3DA9-3DAC - - - 3DAD-3DAE - -,6,11,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 6: ball,I,- - 3DAF-3DB0 - - - 3DB1-3DB4 - 3DB5-3DBA 3DBB-3DC0 3DC1-3DC6 3DC7-3DCC 3DCD-3DD2 - 3DD3-3DD6 -,6,8,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 7: ball,I,- 3DD7-3DDA - 3DDB-3DE0 3DE1-3DE6 3DE7-3DEC 3DED-3DF2 3DF3-3DF8 - 3DF9-3DFC -,6,7,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 8: ring,I,- 3E7B-3E7E - 3E7F-3E84 3E85-3E8A 3E8B-3E90 3E91-3E96 - 3E97-3E9A -,6,6,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 9: ring,I,- 3E9B-3E9C - 3E9D-3EA0 3EA1-3EA4 3EA5-3EA8 3EA9-3EAC,4,5,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 10: ring,I,3EAD-3EB0 3EB1-3EB4 3EB5-3EB8 3EB9-3EBC,4,4,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+blast 11: ring,I,- 3EBD-3EBE - 3EBF-3EC2 3EC3-3EC6 3EC7-3EC9 -,4,4,1,rows,,,0322D4,?,no map is left: put together from the edges of the tiles; the palette is chosen by eye: its colours run from white to orange in the order of the drawing
+"robot, guard",C,,7,6,1,columns,0364A2,7FFF+0 h8000,032034,C,palette seen in MAME on the same tiles
+"robot, crouched guard",C,,7,6,1,columns,03659E,7FFF+0 h8000,032034,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+robot with a barrel weapon,C,,7,6,2,columns,036E7A,7FFF+0 h8000,031F34,C,palette seen in MAME on the same tiles
+robot with round fists,C,,7,6,2,columns,036FCA,7FFF+0 h8000,032034,C,palette seen in MAME on the same tiles
+"car, front view",C,,7,6,1,columns,036F22,7FFF+0 h8000,031CF4,C,palette seen in MAME on the same tiles
+beam,C,,8,8,1,columns,03A032,7FFF+0 h8000,03105E,C,palette seen in MAME on the same tiles
+"explosion, first series, 37",C,,4,8,1,columns,03FA12,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, first series, 39",C,,4,8,1,columns,03FA92,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, first series, 41",C,,4,8,1,columns,03FB12,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, first series, 44",C,,4,8,1,columns,03FBD2,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, first series, 46",C,,4,8,1,columns,03FC52,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, second series, 50",C,,4,8,1,columns,03FD52,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, second series, 52",C,,4,8,1,columns,03FDD2,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, second series, 54",C,,4,8,1,columns,03FE52,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+"explosion, second series, 57",C,,4,8,1,columns,03FF12,7FFF+0 h8000,032254,I,"left out frame of a used animation; palette of the neighbouring pictures of the same set, seen in MAME"
+shutter,C,,4,8,1,columns,03F512,7FFF+0 h8000,032874,C,palette seen in MAME on the same tiles
+burning ball,C,,2,2,1,columns,03390A,7FFF+0 h8000,031B54,C,palette seen in MAME on the same tiles
+shadow,C,,2,2,1,columns,033842,7FFF+0 h8000,0319F4,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+three small parts,C,,3,1,1,columns,04403A,7FFF+0 h8000,031FD4,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+line,C,,1,16,1,columns,0440E2,7FFF+0 h8000,030662,C,palette seen in MAME on the same tiles
+"beam, vertical",C,,2,14,1,columns,0443FA,7FFF+0 h8000,0305E2,C,palette seen in MAME on the same tiles
+"part, 10",C,,1,4,1,columns,052912,7FFF+0 h8000,030D74,C,palette seen in MAME on the same tiles
+"part, 11",C,,1,4,1,columns,05291A,7FFF+0 h8000,030D94,C,palette seen in MAME on the same tiles
+"small wheel or clock, 8 frames",C,,1,1,8,columns,0335D2,7FFF+0 h8000,031AF4,C,palette seen in MAME on the same tiles
+"debris, 98",C,,1,1,1,columns,033516,7FFF+0 h8000,032314,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"debris, 100",C,,1,1,1,columns,03351A,7FFF+0 h8000,032314,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"debris, 102",C,,1,1,1,columns,03351E,7FFF+0 h8000,032314,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"debris, 104",C,,1,1,1,columns,033522,7FFF+0 h8000,032314,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"debris, 106",C,,1,1,1,columns,033526,7FFF+0 h8000,032314,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"part, 211",C,,1,1,1,columns,0335F8,7FFF+0 h8000,031B54,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"part, 215",C,,1,1,1,columns,033600,7FFF+0 h8000,031B54,I,"palette of the neighbouring pictures of the same set, seen in MAME"
+"flames, 1A6C",?,1A6C-1A6F 1A7C-1A7F 1A8C-1A8F 1A9C-1A9F 1AAC-1AAF 1ABC-1ABF 1ACC-1ACF 1ADC-1ADF 1AEC-1AEF 1AFC-1AFF,4,10,1,rows,,,032254,I,palette given for this tile number by the table at $05C1F2
+"background, 0A35",?,0A35-0A38 0A45-0A48 0A55-0A58,4,3,1,rows,,,032F94,I,palette given for this tile number by the table at $05C1F2
+"background, 0B08",?,0B08-0B0F 0B1C-0B1F,4,3,1,rows,,,033074,I,palette given for this tile number by the table at $05C1F2
+"background, 0192",?,0192-019A,9,1,1,rows,,,0324F4,I,palette given for this tile number by the table at $05C1F2
+"background, 1D63",?,1D63-1D6B,9,1,1,rows,,,031F54,I,palette given for this tile number by the table at $05C1F2
+"rubble, 1F89",?,1F89-1FA8,8,4,1,rows,,,032354,I,palette given for this tile number by the table at $05C1F2
+filler tiles,C,4BC0 3EDE 3BED 21BF 2231 1EF2 26D7 5D61 3DFD 07F4 1785,11,1,1,rows,,,,,one tile of each drawing

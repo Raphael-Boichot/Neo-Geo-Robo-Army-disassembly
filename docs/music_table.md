@@ -22,7 +22,7 @@ The length is that of one pass, and "loops to" is the time where the tune starts
 | `$2E` | `$0B0FA` | seen | 4.1 s | end of tune | FM 4, A 3, B | 36 | 35 | 10 | 3 | 11 |
 | `$2F` | `$0B2C8` | seen | 61.9 s | loops to 15.5 s | FM 4, A 3, B | 902 | 717 | 119 | 7 | 20 |
 | `$58` | `$0BC82` | seen | 72.6 s | loops to 2.1 s | FM 4, A 3, B | 621 | 502 | 136 | 6 | 18 |
-| `$5F` | `$0CB8D` | nobody | 7.1 s | end of tune | FM 4 | 144 | 0 | 0 | 2 | 0 |
+| `$5F` | `$0CB8D` | by the system ROM (command $02) | 7.1 s | end of tune | FM 4 | 144 | 0 | 0 | 2 | 0 |
 
 ## Bytes that no tune reads
 

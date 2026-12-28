@@ -14,3 +14,26 @@ That's it. As you can see, most are early releases prior to the VS fighting mani
 
 ## Concerning Robo Army specifically
 This was my second Neo Geo AES game. It cost me a kidney, yet in 1995. It deserved it. Retrospectively by 2026 standard, this game is very blend passing the third level and the gameplay is basically inexistant with very cheap death coming from ennemies having the capacity to attack at longer range than you, instantly. But after a day of work, this is a quite relaxing game. Short, not too though (one credit is doable), visually attracting at least at the begining. This game would probably be worth a remake with less ugly end levels and more attracting musics.
+
+## What is in this repository
+The commented source of the cartridge, which rebuilds every ROM byte for byte. No ROM is included: you need your own dumps.
+- `src/`: the 68000 program, 57 modules, written by the tools from the ROM and the names in `symbols/`
+- `m1/`: the Z80 sound program (its music is read from your dump, not written there) and the table of the samples
+- `docs/`: [menus](docs/menus.md) and [codes](docs/codes.md) of the game, [debug switches](docs/debug_switches.md), [undocumented features and leftovers](docs/undocumented.md), [sound](docs/sound.md), [tunes](docs/music_table.md), [graphics](docs/graphics.md), [names of the enemies and stages](docs/game_terms.md), [list of the dumps](docs/intake.md)
+
+## How to rebuild
+Install the tools and give your dumps as explained in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), then:
+```sh
+make source check m1-source m1-check gfx-source gfx-check samples-source samples-check
+```
+Each ROM must say `OK`.
+
+## What is hidden in the game
+- Debug switches: invincible players, energy always full, stage select, sound test, views of the objects in memory
+- Tools of the developers that nothing calls: a palette editor and the recorder of the demos
+- Leftovers: a large blast in eleven pictures without any trace in the program, robot poses, a car seen from the front, and a few sounds, with the pictures in colour in [undocumented.md](docs/undocumented.md)
+
+## What is not done
+- Most small labels still have an automatic name; about 20 object types and some boss attacks are not identified ([ROADMAP.md](ROADMAP.md))
+- The text layer was not searched for unused tiles, and the unused samples were measured but not listened to
+- The Neo Geo CD version is not started

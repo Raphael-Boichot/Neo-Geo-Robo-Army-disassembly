@@ -1,6 +1,7 @@
 -- Sound test: sends each sound command to the Z80 driver and logs what the driver does with the YM2610.
 -- From frame START (default 1200) the game's own writes to REG_SOUND ($320000) are replaced by $00 (the
--- driver's no-op), then for each command: $03 (driver reset), 30 frames later the command, and SLOT frames
+-- driver's no-op), then for each command: $03 (driver reset), $07 (allow music and effects: after $03 the drivers
+-- refuse everything until then), 30 frames after the reset the command, and SLOT frames
 -- (default 480) of listening. Run MAME with -wavwrite to record the sound; the slots are cut by
 -- tools/sound_split.py from SOUNDLOG.
 -- CMDS entries above $FF are sent as two bytes on two frames (prefix $18, $1A, $14, $0A then the code).
@@ -9,7 +10,8 @@
 --      CMDS="20,21,..." (hex; default: every command the driver's type table at TYPES (hex address, required then) gives a handler,
 --      $20-$FF); SLOT, START.
 --      SAMPLES=<csv> "cmd,unit,start,end,delta": every ADPCM sample started (addresses in 256-byte units), once per command.
--- For the "Ver 3.0 by MAKOTO" driver. TYPES is $6836 in King of the Monsters 2.
+-- RESETCMD=<hex>: one command instead of $03 and $07; notes of the command before may then be counted.
+-- For the drivers "by MAKOTO" and "by Mr.Pac". TYPES is $6836 in King of the Monsters 2.
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local zio = manager.machine.devices[":audiocpu"].spaces["io"]
 local scr = manager.machine.screens[":screen"]
@@ -94,6 +96,7 @@ emu.register_frame_done(function()
   local r = k % slot
   if n > #cmds then flush(); cur = nil; log:close(); manager.machine:exit(); return end
   if r == 0 then flush(); cur = nil; if not os.getenv("NORESET") then send(tonumber(os.getenv("RESETCMD") or "03", 16)) end end
+  if r == 20 and not os.getenv("NORESET") and not os.getenv("RESETCMD") then send(0x07) end      -- allow all, as the system ROM does
   -- a command above $FF is a pair sent on two frames, as the game does: prefix (high byte), then low byte
   if r == 30 then
     cur = {cmd = cmds[n], frame = f, fm = 0, ssg = 0, ada = 0, adb = 0, ym = 0, last = 0}

@@ -1006,7 +1006,7 @@ loc_07AF:
 	sub 040h	; 07BA not referenced
 	ld e,a	; 07BC not referenced
 	ld d,000h	; 07BD not referenced
-	ld hl,dat_509F	; 07BF not referenced
+	ld hl,VoiceNumbersOld	; 07BF not referenced
 	add hl,de	; 07C2 not referenced
 	ld a,(hl)	; 07C3 not referenced
 	ret	; 07C4 not referenced
@@ -1049,7 +1049,7 @@ loc_0824:
 	sub 0f0h	; 0824
 	ld e,a	; 0826
 	ld d,000h	; 0827
-	ld hl,dat_507F	; 0829
+	ld hl,VoiceSequenceTable	; 0829
 	add hl,de	; 082C
 	add hl,de	; 082D
 	ld e,(hl)	; 082E
@@ -1438,27 +1438,27 @@ SystemCommand:
 SystemCommandTable:
 	jp loc_0BC9	; 0B54
 	jp Cmd01_Shutdown	; 0B57
-	jp Cmd02_StopMusic	; 0B5A
+	jp Cmd02_LogoTune	; 0B5A
 	jp Cmd03_Restart	; 0B5D
 	jp Cmd04_AllOff	; 0B60
-	jp loc_0D88	; 0B63
-	jp loc_0D9D	; 0B66
-	jp loc_0DAE	; 0B69
-	jp loc_0DBA	; 0B6C
-	jp loc_0DC4	; 0B6F
+	jp Cmd05_StopMusic	; 0B63
+	jp Cmd06_StopEffects	; 0B66
+	jp Cmd07_AllowAll	; 0B69
+	jp Cmd08_AllowMusic	; 0B6C
+	jp Cmd09_AllowEffects	; 0B6F
 	jp Cmd0A_Fade	; 0B72
-	jp loc_0DFD	; 0B75
-	jp loc_0E09	; 0B78
-	jp loc_0E33	; 0B7B
-	jp loc_0E56	; 0B7E
+	jp Cmd0B_VibratoBOn	; 0B75
+	jp Cmd0C_VibratoBOff	; 0B78
+	jp Cmd0D_ClearEffectState	; 0B7B
+	jp Cmd0E_Tempo	; 0B7E
 	jp Cmd0F_SsgOff	; 0B81
 	jp Cmd10_SelfTest	; 0B84
 	jp loc_0DEC	; 0B87
 	jp loc_0E03	; 0B8A
 	jp loc_0E0E	; 0B8D
 	jp Cmd14_StopEffect18	; 0B90
-	jp Cmd15_StopEffect	; 0B93
-	jp loc_0CD4	; 0B96
+	jp Cmd15_RandomOn	; 0B93
+	jp Cmd16_RandomOff	; 0B96
 	jp loc_0CC1	; 0B99
 	jp Cmd18_Effect	; 0B9C
 	jp Cmd19_VoiceB	; 0B9F
@@ -1485,8 +1485,8 @@ loc_0BC0:
 	retn	; 0BC7
 loc_0BC9:
 	ret	; 0BC9
-; Cmd02_StopMusic [C]
-Cmd02_StopMusic:
+; Cmd02_LogoTune [C] plays tune $5F, the jingle of the NEO-GEO logo: the system ROM sends $02 for its logo screen (SP-S2, $C1802E)
+Cmd02_LogoTune:
 	di	; 0BCA
 	xor a	; 0BCB
 	ld (0fed5h),a	; 0BCC
@@ -1617,12 +1617,13 @@ loc_0CC1:
 	xor a	; 0CC9
 	ld (0fe3fh),a	; 0CCA
 	ret	; 0CCD
-; Cmd15_StopEffect [I] command $15: enters the routine of command $14 from another place
-Cmd15_StopEffect:
+; Cmd15_RandomOn [C] from now on the main loop writes random numbers ($80 to $FF, register R) to the port that the 68000 reads
+Cmd15_RandomOn:
 	ld a,0ffh	; 0CCE
 	ld (0fed5h),a	; 0CD0
 	ret	; 0CD3
-loc_0CD4:
+; Cmd16_RandomOff [C] stops what command $15 started
+Cmd16_RandomOff:
 	xor a	; 0CD4
 	ld (0fed5h),a	; 0CD5
 	ret	; 0CD8
@@ -1711,7 +1712,8 @@ Cmd04_AllOff:
 	ld (0fe31h),a	; 0D81
 	ld (0fe30h),a	; 0D84
 	ret	; 0D87
-loc_0D88:
+; Cmd05_StopMusic [C] stops the music and refuses it until $07 or $08
+Cmd05_StopMusic:
 	di	; 0D88
 	xor a	; 0D89
 	ld (0fed5h),a	; 0D8A
@@ -1722,7 +1724,8 @@ loc_0D88:
 	xor a	; 0D98
 	ld (0fe29h),a	; 0D99
 	ret	; 0D9C
-loc_0D9D:
+; Cmd06_StopEffects [C] stops the effects and refuses them until $07 or $09
+Cmd06_StopEffects:
 	di	; 0D9D
 	xor a	; 0D9E
 	ld (0fed5h),a	; 0D9F
@@ -1731,21 +1734,24 @@ loc_0D9D:
 	ld a,0ffh	; 0DA8
 	ld (0fe31h),a	; 0DAA
 	ret	; 0DAD
-loc_0DAE:
+; Cmd07_AllowAll [C] music and effects play again
+Cmd07_AllowAll:
 	di	; 0DAE
 	call loc_1665	; 0DAF
 	xor a	; 0DB2
 	ld (0fe30h),a	; 0DB3
 	ld (0fe31h),a	; 0DB6
 	ret	; 0DB9
-loc_0DBA:
+; Cmd08_AllowMusic [C]
+Cmd08_AllowMusic:
 	di	; 0DBA
 	xor a	; 0DBB
 	ld (0fe30h),a	; 0DBC
 	call loc_1665	; 0DBF
 	xor a	; 0DC2
 	ret	; 0DC3
-loc_0DC4:
+; Cmd09_AllowEffects [C]
+Cmd09_AllowEffects:
 	di	; 0DC4
 	xor a	; 0DC5
 	ld (0fe31h),a	; 0DC6
@@ -1773,7 +1779,8 @@ loc_0DEC:
 	and 0c7h	; 0DF7
 	ld (iy+0),a	; 0DF9
 	ret	; 0DFC
-loc_0DFD:
+; Cmd0B_VibratoBOn [I] same flag as Music4C_VibratoBOn
+Cmd0B_VibratoBOn:
 	ld a,001h	; 0DFD
 	ld (0fc33h),a	; 0DFF
 	ret	; 0E02
@@ -1781,7 +1788,8 @@ loc_0E03:
 	ld a,001h	; 0E03
 	ld (0fc34h),a	; 0E05
 	ret	; 0E08
-loc_0E09:
+; Cmd0C_VibratoBOff [I]
+Cmd0C_VibratoBOff:
 	xor a	; 0E09
 	ld (0fc33h),a	; 0E0A
 	ret	; 0E0D
@@ -1802,7 +1810,8 @@ loc_0E13:
 	ld (0fe25h),a	; 0E28 not referenced
 	ret	; 0E2B not referenced
 	defb 0f3h,03eh,003h,032h,025h,0feh,0c9h	; 0E2C
-loc_0E33:
+; Cmd0D_ClearEffectState [I] clears $FC07 to $FC30: the state of the effect channels
+Cmd0D_ClearEffectState:
 	di	; 0E33
 	ld hl,0fc07h	; 0E34
 	ld (hl),000h	; 0E37
@@ -1823,7 +1832,8 @@ Cmd0F_SsgOff:
 	ld (0fe18h),a	; 0E4F
 	call Ssg_AllOff	; 0E52
 	ret	; 0E55
-loc_0E56:
+; Cmd0E_Tempo [C] next byte = tempo of the music
+Cmd0E_Tempo:
 	call Queue_WaitByte	; 0E56
 	or a	; 0E59
 	jp z,Command_Dispatch	; 0E5A
@@ -2902,7 +2912,7 @@ loc_1619:
 	push de	; 1619
 	ld e,a	; 161A
 	ld d,000h	; 161B
-	ld hl,dat_509F	; 161D
+	ld hl,VoiceNumbersOld	; 161D
 	add hl,de	; 1620
 	ld a,(hl)	; 1621
 	pop de	; 1622
@@ -6210,10 +6220,12 @@ VoiceBank19:
 	defb 080h,000h,030h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,0eah	; 5057
 	defb 01fh,0f9h,01fh,000h,000h,018h,000h,018h,0e7h,024h,080h,000h,030h,000h,000h,000h	; 5067
 	defb 000h,000h,000h,000h,000h,000h,000h,000h	; 5077
-dat_507F:
+; VoiceSequenceTable [I] address of each small sequence of ADPCM-B samples, for numbers $F0 and up: empty in this game
+VoiceSequenceTable:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 507F
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 508F
-dat_509F:
+; VoiceNumbersOld [I] first form of VoiceNumbers: only the routine at $07BA reads it and nothing calls that
+VoiceNumbersOld:
 	defb 000h,001h,002h,003h,004h,005h,006h,007h,008h,009h,00ah,00bh,00ch,00dh,00eh,00fh	; 509F
 	defb 010h,011h,012h,013h,014h,015h,016h,017h,018h,019h,01ah,01bh,01ch,01dh,01eh,01fh	; 50AF
 	defb 020h,021h,022h,023h,024h,025h,026h,027h,028h,029h,02ah,02bh,02ch,02dh,02eh,02fh	; 50BF

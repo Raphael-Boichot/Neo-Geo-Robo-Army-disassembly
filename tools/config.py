@@ -22,7 +22,8 @@ DEFAULTS = {
     'title': 'Neo Geo game',
     'set': '',                      # MAME set name
     'program': [],                  # [file, size] of the P ROMs, in the order they are joined (linear, up to 1 MB)
-    'banks': [],                    # P ROMs switched at $200000: not traced yet, listed so that nobody forgets them
+    'banks': [],                    # P ROMs switched at $200000: not traced, tools/bank_source.py writes their source
+    'bank_frames': [],              # for each 1 MB half of them, its tables of sprite frames: [address, number of the sprite bank]
     'builds': {},                   # other versions of the game (AES program, revision, prototype): tools/port.py
     'size': None,                   # bytes of the joined program; default: the size of the file given to the tool
     'base_register': 'a5',          # register that holds the base of the work RAM for the whole program ('a6' in Magician Lord)

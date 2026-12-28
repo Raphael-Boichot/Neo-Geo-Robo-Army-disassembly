@@ -16,8 +16,9 @@ Checks (one report line each)
   docnames  every `Name_Like_This` / `UPPER_NAME` in backticks that looks like a symbol is a symbol
             (ROM name, RAM name, BIOS name) or is listed in NOT_SYMBOLS
   links     every relative Markdown link and image points to a file that exists
-  private   no tracked file is a ROM, a CD file, a card image or audio (extension, a binary over 1 MB,
-            or SHA-1 of a dump listed in roms.sha1): SNK's data never goes in the repository
+  private   nothing of SNK's data goes in the repository, which is public: no tracked file and no file of an older commit is a ROM,
+            a CD file, a card image, music or samples (extension, a binary over 1 MB, SHA-1 of a dump listed in roms.sha1, or a piece
+            of a graphics, sound or sample ROM inside a file that is not text), and no picture is a whole tile sheet of gfx.py
   pictures  owner rules for the screenshots (docs/screens/, docs/guide/, docs/characters/sheets/): MAME frames at full 320x224,
             merged with 4-pixel gaps (tools/merge_shots.py), at most 3 side by side, and no frame
             black or blank (under 1 % of pixels brighter than 40, or fewer than 20 distinct 8x8 tiles).
@@ -81,6 +82,8 @@ def tracked():
 
 
 FILES = tracked()
+if not FILES:
+    bad('files', 'git lists no file here: the checks of the documents and of SNK data would pass without looking at anything')
 VERSIONS = tuple(os.path.dirname(p) + '/' for p in FILES if os.path.basename(p) == 'game.json' and os.path.dirname(p))   # checked by their own run
 DOCS = sorted(p for p in FILES if p.endswith('.md') and not p.startswith(VERSIONS))
 HAVE_ROM = os.path.exists(A.rom)
@@ -94,6 +97,13 @@ LAYOUTS = {        # files with other columns: first address column, columns
 for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
+    if path == 'symbols/unused_graphics.csv':       # pictures for tools/unused_sheets.py
+        cols = ['name', 'tag', 'tiles', 'width', 'height', 'frames', 'order', 'map', 'map_format', 'palette', 'palette_tag', 'note']
+        if any(list(r) != cols or r['tag'] not in ('C', 'W', 'I', '?') or r['palette_tag'] not in ('', 'C', 'W', 'I', '?') for r in rows):
+            bad('symbols', f'{path}: columns or tags')
+        else:
+            ok('symbols', f'{path}: {len(rows)} pictures')
+        continue
     if path == 'symbols/constants.csv':
         if any(list(r) != ['name', 'value', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['value'] or '') for r in rows):
             bad('symbols', f'{path}: columns or value')
@@ -290,8 +300,29 @@ else:
 dump_sha1 = set()
 if os.path.exists('roms.sha1'):
     dump_sha1 = {ln.split()[0] for ln in open('roms.sha1') if ln.strip()}
-BAD_EXT = ('.p1', '.s1', '.m1', '.p2', '.v1', '.v2', '.v3', '.v4', '.v5', '.v6', '.c1', '.c2', '.c3', '.c4', '.c5', '.c6', '.c7', '.c8', '.bin', '.cue', '.iso', '.prg', '.spr',
-           '.fix', '.z80', '.pcm', '.pat', '.wav', '.ogg', '.mp3', '.zip', '.rom', '.sta', '.nv')
+BAD_EXT = re.compile(r'\.((p|s|m|c|v|sp|pg)\d{1,2}|bin|cue|iso|prg|spr|fix|z80|pcm|adpcm|pat|wav|ogg|mp3|flac|vgm|vgz|zip|7z|rom|sta|nv|o)$')
+
+
+def rom_pieces():
+    """32 bytes of the graphics, sound and sample ROMs, every 32 bytes, where they are not filling"""
+    out = set()
+    for p in glob.glob('roms/mvs/*'):
+        if os.path.isfile(p) and re.search(r'\.[cvsm]\d+$', p.lower()):
+            b = open(p, 'rb').read()
+            out.update(x for x in (b[i:i + 32] for i in range(0, len(b), 32 if len(b) < 1 << 20 else 256)) if len(set(x)) > 8)
+    return out
+
+
+def whole_sheet(p):
+    """a picture written by gfx.py: 4,096 tiles, 32 in a row"""
+    if re.fullmatch(r'(sprites_[0-9A-F]{4}|fix)\.png', os.path.basename(p)):
+        return True
+    b = open(p, 'rb').read(24)
+    w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    return (w, h) in ((512, 2048), (256, 1024))
+
+
+PIECES = None
 leaks = []
 for p in tracked():
     if not os.path.isfile(p):
@@ -299,14 +330,27 @@ for p in tracked():
     low = p.lower()
     size = os.path.getsize(p)
     text_kind = low.endswith(('.s', '.inc', '.md', '.csv', '.txt', '.py', '.lua', '.sh', '.png'))
-    if low.endswith(BAD_EXT) or (size > 1 << 20 and not text_kind):
+    if low.endswith('.png') and whole_sheet(p):
+        leaks.append(f'{p} (a whole tile sheet)')
+    elif BAD_EXT.search(low) or (size > 1 << 20 and not text_kind):
         leaks.append(f'{p} ({size} bytes)')
     elif dump_sha1 and size >= 4096 and hashlib.sha1(open(p, 'rb').read()).hexdigest() in dump_sha1:
         leaks.append(f'{p} (a dump)')
+    elif not text_kind and size >= 32:
+        b = open(p, 'rb').read()
+        if b'\0' in b:                                         # not text: look for pieces of the ROMs
+            PIECES = rom_pieces() if PIECES is None else PIECES
+            if sum(b[i:i + 32] in PIECES for i in range(len(b) - 31)) > 3:
+                leaks.append(f'{p} (holds pieces of a ROM)')
+old = subprocess.run(['git', 'rev-list', '--objects', '--all'], capture_output=True, text=True).stdout
+for ln in old.splitlines():
+    p = ln.partition(' ')[2]
+    if BAD_EXT.search(p.lower()) and not any(x.startswith(p + ' ') for x in leaks):
+        leaks.append(f'{p} (in an older commit: a push would publish it)')
 if leaks:
     bad('private', 'tracked files that look like SNK data: ' + ', '.join(leaks))
 else:
-    ok('private', 'no ROM, CD, card or audio file is tracked')
+    ok('private', 'no ROM, CD, card, music, sample or whole tile sheet, in the files or in the older commits')
 
 # ------------------------------------------------------------------ pictures
 def pictures():
@@ -360,7 +404,8 @@ if A.roundtrip:
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, os.path.join(HERE, 'gen_source.py'), A.rom, tmp, config.HINTS],
                                capture_output=True, text=True)
-            diff = [os.path.basename(p) for p in glob.glob('src/*')
+            banks = {f'src/bank{n}.s' for n in range(len(config.C['bank_frames']))}      # written by bank_source.py
+            diff = [os.path.basename(p) for p in glob.glob('src/*') if p.replace(os.sep, '/') not in banks
                     if not os.path.exists(os.path.join(tmp, os.path.basename(p)))
                     or not filecmp.cmp(p, os.path.join(tmp, os.path.basename(p)), shallow=False)]
             if r.returncode:

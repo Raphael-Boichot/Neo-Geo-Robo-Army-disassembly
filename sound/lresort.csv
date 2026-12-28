@@ -25,17 +25,27 @@ addr,name,tag,note
 09F8,Ssg_AllOff,C,volume 0 on the three SSG channels
 0B47,SystemCommand,C,codes $00 to $1B: jumps through SystemCommandTable
 0B54,SystemCommandTable,C,"jp instructions, one per system command"
-0BCA,Cmd02_StopMusic,C,
+0BCA,Cmd02_LogoTune,C,"plays tune $5F, the jingle of the NEO-GEO logo: the system ROM sends $02 for its logo screen (SP-S2, $C1802E)"
 0BD8,Cmd01_Shutdown,C,"silences the chip, then waits in RAM"
 0C69,Cmd18_Effect,C,next byte = number in EffectBank18
 0C8D,Bitmap_Test,C,is number A allowed by the bitmap at HL
 0CA4,Cmd19_VoiceB,C,same for ADPCM-B: next byte = number in VoiceBank19
-0CCE,Cmd15_StopEffect,I,command $15: enters the routine of command $14 from another place
+0CCE,Cmd15_RandomOn,C,"from now on the main loop writes random numbers ($80 to $FF, register R) to the port that the 68000 reads"
+0CD4,Cmd16_RandomOff,C,stops what command $15 started
 0CD9,Cmd14_StopEffect18,C,stops effect number (next byte) of bank $18
 0D29,Cmd03_Restart,C,silences the chip and restarts the program
 0D4C,Cmd04_AllOff,C,stops every voice; effects stay off until another code
+0D88,Cmd05_StopMusic,C,stops the music and refuses it until $07 or $08
+0D9D,Cmd06_StopEffects,C,stops the effects and refuses them until $07 or $09
+0DAE,Cmd07_AllowAll,C,music and effects play again
+0DBA,Cmd08_AllowMusic,C,
+0DC4,Cmd09_AllowEffects,C,
 0DCD,Cmd0A_Fade,C,"fade out, speed in the next byte"
+0DFD,Cmd0B_VibratoBOn,I,same flag as Music4C_VibratoBOn
+0E09,Cmd0C_VibratoBOff,I,
+0E33,Cmd0D_ClearEffectState,I,clears $FC07 to $FC30: the state of the effect channels
 0E47,Cmd0F_SsgOff,C,stops the SSG effect
+0E56,Cmd0E_Tempo,C,next byte = tempo of the music
 0E65,Cmd10_SelfTest,C,"ROM checksum, then two RAM tests"
 0F22,PlayMusic,C,"address of the tune in MusicTable, ROM window in MusicBanks (when the driver has it)"
 1697,Fm_LoadPatch,C,A = instrument number in FmPatches
@@ -81,6 +91,8 @@ addr,name,tag,note
 4EC2,EffectSequenceTable,C,address of each small sequence
 4ECC,VoiceBank19Allowed,C,bitmap: numbers that command $19 accepts
 4EEC,VoiceBank19,C,records of 26 bytes for ADPCM-B
+50C0,VoiceSequenceTable,I,"address of each small sequence of ADPCM-B samples, for numbers $F0 and up: empty in this game"
+50C2,VoiceNumbersOld,I,first form of VoiceNumbers: only the routine at $07BA reads it and nothing calls that
 5332,CommandKinds,C,"kind of each code: 1 system, 2 music, 3 effect, 4 voice, 5 SSG, 0 ignored"
 5432,VoiceNumbers,C,number of codes $80 to $BF
 5472,EffectNumbers,C,number of codes $C0 to $FF

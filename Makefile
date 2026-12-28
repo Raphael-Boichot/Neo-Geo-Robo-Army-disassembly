@@ -6,7 +6,7 @@ T ?= tools
 HINTS ?= $(T)/hints.txt
 
 .PHONY: all roms-check source check hidden stats missed ram-access relocate doubtful cover m1-source m1-check music \
-	gfx-source gfx-check samples-table samples-source samples-check ngcd-files consistency builds-source builds-check
+	gfx-source gfx-check bank-source bank-check unused samples-table samples-source samples-check ngcd-files consistency builds-source builds-check
 
 all: check
 
@@ -68,6 +68,15 @@ gfx-check:
 
 doubtful:
 	$(PY) $(T)/doubtful_labels.py src
+
+# program ROMs switched at $200000 (Pulstar)
+bank-source:
+	$(PY) $(T)/bank_source.py source
+bank-check:
+	$(PY) $(T)/bank_source.py check
+
+unused:
+	$(PY) $(T)/unused_sheets.py
 
 samples-table:
 	$(PY) $(T)/sample_table.py $$($(PY) $(T)/config.py sound.rom roms/mvs/) roms/mvs m1/names.csv m1/samples.csv

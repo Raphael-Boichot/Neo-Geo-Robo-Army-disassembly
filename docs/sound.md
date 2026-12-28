@@ -10,6 +10,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 - `VBlank_SendSound` (`$0015BC`) sends one code of the queue to `REG_SOUND`. The developers' sound test (`$0017E8`) writes to `REG_SOUND` itself, with any code.
 - Codes: `$00` to `$1E` commands, `$20` to `$5F` tunes, `$60` to `$7F` SSG effects, `$80` to `$9B` ADPCM-B voices, `$C0` to `$FF` ADPCM-A effects
   (`$F0` to `$FD` are small sequences of several samples). `$18 nn` plays ADPCM-A record nn, `$14 nn` stops it, `$0A nn` fades out at speed nn.
+- Commands of the driver used by the game or the system ROM: `$01` silence, `$02` NEO-GEO jingle, `$03` restart, `$04` all off, `$06` effects off, `$07` music and effects allowed.
 - Not every number of `$18 nn` is accepted: the bitmap `EffectBank18Allowed` of the sound program decides.
 
 "seen" = sent in one of the 20 MAME runs of step 9 (demo, play, the 14 areas started directly, home mode); "in the code" = found in the 68000 program only.
@@ -33,7 +34,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$2E` | boss beaten | `$009954` effects, `$028276` boss_master_bot | seen |
 | `$2F` | last fight (spawn script of area 6) | spawn script operation 9 (`$0085C8`) | seen |
 | `$58` | area 5 | table `$007616` by area (`$007604`), and table `$009BDA` (`$009BD2`) | seen |
-| `$5F` | nothing asks for it | nothing | nobody |
+| `$5F` | jingle of the NEO-GEO logo | the system ROM, with command `$02` (`Cmd02_LogoTune`) | seen |
 
 ## Effects
 
@@ -254,4 +255,4 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 
 ## What nothing asks for
 
-See [unused.md](unused.md).
+See [undocumented.md](undocumented.md).

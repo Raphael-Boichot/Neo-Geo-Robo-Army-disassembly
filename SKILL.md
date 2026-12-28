@@ -5,7 +5,7 @@ description: Use when starting or continuing the disassembly of a Neo Geo game (
 
 # Neo Geo game disassembly with the shared kit
 
-Kit version 8 (2026-12-28, with the sound and sample tools for every driver of the series and the corrections made during step 8).
+Kit version 9 (2026-12-28, with the corrections made during step 9 and the source of banked program ROMs).
 
 The kit is a starter folder: tools, Makefile, BIOS names, guides. It was merged from King of the Monsters 2 (the model for structure) and Sengoku 2.
 Its tools are the same in every repository; what belongs to one game is only in `game.json`, `symbols/`, `tools/hints.txt`, `m1/` and an optional
@@ -136,6 +136,15 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 - Sound: `sound_setup.py` installs the addresses and names of the driver, for the eight games. "Ver 2.0a by MAKOTO" (Robo Army, Last Resort,
   Mutation Nation) and "Ver 2.0 by Mr.Pac" (Pulstar, Cyber Lip) are earlier versions of the driver of King of the Monsters 2 and Sengoku 2
   ("Ver 3.0 by MAKOTO"). Magician Lord has a different one (Alpha Denshi, "Ver. 1.2"), whose music is stored as text.
+- Sound command $02 plays tune $5F, the jingle of the NEO-GEO logo. The system ROM sends it for its logo screen (SP-S2, `$C1802E`) when the byte
+  `$114` of the header is 0, as in the eight games: the jingle is genuine, never hidden, even when the game itself does not ask for it.
+- Unused graphics (owner's rule): two sheets, drawn outside the game so that no background or sprite hides anything. `make unused` writes both from
+  `symbols/unused_graphics.csv`: `docs/pictures/unused_raw.png` (tiles in ROM order, grey) and `docs/pictures/unused_colour.png` (assembled by their tilemap when
+  one exists, in the palettes of the game). To find a palette: the one of the used pictures with the same tiles or next to them (tag C or I), else
+  `python3 tools/unused_sheets.py palettes NAME LIST` and choose by eye (tag I or ?). Never give a chosen palette the tag C. Look at both sheets before the commit.
+- `m1/m1.asm` is published, as in King of the Monsters 2: its tunes are read from `build/`, not written in it. Never commit `build/`, a whole tile sheet of
+  `gfx.py`, a sample or a recording. `make consistency` looks for them in the files and in the older commits, because the repositories are public.
+- Banked program ROM (Pulstar): `make bank-source bank-check`, with `bank_frames` in `game.json`.
 - Samples: `samples-table` writes the cut from the records of the sound program. A row "no record" is sample data that no record holds: decode it
   (`build/samples/*.wav` needs a codec, so set A or B in the row first) and say whether it is a sound, filling or a leftover. Check that
   the 68000 never asks for a sound code before you call a sound unused.

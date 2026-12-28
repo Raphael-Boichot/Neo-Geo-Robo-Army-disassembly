@@ -14,4 +14,4 @@ code,requested,use
 2E,seen,"boss beaten"
 2F,seen,"last fight (spawn script of area 6)"
 58,seen,"area 5"
-5F,nobody,"nothing asks for it"
+5F,by the system ROM (command $02),"jingle of the NEO-GEO logo"
