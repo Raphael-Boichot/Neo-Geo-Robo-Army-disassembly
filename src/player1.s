@@ -115,9 +115,9 @@ dat_00C286:
 	dc.l	loc_00CA1E
 	dc.l	loc_00CC4E
 	dc.l	loc_00CCAA
-	dc.l	loc_00CD6A
-	dc.l	loc_00CE02
-	dc.l	loc_00CEB2
+	dc.l	Players_GunPulsar
+	dc.l	Player1_MegaSmash
+	dc.l	Player1_MegaDestroyer
 	dc.l	loc_00CFEC
 	dc.l	loc_00D038
 	dc.l	loc_00D1A2
@@ -753,7 +753,8 @@ loc_00CD52:
 loc_00CD5E:
 	jsr	(Obj_Animate).l	| 00CD5E
 	jmp	(Obj_Draw).l	| 00CD64
-loc_00CD6A:
+| Players_GunPulsar [C] power attack 1 of both players: Gun Pulsar; takes one Cyber Ball from $D4
+Players_GunPulsar:
 	tst.b	0xC6(a4)	| 00CD6A
 	beq.w	loc_00CDF6	| 00CD6E
 	subq.b	#0x1,0xD4(a4)	| 00CD72
@@ -785,7 +786,8 @@ loc_00CDBC:
 loc_00CDF6:
 	jsr	(Obj_Animate).l	| 00CDF6
 	jmp	(Obj_Draw).l	| 00CDFC
-loc_00CE02:
+| Player1_MegaSmash [C] power attack 2 of Maxima: Mega Smash; takes one Cyber Ball
+Player1_MegaSmash:
 	tst.b	0xC6(a4)	| 00CE02
 	beq.w	loc_00CE96	| 00CE06
 	subq.b	#0x1,0xD4(a4)	| 00CE0A
@@ -823,7 +825,8 @@ loc_00CE96:
 	jsr	(Sound_PlayAtObject).l	| 00CEA6
 loc_00CEAC:
 	jmp	(Obj_Draw).l	| 00CEAC
-loc_00CEB2:
+| Player1_MegaDestroyer [C] power attack 3 of Maxima: Mega Destroyer; takes one Cyber Ball
+Player1_MegaDestroyer:
 	tst.b	0xC6(a4)	| 00CEB2
 	beq.w	loc_00CFD0	| 00CEB6
 	subq.w	#0x1,0xB0(a4)	| 00CEBA

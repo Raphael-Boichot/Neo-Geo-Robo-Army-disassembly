@@ -18,7 +18,7 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
 
 - Steps 1 to 6 of SKILL.md are finished, step 7 in part. Hidden features: [debug_switches.md](docs/debug_switches.md), [menus.md](docs/menus.md), [codes.md](docs/codes.md).
 - Step 7 is done for the main routines only (owner's choice): hidden features, main loop, game states, interrupts, pads and the most-called
-  routines, with their RAM. Enemies, bosses and objects of the stages are named from the GameFAQs guide.
+  routines, with their RAM. Enemies, bosses and objects of the stages are named from the Japanese manual, else from the GameFAQs guide.
   Left automatic on purpose: small labels and what [game_terms.md](docs/game_terms.md) lists as not matched.
 - Step 8 (data) is done for the program. Tables: `symbols/data_layout.csv`, `symbols/pointers.csv`; files: `symbols/modules.csv`;
   record kinds of this game: `tools/layout_game.py`.

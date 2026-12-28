@@ -54,7 +54,7 @@ earlier form of such an effect (?). The palette is a guess.
 
 | Pictures (set: number) | What is seen | Tag |
 |---|---|---|
-| 5: 12, 15, 42, 43, 46, 47 | large robot: guard, crouched guard, with a barrel weapon, with round fists | C |
+| 5: 12, 15, 42, 43, 46, 47 | large robot: guard, crouched guard, with a barrel weapon, with round fists (perhaps Armoured Soldier 2 of the manual, which has iron balls on both arms: ?) | C |
 | 5: 44 | the car seen from the front, with a number plate | C |
 | 9: 37, 39, 41, 44, 46 and 50, 52, 54, 57 | frames between those of two explosions that the game shows: the final animations skip them | C |
 | 9: 17 | a shutter | C |

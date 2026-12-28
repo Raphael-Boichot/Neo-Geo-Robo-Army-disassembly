@@ -180,7 +180,12 @@ addr,name,tag,note
 00BD10,Ending_Init,I,game state $F
 00BD3E,Ending_Run,I,game state $10
 00C0E0,Player1_Run,C,runs the object of player 1
+00CD6A,Players_GunPulsar,C,"power attack 1 of both players: Gun Pulsar; takes one Cyber Ball from $D4"
+00CE02,Player1_MegaSmash,C,"power attack 2 of Maxima: Mega Smash; takes one Cyber Ball"
+00CEB2,Player1_MegaDestroyer,C,"power attack 3 of Maxima: Mega Destroyer; takes one Cyber Ball"
 00D96C,Player2_Run,C,runs the object of player 2
+00DBF2,Player2_AtomicBurn,C,"power attack 2 of Rocky: Atomic Burn; takes one Cyber Ball"
+00DCAA,Player2_AtomicDestroyer,C,"power attack 3 of Rocky: Atomic Destroyer; takes one Cyber Ball"
 00DDFC,Player1_RunClimbing,C,player 1 in the climbing areas
 00EAC6,Player2_RunClimbing,C,player 2 in the climbing areas
 00F476,ParkedCar_Run,C,"car that can be picked up, type $5D"
@@ -190,14 +195,14 @@ addr,name,tag,note
 00FDA4,RobotParts_Run,C,"parts thrown off when a robot is destroyed, type $D3"
 00FF3E,RobotParts_RunVariant,C,"the same with another movement, type $D4"
 010308,GoArrow_Run,C,"GO arrow, type $BE"
-01093A,EagleChild_Run,C,"small eagle, type $70; also brought by the eagle sub-boss"
-010D7E,Eagle_Run,C,"robot eagle, type $79"
-01119A,Eagle_RunHighway,C,"flying robot of area 2, type $8A; the guide says bat, the picture is close to the eagle"
+01093A,BirdChild_Run,C,"small Bird, type $70; also brought by the eagle sub-boss"
+010D7E,Bird_Run,C,"Bird of the manual, type $79; the guide says eagle"
+01119A,Bird_RunHighway,C,"flying robot of area 2, type $8A; the guide says bat, the picture is close to the Bird"
 011264,Dog_Run,C,"dog, type $50"
 011808,Enemy_FaceAngle,C,turns the enemy by its angle
 0119B6,Dog_RunVariant1,C,"dog, types $51 and $54"
 011AF8,Dog_RunVariant2,C,"dog, type $55"
-011C9C,Motorcycle_Run,C,"motorcycle, types $52 and $53"
+011C9C,BikeSoldier_Run,C,"Bike Soldier of the manual, on a motorcycle, types $52 and $53"
 01202E,PyroBot_Run,C,"robot with a flame thrower, types $71 and $72"
 012390,PyroBot_RunVariant,C,"the same robot, type $7F"
 012524,RopeRobot_Run,C,"robot hanging from a rope, types $80 and $81"
@@ -214,7 +219,7 @@ addr,name,tag,note
 014998,EagleBoss_Fireball,C,"its fireball, type $B1"
 014BF6,JeepBoss_Run,C,"Jeep, second sub-boss of area 1, type $61"
 015BB8,Item_Create,C,makes an object of type $1D
-01641C,Lizard_Run,C,"robot lizard, type $93"
+01641C,Chameleon_Run,C,"Chameleon Army of the manual, type $93; the guide says lizard"
 0169E8,Jet_Run,C,"jet that drops bombs, type $64"
 016C54,Bomb_Run,C,"bomb and its flames, type $B5"
 017540,SlowPlayer_Spawn,C,makes the objects sent when the players do not go forward
@@ -243,10 +248,10 @@ addr,name,tag,note
 01D946,Enemy_FacePlayer,C,turns the enemy to the nearest player
 01DCCA,RoboDog_Shot,C,"its shot, type $A3"
 01DE72,RoboDog_JumpImages,C,"images left behind by its jump, type $CD"
-01DF5E,Gorilla_Run,C,"Gorilla, boss of area 1, type $62"
-01E89A,TowerGorilla_Run,C,"Gorilla of area 6, type $9E"
-01EAD8,CarBoss_Run,C,"Car, boss of area 2, type $65"
-01F5CC,CarBoss_Missile,C,"its missile, type $A0"
+01DF5E,MasterKong_Run,C,"Master Kong, boss of area 1, type $62; the guide says Gorilla"
+01E89A,TowerMasterKong_Run,C,"Master Kong of area 6, type $9E"
+01EAD8,Carroid_Run,C,"Carroid, boss of area 2, type $65; the guide says Car"
+01F5CC,Carroid_Missile,C,"its missile, type $A0"
 01F6BC,Obj_ClearFields50,C,clears fields $50 to $6C and others of the object
 01F71C,Enemy_CountByDifficulty,C,counts calls up to a limit taken from a table by the difficulty; d0 = 1 when it is reached
 020656,BubbleBot_Run,C,"Bubble-Bot, boss of area 5, type $68"
@@ -263,11 +268,11 @@ addr,name,tag,note
 025C50,Frog_Laser,C,"its laser, type $A8"
 025FDE,MasterBot_Run,C,"Master-Bot, last boss, type $6C"
 027696,MasterBot_Fireball,C,"its fireball, type $AE"
-027774,Professor_Run,C,"the face of the Professor before the last fight, type $C1"
+027774,HellJeed_Run,C,"the face of Dr. Hell Jeed (the Professor of the guide) before the last fight, type $C1"
 0290FA,TowerDog_Run,C,"Robo Dog of area 6, type $C2"
 029C8C,TowerDog_Shot,C,"its shot, type $C5"
-029EE8,TowerCar_Run,C,"Car of area 6, type $C3"
-02AB4A,TowerCar_Tire,C,"tire thrown by this car, type $C4"
+029EE8,TowerCarroid_Run,C,"Carroid of area 6, type $C3"
+02AB4A,TowerCarroid_Tire,C,"tire thrown by this car, type $C4"
 02AD38,TowerOfficer_Run,C,"Officer of area 6, type $CA"
 02BFE4,Obj_ClearFieldsF8,C,"clears fields $F8 to $FD, $B0 to $BA and others of the object"
 064902,Stage_SpawnLists,I,one list for each stage: number of the script for each position

@@ -417,8 +417,8 @@ Obj_RunTable:
 	dc.l	loc_00FD94
 	dc.l	Dog_Run
 	dc.l	Dog_RunVariant1
-	dc.l	Motorcycle_Run
-	dc.l	Motorcycle_Run
+	dc.l	BikeSoldier_Run
+	dc.l	BikeSoldier_Run
 	dc.l	Dog_RunVariant1
 	dc.l	Dog_RunVariant2
 	dc.l	loc_00FD94
@@ -433,10 +433,10 @@ Obj_RunTable:
 	dc.l	Barrel_RunRolling
 	dc.l	RoboDog_Run
 	dc.l	JeepBoss_Run
-	dc.l	Gorilla_Run
+	dc.l	MasterKong_Run
 	dc.l	loc_01F752
 	dc.l	Jet_Run
-	dc.l	CarBoss_Run
+	dc.l	Carroid_Run
 	dc.l	EagleBoss_Run
 	dc.l	Officer_Run
 	dc.l	BubbleBot_Run
@@ -447,7 +447,7 @@ Obj_RunTable:
 	dc.l	loc_0282A0
 	dc.l	loc_016E06
 	dc.l	SpiderBoss_Run
-	dc.l	EagleChild_Run
+	dc.l	BirdChild_Run
 	dc.l	PyroBot_Run
 	dc.l	loc_012026
 	dc.l	Thrower_Run
@@ -456,7 +456,7 @@ Obj_RunTable:
 	dc.l	loc_010F62
 	dc.l	loc_0110FA
 	dc.l	loc_01116C
-	dc.l	Eagle_Run
+	dc.l	Bird_Run
 	dc.l	Bat_Run
 	dc.l	Bat_RunVariant
 	dc.l	loc_013044
@@ -473,7 +473,7 @@ Obj_RunTable:
 	dc.l	loc_0134B4
 	dc.l	ScubaBot_Run
 	dc.l	loc_0134EA
-	dc.l	Eagle_RunHighway
+	dc.l	Bird_RunHighway
 	dc.l	Thrower_Run
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
@@ -482,7 +482,7 @@ Obj_RunTable:
 	dc.l	WaterRider_Run
 	dc.l	loc_00FD94
 	dc.l	loc_016134
-	dc.l	Lizard_Run
+	dc.l	Chameleon_Run
 	dc.l	Mine_Run
 	dc.l	FloatingMine_Run
 	dc.l	loc_00FD94
@@ -493,9 +493,9 @@ Obj_RunTable:
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
 	dc.l	loc_00FD94
-	dc.l	TowerGorilla_Run
+	dc.l	TowerMasterKong_Run
 	dc.l	Ropes_Run
-	dc.l	CarBoss_Missile
+	dc.l	Carroid_Missile
 	dc.l	BubbleBot_WaterGun
 	dc.l	BubbleBot_Missile
 	dc.l	RoboDog_Shot
@@ -528,10 +528,10 @@ Obj_RunTable:
 	dc.l	GoArrow_Run
 	dc.l	loc_01F90A
 	dc.l	loc_022994
-	dc.l	Professor_Run
+	dc.l	HellJeed_Run
 	dc.l	TowerDog_Run
-	dc.l	TowerCar_Run
-	dc.l	TowerCar_Tire
+	dc.l	TowerCarroid_Run
+	dc.l	TowerCarroid_Tire
 	dc.l	TowerDog_Shot
 	dc.l	loc_01C5F0
 	dc.l	loc_01C73E

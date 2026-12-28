@@ -103,9 +103,9 @@ dat_00DAD4:
 	dc.l	loc_00CA1E
 	dc.l	loc_00CC4E
 	dc.l	loc_00CCAA
-	dc.l	loc_00CD6A
-	dc.l	loc_00DBF2
-	dc.l	loc_00DCAA
+	dc.l	Players_GunPulsar
+	dc.l	Player2_AtomicBurn
+	dc.l	Player2_AtomicDestroyer
 	dc.l	loc_00CFEC
 	dc.l	loc_00D038
 	dc.l	loc_00D1A2
@@ -161,7 +161,8 @@ loc_00DB86:
 	move.w	#0x1,0x72(a4)	| 00DBE2
 	jsr	(Obj_LoadSize).l	| 00DBE8
 	bra.w	loc_00D4EA	| 00DBEE
-loc_00DBF2:
+| Player2_AtomicBurn [C] power attack 2 of Rocky: Atomic Burn; takes one Cyber Ball
+Player2_AtomicBurn:
 	tst.b	0xC6(a4)	| 00DBF2
 	beq.w	loc_00DC8E	| 00DBF6
 	subq.b	#0x1,0xD4(a4)	| 00DBFA
@@ -200,7 +201,8 @@ loc_00DC8E:
 loc_00DC9E:
 	jsr	(Obj_Animate).l	| 00DC9E
 	jmp	(Obj_Draw).l	| 00DCA4
-loc_00DCAA:
+| Player2_AtomicDestroyer [C] power attack 3 of Rocky: Atomic Destroyer; takes one Cyber Ball
+Player2_AtomicDestroyer:
 	tst.b	0xC6(a4)	| 00DCAA
 	beq.w	loc_00DD32	| 00DCAE
 	subq.b	#0x1,0xD4(a4)	| 00DCB2

@@ -20,8 +20,8 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | Code | Used for | Asked by | Found |
 |---|---|---|---|
 | `$20` | empty tune | nothing | nobody |
-| `$21` | second half of areas 1 to 5 (started by the spawn scripts) | spawn script operation 9 (`$0085C8`) | seen |
-| `$22` | boss fight | `$013EA0` Eagle, `$01CEAE` Robo Dog, `$01F76E` Car, `$021428` spider, `$023F32` Commando | seen |
+| `$21` | boss half of areas 1 to 5 (started by the spawn scripts) | spawn script operation 9 (`$0085C8`) | seen |
+| `$22` | boss fight | `$013EA0` Eagle, `$01CEAE` Robo Dog, `$01F76E` Carroid, `$021428` spider, `$023F32` Commando | seen |
 | `$23` | area 1 | table `$007616` by area (`$007604`), and table `$009BDA` (`$009BD2`) | seen |
 | `$24` | title and intro | `$002F4A` intro | seen |
 | `$25` | area 4 | table `$007616` by area (`$007604`), and table `$009BDA` (`$009BD2`) | seen |
@@ -48,7 +48,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$63` | SSG | intro script 39DE | seen |
 | `$64` | SSG | `$000942` main | in the code |
 | `$65` | SSG | `$005674` how_to_play, `$00586E` how_to_play, `$00EE54` weapons, `$00EFBC` weapons | seen |
-| `$66` | SSG | `$01034E` eagles | seen |
+| `$66` | SSG | `$01034E` birds | seen |
 | `$68` | SSG | `$013DB0` bats_mines | seen |
 | `$7F` | SSG | `$0009D0` main, `$002C44` text | seen |
 | `$C0` | ADPCM-A | `$004210` intro_stage1, `$00527E` how_to_play, `$00C5EE` player1, `$00DFCC` players_climbing and 6 more | seen |
@@ -103,8 +103,8 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$F1` | ADPCM-A | `$0096B8` effects, `$026BA4` boss_master_bot | seen |
 | `$F2` | ADPCM-A | `$00CEE8` player1, `$00E58C` players_climbing | seen |
 | `$F3` | ADPCM-A | `$00CEE8` player1, `$00E58C` players_climbing | seen |
-| `$F4` | ADPCM-A | `$01E05A` boss_gorilla | seen |
-| `$F5` | ADPCM-A | `$01B6B8` scenery, `$01E73A` boss_gorilla | seen |
+| `$F4` | ADPCM-A | `$01E05A` boss_master_kong | seen |
+| `$F5` | ADPCM-A | `$01B6B8` scenery, `$01E73A` boss_master_kong | seen |
 | `$F6` | ADPCM-A | `$027422` boss_master_bot, `$0274C4` boss_master_bot | seen |
 | `$F7` | ADPCM-A | `$027422` boss_master_bot, `$0274C4` boss_master_bot | seen |
 | `$F8` | ADPCM-A | `$00DCCC` player2, `$00ECDC` players_climbing | seen |
@@ -122,20 +122,20 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $34` | ADPCM-A | `$008820` collision | seen |
 | `$18 $35` | ADPCM-A | `$008820` collision | seen |
 | `$18 $40` | ADPCM-A | `$003350` intro, `$00A7C6` stage_clear, `$00B098` stage_clear, `$017296` stage_objects and 3 more | seen |
-| `$18 $41` | ADPCM-A | `$01F200` boss_car, `$025384` boss_frog, `$02A6B6` boss_tower | seen |
+| `$18 $41` | ADPCM-A | `$01F200` boss_carroid, `$025384` boss_frog, `$02A6B6` boss_tower | seen |
 | `$18 $42` | ADPCM-A | `$01443E` boss_eagle, `$0253A4` boss_frog | seen |
-| `$18 $43` | ADPCM-A | `$012E56` bats_mines, `$01E58C` boss_gorilla | seen |
+| `$18 $43` | ADPCM-A | `$012E56` bats_mines, `$01E58C` boss_master_kong | seen |
 | `$18 $55` | ADPCM-A | `$00946A` effects, `$00D4AC` player1, `$00E6EA` players_climbing, `$0274D8` boss_master_bot | seen |
 | `$18 $56` | ADPCM-A | `$00946A` effects, `$00D4AC` player1, `$00E6EA` players_climbing, `$0274D8` boss_master_bot | seen |
 | `$18 $57` | ADPCM-A | `$00946A` effects, `$00D4AC` player1, `$00E6EA` players_climbing, `$0274D8` boss_master_bot | seen |
 | `$18 $58` | ADPCM-A | `$0158BE` boss_jeep, `$01590E` boss_jeep, `$017CFA` robots, `$0195B2` robots and 2 more | seen |
 | `$18 $59` | ADPCM-A | `$013D66` bats_mines, `$016CE6` stage_objects | seen |
-| `$18 $5A` | ADPCM-A | `$01E4B4` boss_gorilla, `$01E618` boss_gorilla | seen |
+| `$18 $5A` | ADPCM-A | `$01E4B4` boss_master_kong, `$01E618` boss_master_kong | seen |
 | `$18 $5B` | ADPCM-A | `$020746` boss_bubble_bot, `$020928` boss_bubble_bot, `$020B38` boss_bubble_bot | seen |
 | `$18 $5C` | ADPCM-A | intro script 39DE | seen |
-| `$18 $5D` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_gorilla, `$01F610` boss_car and 2 more | seen |
-| `$18 $5E` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_gorilla, `$01F610` boss_car and 2 more | seen |
-| `$18 $5F` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_gorilla, `$01F610` boss_car and 2 more | seen |
+| `$18 $5D` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_master_kong, `$01F610` boss_carroid and 2 more | seen |
+| `$18 $5E` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_master_kong, `$01F610` boss_carroid and 2 more | seen |
+| `$18 $5F` | ADPCM-A | `$0142C2` boss_eagle, `$01559A` boss_jeep, `$01E418` boss_master_kong, `$01F610` boss_carroid and 2 more | seen |
 | `$18 $60` | ADPCM-A | `$00CE22` player1, `$00E4C0` players_climbing | seen |
 | `$18 $61` | ADPCM-A | `$00CE22` player1, `$00E4C0` players_climbing | seen |
 | `$18 $62` | ADPCM-A | `$00CE22` player1, `$00E4C0` players_climbing | seen |
@@ -168,7 +168,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $92` | ADPCM-A | `$00CC92` player1, `$0249F4` boss_commando | seen |
 | `$18 $93` | ADPCM-A | `$00CC92` player1, `$0249F4` boss_commando | seen |
 | `$18 $94` | ADPCM-A | `$00CC92` player1, `$0249F4` boss_commando | seen |
-| `$18 $95` | ADPCM-A | `$01CF62` boss_robo_dog, `$01E08C` boss_gorilla | seen |
+| `$18 $95` | ADPCM-A | `$01CF62` boss_robo_dog, `$01E08C` boss_master_kong | seen |
 | `$18 $96` | ADPCM-A | `$01281E` robots_special, `$01D61E` boss_robo_dog, `$0298DA` boss_tower | seen |
 | `$18 $97` | ADPCM-A | `$01281E` robots_special, `$01D61E` boss_robo_dog, `$0298DA` boss_tower | seen |
 | `$18 $98` | ADPCM-A | `$01281E` robots_special, `$01D61E` boss_robo_dog, `$0298DA` boss_tower | seen |
@@ -177,8 +177,8 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $9B` | ADPCM-A | `$01D428` boss_robo_dog, `$01D5E2` boss_robo_dog, `$021896` spiders, `$021B10` spiders and 2 more | seen |
 | `$18 $9C` | ADPCM-A | `$011DAC` dogs | seen |
 | `$18 $9D` | ADPCM-A | `$022278` spiders | seen |
-| `$18 $9E` | ADPCM-A | `$01F514` boss_car | seen |
-| `$18 $9F` | ADPCM-A | `$01EBA0` boss_car, `$029F90` boss_tower | seen |
+| `$18 $9E` | ADPCM-A | `$01F514` boss_carroid | seen |
+| `$18 $9F` | ADPCM-A | `$01EBA0` boss_carroid, `$029F90` boss_tower | seen |
 | `$18 $A0` | ADPCM-A | `$027848` boss_master_bot, `$027BAE` boss_master_bot, `$027C5E` boss_master_bot | seen |
 | `$18 $A1` | ADPCM-A | `$004210` intro_stage1 | seen |
 | `$18 $A2` | ADPCM-A | `$01C7C2` scenery | seen |
@@ -195,7 +195,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $AE` | ADPCM-A | attack table 6E482 | in the code |
 | `$18 $AF` | ADPCM-A | `$01A32A` robots, `$02BF38` boss_tower, `$02BF82` boss_tower, `$02BFDC` boss_tower | seen |
 | `$18 $B1` | ADPCM-A | `$01D3AC` boss_robo_dog, `$02966E` boss_tower | seen |
-| `$18 $B2` | ADPCM-A | `$01E026` boss_gorilla | seen |
+| `$18 $B2` | ADPCM-A | `$01E026` boss_master_kong | seen |
 | `$18 $B3` | ADPCM-A | `$011F40` dogs | seen |
 | `$18 $B4` | ADPCM-A | `$013EDC` boss_eagle | seen |
 | `$18 $B5` | ADPCM-A | `$01C4C4` scenery, `$01C5A6` scenery | seen |
@@ -225,19 +225,19 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $CD` | ADPCM-A | `$0238E6` boss_officer, `$0239D8` boss_officer, `$02BB4C` boss_tower, `$02BC38` boss_tower | seen |
 | `$18 $CE` | ADPCM-A | `$025670` boss_frog, `$025768` boss_frog | seen |
 | `$18 $CF` | ADPCM-A | `$0256CE` boss_frog, `$0257C6` boss_frog | seen |
-| `$18 $D0` | ADPCM-A | `$01F304` boss_car, `$02A7B0` boss_tower | seen |
-| `$18 $D1` | ADPCM-A | `$01F33A` boss_car, `$02A7F0` boss_tower | seen |
-| `$18 $D2` | ADPCM-A | `$01E654` boss_gorilla | seen |
-| `$18 $D3` | ADPCM-A | `$01E688` boss_gorilla | seen |
-| `$18 $D4` | ADPCM-A | `$01EDB0` boss_car, `$01EFFA` boss_car, `$01F4C4` boss_car, `$022C04` boss_officer and 15 more | seen |
+| `$18 $D0` | ADPCM-A | `$01F304` boss_carroid, `$02A7B0` boss_tower | seen |
+| `$18 $D1` | ADPCM-A | `$01F33A` boss_carroid, `$02A7F0` boss_tower | seen |
+| `$18 $D2` | ADPCM-A | `$01E654` boss_master_kong | seen |
+| `$18 $D3` | ADPCM-A | `$01E688` boss_master_kong | seen |
+| `$18 $D4` | ADPCM-A | `$01EDB0` boss_carroid, `$01EFFA` boss_carroid, `$01F4C4` boss_carroid, `$022C04` boss_officer and 15 more | seen |
 | `$18 $D8` | ADPCM-A | via object field | seen |
 | `$18 $D9` | ADPCM-A | `$0033B4` intro | seen |
-| `$18 $DA` | ADPCM-A | `$002FD8` intro, `$01E952` boss_gorilla, `$029F9A` boss_tower, `$02AE90` boss_tower | seen |
-| `$18 $DC` | ADPCM-A | `$01D3C0` boss_robo_dog, `$0204C0` boss_car, `$029682` boss_tower | seen |
+| `$18 $DA` | ADPCM-A | `$002FD8` intro, `$01E952` boss_master_kong, `$029F9A` boss_tower, `$02AE90` boss_tower | seen |
+| `$18 $DC` | ADPCM-A | `$01D3C0` boss_robo_dog, `$0204C0` boss_carroid, `$029682` boss_tower | seen |
 | `$18 $DE` | ADPCM-A | `$01DC36` boss_robo_dog, `$027AEC` boss_master_bot, `$027CCE` boss_master_bot | seen |
 | `$18 $DF` | ADPCM-A | `$01859C` robots, `$01895C` robots | seen |
 | `$18 $E0` | ADPCM-A | `$00FD02` weapons | seen |
-| `$18 $E1` | ADPCM-A | `$01E158` boss_gorilla, `$01E3C0` boss_gorilla, `$01E5EC` boss_gorilla | seen |
+| `$18 $E1` | ADPCM-A | `$01E158` boss_master_kong, `$01E3C0` boss_master_kong, `$01E5EC` boss_master_kong | seen |
 | `$18 $E2` | ADPCM-A | `$0136C6` bats_mines, `$01C89C` scenery, `$01C988` scenery | seen |
 | `$18 $E3` | ADPCM-A | `$0136C6` bats_mines, `$01C89C` scenery, `$01C8EC` scenery, `$01C988` scenery | seen |
 | `$18 $E4` | ADPCM-A | `$0136C6` bats_mines, `$01C89C` scenery, `$01C8F6` scenery, `$01C988` scenery | seen |
@@ -247,7 +247,7 @@ The tunes are measured in [music_table.md](music_table.md), the format is in [mu
 | `$18 $E8` | ADPCM-A | `$0137D8` bats_mines, `$025C94` boss_frog | in the code |
 | `$18 $E9` | ADPCM-A | `$0137D8` bats_mines, `$025C94` boss_frog | seen |
 | `$18 $EA` | ADPCM-A | `$0137D8` bats_mines, `$025C94` boss_frog | seen |
-| `$18 $EB` | ADPCM-A | `$01E3C0` boss_gorilla, `$01E55C` boss_gorilla | seen |
+| `$18 $EB` | ADPCM-A | `$01E3C0` boss_master_kong, `$01E55C` boss_master_kong | seen |
 | `$18 $EC` | ADPCM-A | `$006620` scroll | seen |
 | `$18 $ED` | ADPCM-A | `$0292F2` boss_tower, `$0297BA` boss_tower, `$02989C` boss_tower | seen |
 | `$18 $EE` | ADPCM-A | `$016530` stage_objects, `$0167C8` stage_objects, `$021CC4` spiders | seen |

@@ -26,26 +26,26 @@ start,file,description
 00D96C,player2.s,player 2
 00DDFC,players_climbing.s,the players on the ropes
 00EE4A,weapons.s,"objects thrown, arms, barrels, cars and small effects"
-010258,eagles.s,"small objects, eagles and their children"
-011264,dogs.s,dogs and motorcycles
+010258,birds.s,"small objects, Birds and their children"
+011264,dogs.s,dogs and Bike Soldiers
 012026,robots_special.s,"pyro bots, robots on the ropes, shooting eyes"
 012B86,bats_mines.s,"bats, water craft, mines"
 013DE2,boss_eagle.s,Eagle
 014BF6,boss_jeep.s,"Jeep, items"
-016134,stage_objects.s,"lizards, jet, bombs, truck robots"
+016134,stage_objects.s,"Chameleon Army, jet, bombs, truck robots"
 017584,robots.s,"robots, shooter, kicking and boxer robots"
 01A734,scuba_bots.s,scuba bots
 01B054,scenery.s,"throwers, beams, fences, doors, prisons, windows"
 01CD8C,boss_robo_dog.s,Robo Dog
-01DF5E,boss_gorilla.s,Gorilla
-01EAD8,boss_car.s,Car
+01DF5E,boss_master_kong.s,Master Kong
+01EAD8,boss_carroid.s,Carroid
 020656,boss_bubble_bot.s,Bubble-Bot
 0213CE,spiders.s,spiders
 022994,boss_officer.s,Officer and his shot
 023EE4,boss_commando.s,Commando
 024D8E,boss_frog.s,Frog
-025FDE,boss_master_bot.s,Master-Bot and the Professor
-0282A0,boss_tower.s,"Officer, Car and Robo Dog of area 6"
+025FDE,boss_master_bot.s,Master-Bot and Dr. Hell Jeed
+0282A0,boss_tower.s,"Officer, Carroid and Robo Dog of area 6"
 030000,data_palettes.s,palettes
 0333D6,data_pictures.s,tiles of the pictures
 0531F2,data_backgrounds.s,"maps of the backgrounds, palette of each tile"
